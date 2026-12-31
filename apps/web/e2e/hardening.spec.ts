@@ -105,6 +105,29 @@ test.describe('mirror mode', () => {
   });
 });
 
+test.describe('settings and the keyboard', () => {
+  test('Escape closes the settings right after a control in them was used', async ({ page }) => {
+    await openApp(page);
+    await startPrompter(page, SCRIPT);
+    const panel = page.locator('#settingsPanel');
+    const use: Array<() => Promise<unknown>> = [
+      () => page.locator('label', { has: page.locator('#mirrorToggle') }).click(),
+      () => page.locator('#fontSizeInput').click(),
+      () => page.locator('#scrollingModeSelect').selectOption('constant'),
+    ];
+    for (const change of use) {
+      await page.locator('#toggleSettingsBtn').click();
+      await expect(panel).toBeVisible();
+      await change();
+      await page.keyboard.press('Escape');
+      await expect(panel).toBeHidden();
+      await expect(page.locator('#w-0')).toBeAttached(); // still in the prompter
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('textarea')).toBeVisible();
+  });
+});
+
 test.describe('languages', () => {
   const cases: Array<[string, string, string]> = [
     ['Greek', 'Καλημέρα σε όλους και ευχαριστώ που είστε σήμερα μαζί μας', 'ltr'],

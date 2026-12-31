@@ -6,7 +6,9 @@ import { closeAllDropdowns, dropdownOpen } from '../setup/LanguageDropdown';
 import { useRuntimeStore } from '../state/runtime';
 import { handleMicClick } from './mic-state';
 
-const EDITABLE = 'input, textarea, select, [contenteditable]';
+/** Where text is typed. Switches, sliders and colour fields are inputs too, but take no letters. */
+const EDITABLE =
+  'input:not([type="checkbox"], [type="range"], [type="color"]), textarea, [contenteditable]';
 /** Controls that Space and Enter operate themselves. */
 const CONTROL = 'button, a[href], [role="option"]';
 
@@ -26,6 +28,8 @@ export function handlePrompterKey(event: KeyboardEvent): boolean {
   const c = services.controller;
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
   if (key === ' ' && within(event.target, CONTROL)) return false;
+  // Letters look for an entry in a list.
+  if (within(event.target, 'select') && key !== 'Escape') return false;
   // Inside the settings, the other keys belong to the controls there.
   if (within(event.target, '#settingsPanel') && key !== 'Escape' && key !== 's') return false;
   if (event.repeat && !key.startsWith('Arrow')) {

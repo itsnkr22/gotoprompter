@@ -29,6 +29,33 @@ describe('prompter shortcuts', () => {
     expect(handlePrompterKey(key('r'))).toBe(false);
   });
 
+  it('Escape closes the settings from every control in them', () => {
+    const panel = document.createElement('aside');
+    panel.id = 'settingsPanel';
+    const controls = ['checkbox', 'range', 'color'].map((type) =>
+      Object.assign(document.createElement('input'), { type }),
+    );
+    for (const control of [...controls, document.createElement('select')]) {
+      panel.appendChild(control);
+      useRuntimeStore.getState().toggleSettings(true);
+      expect(handlePrompterKey(key('Escape', control)), control.type).toBe(true);
+      expect(useRuntimeStore.getState().settingsOpen, control.type).toBe(false);
+      // The keys that work the control stay with it.
+      for (const own of [' ', 'ArrowLeft', 'ArrowDown'])
+        expect(handlePrompterKey(key(own, control)), `${control.type} ${own}`).toBe(false);
+    }
+    expect(controller.step).not.toHaveBeenCalled();
+  });
+
+  it('S closes the settings, but in a list it looks for an entry', () => {
+    const toggle = Object.assign(document.createElement('input'), { type: 'checkbox' });
+    useRuntimeStore.getState().toggleSettings(true);
+    expect(handlePrompterKey(key('s', document.createElement('select')))).toBe(false);
+    expect(useRuntimeStore.getState().settingsOpen).toBe(true);
+    expect(handlePrompterKey(key('s', toggle))).toBe(true);
+    expect(useRuntimeStore.getState().settingsOpen).toBe(false);
+  });
+
   it('maps arrows, S, Escape and R', () => {
     expect(handlePrompterKey(key('ArrowLeft'))).toBe(true);
     expect(controller.navigateParagraph).toHaveBeenCalledWith(-1);
