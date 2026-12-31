@@ -18,12 +18,12 @@ export const PROMO_PAIRS: Pair[] = [
     rotating: ['pause', 'ad-lib', 'skip a line', 'speed up'],
   },
   {
-    line1: 'Invisible while you share',
+    line1: 'Hidden from screen sharing',
     line2: 'Built for ',
     rotating: ['video calls', 'sales demos', 'interviews', 'webinars'],
   },
   {
-    line1: 'Hidden from every recording',
+    line1: 'Kept out of recordings',
     line2: 'Perfect for ',
     rotating: ['Loom videos', 'YouTube', 'tutorials', 'product demos'],
   },

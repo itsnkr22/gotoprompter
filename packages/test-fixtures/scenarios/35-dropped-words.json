@@ -1,0 +1,17 @@
+{
+  "script": "A long talk goes on and on. After a while the recogniser forgets how it began. The place in the script stays.",
+  "events": [
+    {
+      "transcript": "a long talk goes on and on after a while"
+    },
+    {
+      "forget": "a long talk goes on and on"
+    },
+    {
+      "transcript": "after a while the recogniser forgets"
+    },
+    {
+      "transcript": "after a while the recogniser forgets how it began"
+    }
+  ]
+}

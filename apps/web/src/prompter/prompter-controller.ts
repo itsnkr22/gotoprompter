@@ -2,24 +2,19 @@
 import {
   Matcher,
   commandTargetIndex,
-  createCommandState,
-  detectCommand,
   firstSpeakable,
-  matchCommandPhrase,
+  lastSpeakable,
   navigateParagraph,
   nextSpeakable,
   prevSpeakable,
-  splitSpoken,
 } from '@gotoprompter/prompter-core';
-import type {
-  CommandName,
-  CommandState,
-  MatchResult,
-  ScriptToken,
-} from '@gotoprompter/prompter-core';
+import type { CommandName, MatchResult, ScriptToken } from '@gotoprompter/prompter-core';
 import { prefersReducedMotion } from '../platform';
 import type { Settings } from '../state/settings';
+import { watchHandScroll } from './hand-scroll';
 import { installTapDelegation, renderTokens } from './render-tokens';
+import { GLIDE, Spring, TRAVEL } from './spring';
+import { VoiceCommandGate } from './voice-command-gate';
 
 export interface ControllerOptions {
   container: HTMLElement;
@@ -27,49 +22,55 @@ export interface ControllerOptions {
   getSettings: () => Settings;
   onIndexChange: (index: number) => void;
   onTap?: (index: number) => void;
-  /** A voice command was executed (after confirmation). */
+  /** A voice command was executed (after confirmation). The place in the script has changed already. */
   onCommand?: (command: CommandName) => void;
 }
 
-/**
- * A command heard in an interim result is held this long before it runs. If more words follow
- * ("go back to the drawing board") it was speech, not a command, and is dropped. A final result
- * confirms it at once.
- */
-export const COMMAND_CONFIRM_MS = 450;
-
+/** `pending`: the words may be a command and wait for confirmation. */
 export type FeedResult = { command: CommandName } | { type: 'pending' } | MatchResult;
 
 export interface MatcherConfig {
   locale?: string;
 }
 
+/** Fading this many words at once would freeze the page: farther jumps change them without a fade. */
+const MAX_FADING_WORDS = 100;
+
 export class PrompterController {
   private tokensValue: ScriptToken[] = [];
   private spans: HTMLElement[] = [];
   private matcher: Matcher | null = null;
-  private cmdState: CommandState = createCommandState();
+  private readonly commands = new VoiceCommandGate((command) => this.runCommand(command));
   private prevIndex = 0;
-  private raf = 0;
   private locale: string | undefined;
-  /** Command waiting for confirmation, with the spoken words up to and including it. */
-  private pending: { command: CommandName; timer: ReturnType<typeof setTimeout> } | null = null;
-  /**
-   * After a command ran: the spoken words up to and including it. While later updates of the
-   * same utterance still start with them, only the words that follow are matched.
-   */
-  private consumed: string[] | null = null;
-  private readonly uninstallTap: () => void;
+  /** What the recogniser reported last for the current utterance. */
+  private lastTranscript = '';
+  /** The reader is moving the text; nothing pulls it back until it rests. */
+  private movedByHand = false;
+  private spring: Spring | null = null;
+  private raf = 0;
+  private fadeRaf = 0;
+  private readonly uninstall: Array<() => void>;
 
   constructor(private readonly opts: ControllerOptions) {
-    this.uninstallTap = installTapDelegation(
-      opts.container,
-      () => this.tokensValue,
-      (i) => {
-        this.setIndex(i);
-        opts.onTap?.(i);
-      },
-    );
+    this.uninstall = [
+      installTapDelegation(
+        opts.container,
+        () => this.tokensValue,
+        (i) => {
+          this.setIndex(i);
+          opts.onTap?.(i);
+        },
+      ),
+      watchHandScroll(opts.scrollEl, {
+        onMove: () => {
+          this.movedByHand = true;
+          this.dropWaitingCommand();
+          this.cancelAnimation();
+        },
+        onRest: () => this.continueFromActiveLine(),
+      }),
+    ];
   }
 
   get tokens(): ScriptToken[] {
@@ -107,17 +108,26 @@ export class PrompterController {
       lookaheadWords: settings.lookaheadWords,
       ...(this.locale ? { locale: this.locale } : {}),
     });
+    // The recogniser goes on with the same transcript; its words were read before this.
+    this.matcher.noteHeard(this.lastTranscript);
     this.matcher.setIndex(index);
-    this.cmdState = createCommandState();
-    this.cancelPendingCommand();
-    this.consumed = null;
+    this.commands.cancel();
+    this.commands.setLocale(this.locale);
   }
 
   setIndex(i: number, opts: { animate?: boolean } = {}): void {
     if (!this.matcher) return;
+    this.dropWaitingCommand();
+    this.movedByHand = false;
     const max = Math.max(0, this.tokensValue.length - 1);
     this.matcher.setIndex(Math.min(Math.max(0, i), max));
     this.afterIndexChange(opts);
+  }
+
+  /** The reader's hand wins. The words of the command belong to what was said before it. */
+  private dropWaitingCommand(): void {
+    if (this.commands.waiting) this.matcher?.noteHeard(this.lastTranscript);
+    this.commands.cancel();
   }
 
   /** Move to the previous/next speakable token (ArrowUp/ArrowDown). */
@@ -140,8 +150,16 @@ export class PrompterController {
     this.setIndex(navigateParagraph(this.tokensValue, this.index, dir));
   }
 
-  applyCommand(command: CommandName): void {
-    this.setIndex(commandTargetIndex(command, this.tokensValue, this.index));
+  /** The recogniser started over: what it reports next does not continue the last transcript. */
+  beginUtterance(): void {
+    this.lastTranscript = '';
+    this.matcher?.beginUtterance();
+    this.commands.beginUtterance();
+  }
+
+  /** These words no longer stand at the start of the transcript. */
+  forget(prefix: string): void {
+    this.commands.forget(this.matcher?.forget(prefix) ?? 0);
   }
 
   /**
@@ -151,70 +169,79 @@ export class PrompterController {
    */
   feedTranscript(text: string, isFinal = false): FeedResult {
     if (!this.matcher) return { type: 'none' };
-    let words: string[] | null = null;
+    this.lastTranscript = text;
+    // While the reader moves the text, words neither move the script nor count later.
+    if (this.movedByHand) {
+      this.matcher.noteHeard(text);
+      return { type: 'none' };
+    }
     if (this.opts.getSettings().voiceCommandsEnabled) {
-      words = splitSpoken(text, this.locale);
-      const cmd = detectCommand(text, this.cmdState, this.tokensValue, this.index, this.locale);
-      if (cmd) {
-        this.cancelPendingCommand();
-        if (isFinal) return this.runCommand(cmd.command, words);
-        const spoken = words;
-        this.pending = {
-          command: cmd.command,
-          timer: setTimeout(() => {
-            if (this.pending) this.runCommand(this.pending.command, spoken);
-          }, COMMAND_CONFIRM_MS),
-        };
-        return { type: 'pending' };
-      }
-      if (this.pending) {
-        if (matchCommandPhrase(words)?.command === this.pending.command) {
-          // Same phrase again (a repeated interim, or its final): still a command.
-          return isFinal ? this.runCommand(this.pending.command, words) : { type: 'pending' };
-        }
-        this.cancelPendingCommand(); // more words followed: it was speech
-      }
-    } else if (this.pending) {
-      this.cancelPendingCommand();
+      const heard = this.commands.hear(text, isFinal, this.tokensValue, this.index);
+      if (heard === 'waiting') return { type: 'pending' };
+      if (heard !== 'speech') return this.runCommand(heard.run);
+    } else {
+      this.commands.cancel();
     }
-
-    let toMatch = text;
-    if (this.consumed) {
-      words ??= splitSpoken(text, this.locale);
-      const c = this.consumed;
-      if (words.length >= c.length && c.every((w, i) => words![i] === w)) {
-        const rest = words.slice(c.length);
-        if (rest.length === 0) return { type: 'none' };
-        toMatch = rest.join(' ');
-      } else {
-        this.consumed = null; // a new utterance
-      }
-    }
-    const result = this.matcher.feedTranscript(toMatch);
+    const result = this.matcher.feedTranscript(text);
     if (result.type === 'near' || result.type === 'jump') this.afterIndexChange({});
     return result;
   }
 
-  private runCommand(command: CommandName, spoken: string[]): { command: CommandName } {
-    this.cancelPendingCommand();
-    this.consumed = spoken;
-    this.applyCommand(command);
+  private runCommand(command: CommandName): { command: CommandName } {
+    this.matcher?.noteHeard(this.lastTranscript);
+    const target = commandTargetIndex(command, this.tokensValue, this.index);
+    if (target !== this.index) this.setIndex(target);
     this.opts.onCommand?.(command);
     return { command };
   }
 
-  /** Drop a command that is waiting for confirmation (listening stopped, script changed). */
+  /** Drop a command that is waiting for confirmation (listening stopped). */
   cancelPendingCommand(): void {
-    if (!this.pending) return;
-    clearTimeout(this.pending.timer);
-    this.pending = null;
+    this.commands.cancel();
   }
 
   /** Used by the autoscroller: set the index without clearing anything else. */
   setIndexFromScroller(i: number): void {
-    if (!this.matcher) return;
+    if (!this.matcher || this.movedByHand) return;
     this.matcher.setIndex(i);
     this.afterIndexChange({});
+  }
+
+  /** The reader let go of the text: go on from the line that now sits on the active line. */
+  private continueFromActiveLine(): void {
+    if (!this.movedByHand) return;
+    this.movedByHand = false;
+    if (!this.matcher) return;
+    const line = this.lineAtActiveLine();
+    // Still on the line that is being read, e.g. after a tiny movement: keep the word.
+    if (!line || Math.abs((this.spans[this.index]?.offsetTop ?? -9) - line.top) < 2) return;
+    this.matcher.setIndex(line.firstWord);
+    this.updateHighlight();
+    this.opts.onIndexChange(this.index);
+  }
+
+  private lineAtActiveLine(): { firstWord: number; top: number } | null {
+    const shown = this.spans.filter((_, i) => this.tokensValue[i]!.kind === 'word');
+    if (shown.length === 0) return null;
+    const el = this.opts.scrollEl;
+    const y = el.scrollTop + (el.clientHeight * this.opts.getSettings().activeLinePosition) / 100;
+    // First word at or below the active line …
+    let lo = 0;
+    let hi = shown.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (shown[mid]!.offsetTop < y) lo = mid + 1;
+      else hi = mid;
+    }
+    // … unless the line above is nearer.
+    const above = lo > 0 ? shown[lo - 1]!.offsetTop : -Infinity;
+    if (y - above < Math.abs(shown[lo]!.offsetTop - y)) lo--;
+    const top = shown[lo]!.offsetTop;
+    while (lo > 0 && Math.abs(shown[lo - 1]!.offsetTop - top) < 2) lo--;
+    const first = nextSpeakable(this.tokensValue, Number(shown[lo]!.dataset['i']));
+    // Only notes from here on: the last word before them.
+    const end = this.tokensValue.length;
+    return { firstWord: first < end ? first : Math.max(0, lastSpeakable(this.tokensValue)), top };
   }
 
   private afterIndexChange(opts: { animate?: boolean }): void {
@@ -227,8 +254,19 @@ export class PrompterController {
     const index = this.index;
     const lo = Math.min(this.prevIndex, index);
     const hi = Math.max(this.prevIndex, index);
+    if (hi - lo > MAX_FADING_WORDS) this.changeWithoutFade();
     this.applyClasses(lo, hi);
     this.prevIndex = index;
+  }
+
+  private changeWithoutFade(): void {
+    const list = this.opts.container.classList;
+    list.add('vp-no-fade');
+    cancelAnimationFrame(this.fadeRaf);
+    // Two frames: the new look must have been drawn once before fades are allowed again.
+    this.fadeRaf = requestAnimationFrame(() => {
+      this.fadeRaf = requestAnimationFrame(() => list.remove('vp-no-fade'));
+    });
   }
 
   private applyClasses(lo: number, hi: number): void {
@@ -246,7 +284,7 @@ export class PrompterController {
 
   scrollToCurrent(opts: { animate?: boolean } = {}): void {
     const span = this.spans[this.index];
-    if (!span) return;
+    if (!span || this.movedByHand) return;
     const settings = this.opts.getSettings();
     const el = this.opts.scrollEl;
     const target = Math.max(
@@ -254,36 +292,48 @@ export class PrompterController {
       span.offsetTop - (el.clientHeight * settings.activeLinePosition) / 100,
     );
     const animate = (opts.animate ?? settings.smoothAnimations) && !prefersReducedMotion();
-    this.cancelAnimation();
-    if (animate) this.animateScroll(el, target, 600);
-    else el.scrollTop = target;
+    if (animate) {
+      this.glideTo(target);
+    } else {
+      this.cancelAnimation();
+      el.scrollTop = target;
+    }
   }
 
-  private animateScroll(el: HTMLElement, target: number, duration: number): void {
-    const start = el.scrollTop;
-    const change = target - start;
-    const t0 = performance.now();
+  private glideTo(target: number): void {
+    const el = this.opts.scrollEl;
+    const spring = (this.spring ??= new Spring(el.scrollTop));
+    spring.target = target;
+    const far = Math.abs(target - spring.position) > el.clientHeight / 2;
+    spring.frequency = far ? TRAVEL : GLIDE;
+    if (this.raf) return;
+    let last = performance.now();
     const frame = (now: number): void => {
-      const p = Math.min((now - t0) / duration, 1);
-      const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-      el.scrollTop = start + change * ease;
-      if (p < 1) this.raf = requestAnimationFrame(frame);
-      else this.raf = 0;
+      // After a hiccup the text goes on from where it was instead of leaping.
+      spring.advance(Math.min(Math.max(now - last, 1), 50) / 1000);
+      last = now;
+      if (spring.settled) {
+        el.scrollTop = spring.target;
+        this.cancelAnimation();
+        return;
+      }
+      el.scrollTop = spring.position;
+      this.raf = requestAnimationFrame(frame);
     };
     this.raf = requestAnimationFrame(frame);
   }
 
   private cancelAnimation(): void {
-    if (this.raf) {
-      cancelAnimationFrame(this.raf);
-      this.raf = 0;
-    }
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.spring = null;
   }
 
   destroy(): void {
-    this.cancelPendingCommand();
+    this.commands.cancel();
     this.cancelAnimation();
-    this.uninstallTap();
+    cancelAnimationFrame(this.fadeRaf);
+    for (const uninstall of this.uninstall) uninstall();
     this.opts.container.replaceChildren();
     this.tokensValue = [];
     this.spans = [];

@@ -15,6 +15,7 @@ export const ALIAS_GROUPS: string[][] = [
     'key',
     'activation',
     'activate',
+    'upgrade',
   ],
   ['invoice', 'receipt', 'billing', 'tax', 'vat'],
   ['microphone', 'mic', 'audio', 'input'],
@@ -34,9 +35,10 @@ export const ALIAS_GROUPS: string[][] = [
   ['sync', 'syncing', 'transfer', 'restore', 'move'],
   ['mac', 'macos', 'macbook'],
   ['web', 'browser', 'chrome', 'safari', 'edge', 'pwa'],
-  ['update', 'updates', 'sparkle', 'version'],
-  ['refund', 'money', 'cancel', 'cancellation'],
-  ['deactivate', 'deactivation', 'device', 'devices', 'slot'],
+  ['update', 'updates', 'version'],
+  ['refund', 'money'],
+  ['cancel', 'cancellation', 'unsubscribe'],
+  ['device', 'devices', 'computer', 'computers'],
 ];
 
 const ALIAS = new Map<string, string>();

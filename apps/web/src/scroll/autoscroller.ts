@@ -1,5 +1,6 @@
 // Sound / Constant scrolling wrapper around the core AutoScroller (spec §8.1).
 import { AutoScroller as CoreAutoScroller } from '@gotoprompter/prompter-core';
+import type { ScriptToken } from '@gotoprompter/prompter-core';
 import type { PrompterController } from '../prompter/prompter-controller';
 import type { Settings } from '../state/settings';
 import { SoundGate } from './sound-gate';
@@ -20,6 +21,8 @@ export class AutoScroller {
   private sessionId = 0;
   private timer: ReturnType<typeof setInterval> | null = null;
   private core: CoreAutoScroller | null = null;
+  /** The words `core` counts; another script on screen needs a new one. */
+  private tokens: readonly ScriptToken[] | null = null;
   private lastTickAt = 0;
   private lastSoundSeen = -Infinity;
   readonly gate: SoundGate;
@@ -44,11 +47,7 @@ export class AutoScroller {
 
     if (mode === 'sound') {
       try {
-        const stream = await this.gate.start(this.deps.getAudioDeviceId());
-        stream.getAudioTracks()[0]?.addEventListener('ended', () => {
-          this.stop();
-          this.deps.onTrackEnded?.();
-        });
+        this.watch(await this.gate.start(this.deps.getAudioDeviceId()));
       } catch {
         return false;
       }
@@ -59,16 +58,24 @@ export class AutoScroller {
       }
     }
 
-    this.core = new CoreAutoScroller(
-      controller.tokens,
-      () => controller.index,
-      (i) => controller.setIndexFromScroller(i),
-      { mode, scrollSpeed: settings.scrollSpeed },
-    );
     this.lastTickAt = performance.now();
-    this.lastSoundSeen = -Infinity;
     this.timer = setInterval(() => this.tick(), TICK_MS);
     return true;
+  }
+
+  /** The microphone was unplugged: go on with the one that is left, or stop and say so. */
+  private watch(stream: MediaStream): void {
+    stream.getAudioTracks()[0]?.addEventListener('ended', () => {
+      const sessionId = this.sessionId;
+      this.gate.start(null).then(
+        (next) => this.watch(next),
+        () => {
+          if (sessionId !== this.sessionId) return;
+          this.stop();
+          this.deps.onTrackEnded?.();
+        },
+      );
+    });
   }
 
   stop(): void {
@@ -77,6 +84,7 @@ export class AutoScroller {
     this.timer = null;
     this.gate.stop();
     this.core = null;
+    this.tokens = null;
   }
 
   /** Live speed changes from the settings slider. */
@@ -84,10 +92,24 @@ export class AutoScroller {
     this.core?.setSpeed(wordsPerSecond);
   }
 
+  private coreFor(controller: PrompterController): CoreAutoScroller {
+    if (this.core && this.tokens === controller.tokens) return this.core;
+    const { scrollingMode, scrollSpeed } = this.deps.getSettings();
+    this.tokens = controller.tokens;
+    this.core = new CoreAutoScroller(
+      controller.tokens,
+      () => controller.index,
+      (i) => controller.setIndexFromScroller(i),
+      { mode: scrollingMode === 'sound' ? 'sound' : 'constant', scrollSpeed },
+    );
+    this.lastSoundSeen = -Infinity;
+    return this.core;
+  }
+
   private tick(): void {
-    const core = this.core;
     const controller = this.deps.controller();
-    if (!core || !controller) return;
+    if (!controller) return;
+    const core = this.coreFor(controller);
     const now = performance.now();
     if (
       this.deps.getSettings().scrollingMode === 'sound' &&

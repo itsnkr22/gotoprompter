@@ -4,6 +4,7 @@ import {
   SESSION_ONLY_KEYS,
   clampRange,
   clampSettings,
+  toggleMirror,
   useSettingsStore,
 } from '../src/state/settings';
 
@@ -20,6 +21,20 @@ describe('settings', () => {
     expect(DEFAULT_SETTINGS.voiceCommandsEnabled).toBe(false);
     expect(DEFAULT_SETTINGS.highlightActiveWord).toBe(true);
     expect(DEFAULT_SETTINGS.languageSetting).toBe('auto');
+  });
+
+  it('toggleMirror goes back to the flips that were on last', () => {
+    const flips = () => {
+      const { mirrorVertical, mirrorHorizontal } = useSettingsStore.getState();
+      return [mirrorVertical, mirrorHorizontal];
+    };
+    expect(toggleMirror()).toBe(true);
+    expect(flips()).toEqual([true, false]);
+    useSettingsStore.setState({ mirrorVertical: false, mirrorHorizontal: true });
+    expect(toggleMirror()).toBe(false);
+    expect(flips()).toEqual([false, false]);
+    toggleMirror();
+    expect(flips()).toEqual([false, true]);
   });
 
   it('clampRange clamps and snaps to step', () => {

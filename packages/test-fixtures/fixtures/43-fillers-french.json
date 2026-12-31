@@ -1,0 +1,399 @@
+{
+  "script": "Si vous faites une pause, elle attend. Si vous sautez un passage, elle vous suit. Et si vous revenez en arrière, elle revient avec vous.\n\nMerci beaucoup d'avoir regardé, et à la prochaine.",
+  "options": {
+    "locale": "fr-FR"
+  },
+  "events": [
+    {
+      "transcript": "si vous faites une"
+    },
+    {
+      "transcript": "si vous faites une pause"
+    },
+    {
+      "transcript": "si vous faites une pause et"
+    },
+    {
+      "transcript": "si vous faites une pause et là"
+    },
+    {
+      "transcript": "si vous faites une pause et là si"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter un"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter un passage"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter un passage elle vous suit"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "si vous revenez en arrière"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "si vous sautez un passage"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "Si",
+      "clean": "si",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "vous",
+      "clean": "vous",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "faites",
+      "clean": "faites",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "une",
+      "clean": "une",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "pause,",
+      "clean": "pause",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "elle",
+      "clean": "elle",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "attend.",
+      "clean": "attend",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 6
+    },
+    {
+      "raw": "Si",
+      "clean": "si",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "vous",
+      "clean": "vous",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "sautez",
+      "clean": "sautez",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "un",
+      "clean": "un",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "passage,",
+      "clean": "passage",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "elle",
+      "clean": "elle",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "vous",
+      "clean": "vous",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "suit.",
+      "clean": "suit",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 14
+    },
+    {
+      "raw": "Et",
+      "clean": "et",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "si",
+      "clean": "si",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 16
+    },
+    {
+      "raw": "vous",
+      "clean": "vous",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 17
+    },
+    {
+      "raw": "revenez",
+      "clean": "revenez",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 18
+    },
+    {
+      "raw": "en",
+      "clean": "en",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 19
+    },
+    {
+      "raw": "arrière,",
+      "clean": "arrière",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 20
+    },
+    {
+      "raw": "elle",
+      "clean": "elle",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 21
+    },
+    {
+      "raw": "revient",
+      "clean": "revient",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 22
+    },
+    {
+      "raw": "avec",
+      "clean": "avec",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 23
+    },
+    {
+      "raw": "vous.",
+      "clean": "vous",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 24
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 25
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 26
+    },
+    {
+      "raw": "Merci",
+      "clean": "merci",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 27
+    },
+    {
+      "raw": "beaucoup",
+      "clean": "beaucoup",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 28
+    },
+    {
+      "raw": "d'avoir",
+      "clean": "davoir",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 29
+    },
+    {
+      "raw": "regardé,",
+      "clean": "regardé",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 30
+    },
+    {
+      "raw": "et",
+      "clean": "et",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 31
+    },
+    {
+      "raw": "à",
+      "clean": "à",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 32
+    },
+    {
+      "raw": "la",
+      "clean": "la",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 33
+    },
+    {
+      "raw": "prochaine.",
+      "clean": "prochaine",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 34
+    }
+  ],
+  "expectIndexAfterEach": [
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    10,
+    11,
+    12,
+    15,
+    15,
+    21,
+    21,
+    12
+  ],
+  "expectResults": [
+    "near",
+    "near",
+    "none",
+    "none",
+    "none",
+    "none",
+    "near",
+    "near",
+    "near",
+    "near",
+    "utterance",
+    "near",
+    "utterance",
+    "jump"
+  ]
+}

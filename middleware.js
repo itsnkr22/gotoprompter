@@ -11,7 +11,7 @@ export const config = {
     '/((?!_md/|_astro/|app/).*\\.md)',
     '/api/md',
     '/api/md/:path*',
-    '/:page(web|pricing|support|changelog|about|privacy|terms|refund-policy|download|license){/}?',
+    '/:page(web|pricing|support|changelog|about|privacy|terms|refund-policy|download){/}?',
     '/:section(mac|blog){/:slug}?{/}?',
   ],
 };

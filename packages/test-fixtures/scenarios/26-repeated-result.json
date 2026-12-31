@@ -1,0 +1,26 @@
+{
+  "script": "You are listening to Morning Bread Radio. Today we talk about ovens, flour and patience, and we answer your letters.\nThat was all for today. Stay with us, this was Morning Bread Radio.",
+  "events": [
+    {
+      "transcript": "you are listening to"
+    },
+    {
+      "transcript": "you are listening to morning bread radio"
+    },
+    {
+      "transcript": "you are listening to morning bread radio"
+    },
+    {
+      "transcript": "you are listening to morning bread radio"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "today we talk about ovens"
+    },
+    {
+      "transcript": "today we talk about ovens"
+    }
+  ]
+}

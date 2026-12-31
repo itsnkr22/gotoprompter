@@ -1,0 +1,110 @@
+{
+  "script": "का घर और की किताब के पास को देखो",
+  "options": {
+    "locale": "hi-IN"
+  },
+  "events": [
+    {
+      "transcript": "का घर"
+    },
+    {
+      "transcript": "का घर और की"
+    },
+    {
+      "transcript": "का घर और की किताब के पास"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "का",
+      "clean": "का",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "घर",
+      "clean": "घर",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "और",
+      "clean": "और",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "की",
+      "clean": "की",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "किताब",
+      "clean": "किताब",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "के",
+      "clean": "के",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "पास",
+      "clean": "पास",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "को",
+      "clean": "को",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "देखो",
+      "clean": "देखो",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    }
+  ],
+  "expectIndexAfterEach": [
+    2,
+    4,
+    7
+  ],
+  "expectResults": [
+    "near",
+    "near",
+    "near"
+  ]
+}

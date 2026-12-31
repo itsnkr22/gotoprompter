@@ -12,6 +12,9 @@
       "transcript": "今日 は 晴れ です"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "明日 も 晴れる"
     },
     {
@@ -111,14 +114,16 @@
     }
   ],
   "expectIndexAfterEach": [
-    1,
     2,
-    6,
-    7
+    5,
+    5,
+    8,
+    10
   ],
   "expectResults": [
     "near",
     "near",
+    "utterance",
     "near",
     "near"
   ]

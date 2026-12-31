@@ -1,0 +1,194 @@
+{
+  "script": "Thank you so much for watching, and see you in the next one.",
+  "options": {},
+  "events": [
+    {
+      "transcript": "thank you so much for watching and see you in the"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next in the"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next in the next"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next in the next won"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "tap": 10
+    },
+    {
+      "transcript": "in the next"
+    },
+    {
+      "transcript": "in the next won"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "command": "go finish"
+    },
+    {
+      "transcript": "hello again"
+    },
+    {
+      "transcript": "hello again everybody"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "Thank",
+      "clean": "thank",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "you",
+      "clean": "you",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "so",
+      "clean": "so",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "much",
+      "clean": "much",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "for",
+      "clean": "for",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "watching,",
+      "clean": "watching",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "and",
+      "clean": "and",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "see",
+      "clean": "see",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "you",
+      "clean": "you",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "in",
+      "clean": "in",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "next",
+      "clean": "next",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "one.",
+      "clean": "one",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 12
+    }
+  ],
+  "expectIndexAfterEach": [
+    11,
+    12,
+    12,
+    12,
+    13,
+    13,
+    10,
+    12,
+    13,
+    13,
+    12,
+    12,
+    12
+  ],
+  "expectResults": [
+    "near",
+    "near",
+    "none",
+    "none",
+    "near",
+    "utterance",
+    "tap",
+    "near",
+    "near",
+    "utterance",
+    "command:go finish",
+    "none",
+    "none"
+  ]
+}

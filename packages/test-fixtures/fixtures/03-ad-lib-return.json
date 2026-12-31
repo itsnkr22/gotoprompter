@@ -32,10 +32,19 @@
       "transcript": "welcome to the kitchen todays recipe is a simple tomato"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "by the way my neighbour dropped by yesterday with a basket of apples from her garden which was lovely"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "and she stayed for tea while we talked about the weather"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "anyway start by heating the olive"
@@ -335,6 +344,9 @@
     11,
     11,
     11,
+    11,
+    11,
+    11,
     26
   ],
   "expectResults": [
@@ -348,8 +360,11 @@
     "near",
     "near",
     "near",
+    "utterance",
     "none",
+    "utterance",
     "none",
+    "utterance",
     "jump"
   ]
 }

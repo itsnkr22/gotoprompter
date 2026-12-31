@@ -1,32 +1,33 @@
 import { expect, test } from '@playwright/test';
+import articles from '../../src/content/support/articles.json' with { type: 'json' };
 
 test.describe('support centre', () => {
-  test('search "license" filters and ranks; chips filter by platform', async ({ page }) => {
+  test('search "plan" filters and ranks; chips filter by platform', async ({ page }) => {
     await page.goto('/support/');
     const input = page.getByRole('searchbox', { name: 'Search questions and answers' });
-    await input.fill('license');
+    await input.fill('plan');
     const items = page.locator('.support .list details');
     await expect(items.first()).toBeVisible();
     const count = await items.count();
-    expect(count).toBeGreaterThanOrEqual(5);
+    expect(count).toBeGreaterThanOrEqual(3);
     expect(count).toBeLessThan(20);
     await expect(items.first()).toHaveAttribute('open', '');
     await page.getByRole('button', { name: '#web' }).click();
-    await expect(items).toHaveCount(1); // free-vs-pro is the only web article matching "license"
+    await expect(items).toHaveCount(2); // free-vs-pro, and text-formatting ("plain" is one letter off "plan")
     await page.getByRole('button', { name: 'All', exact: true }).click();
     await expect(items.first()).toBeVisible();
   });
 
   test('deep link opens and scrolls to the article; copy link works', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('/support/#activate-license');
-    const article = page.locator('#activate-license');
+    await page.goto('/support/#restore-purchase');
+    const article = page.locator('#restore-purchase');
     await expect(article).toHaveAttribute('open', '');
     await expect(article).toBeInViewport();
     await article.getByRole('button', { name: 'Copy link to this answer' }).click();
     await expect(article.getByRole('button', { name: 'Link copied!' })).toBeVisible();
     const clip = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clip).toBe('http://localhost:4321/support/#activate-license');
+    expect(clip).toBe('http://localhost:4321/support/#restore-purchase');
   });
 
   test('empty state and clear; contact dialog gating', async ({ page }) => {
@@ -34,7 +35,7 @@ test.describe('support centre', () => {
     await page.getByRole('searchbox').fill('zzqqxx');
     await expect(page.getByText('No matching answers yet')).toBeVisible();
     await page.getByRole('button', { name: 'Clear search & filters' }).click();
-    await expect(page.locator('.support .list details')).toHaveCount(20);
+    await expect(page.locator('.support .list details')).toHaveCount(articles.length);
     await page.getByRole('button', { name: 'Still need a hand? Email us' }).click();
     const dialog = page.locator('.contact-dialog');
     await expect(dialog).toBeVisible();

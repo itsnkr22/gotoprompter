@@ -1,8 +1,8 @@
 [
   {
     "id": "invisible",
-    "title": "Invisible to others",
-    "text": "Excluded from screen capture by macOS. Zoom, Teams, Meet, OBS and QuickTime never see it.",
+    "title": "Hidden from screen sharing",
+    "text": "Asks macOS to leave the window out of screen shares and recordings. On by default; do a quick test with your call app.",
     "video": "01-invisible"
   },
   {
@@ -25,14 +25,14 @@
   },
   {
     "id": "languages",
-    "title": "60+ languages",
+    "title": "22 languages, on your Mac",
     "text": "Apple's on-device recognition, with the language detected from your script.",
     "video": "05-languages"
   },
   {
     "id": "scripts",
     "title": "Script library",
-    "text": "Keep your last 100 scripts. Search, edit, copy and relaunch in a click.",
+    "text": "Keep every script you write. Search, edit, copy and relaunch in a click.",
     "video": "06-scripts"
   },
   {
@@ -70,5 +70,20 @@
     "title": "Dark & light",
     "text": "Glass or solid background, dark or light, so it reads well on any desktop.",
     "video": "12-dark-light"
+  },
+  {
+    "id": "rig",
+    "title": "Full screen and mirror",
+    "text": "Fills a second display with large text and flips it either way, for teleprompter glass."
+  },
+  {
+    "id": "remote",
+    "title": "Pedals, remotes, controllers",
+    "text": "Start, pause and move with a foot pedal, a presentation remote or a game controller. You choose what each button does."
+  },
+  {
+    "id": "commands",
+    "title": "Voice commands in your words",
+    "text": "Say “next paragraph” or “go to the end” in the language of your script, or set your own phrases."
   }
 ]

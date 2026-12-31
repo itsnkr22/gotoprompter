@@ -1,0 +1,50 @@
+{
+  "script": "Si vous faites une pause, elle attend. Si vous sautez un passage, elle vous suit. Et si vous revenez en arrière, elle revient avec vous.\n\nMerci beaucoup d'avoir regardé, et à la prochaine.",
+  "options": {
+    "locale": "fr-FR"
+  },
+  "events": [
+    {
+      "transcript": "si vous faites une"
+    },
+    {
+      "transcript": "si vous faites une pause"
+    },
+    {
+      "transcript": "si vous faites une pause et"
+    },
+    {
+      "transcript": "si vous faites une pause et là"
+    },
+    {
+      "transcript": "si vous faites une pause et là si"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter un"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter un passage"
+    },
+    {
+      "transcript": "si vous faites une pause et là si vous sauter un passage elle vous suit"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "si vous revenez en arrière"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "si vous sautez un passage"
+    }
+  ]
+}

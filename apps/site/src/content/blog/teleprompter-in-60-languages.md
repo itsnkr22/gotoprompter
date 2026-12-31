@@ -4,7 +4,7 @@ metaTitle: "How a teleprompter detects your language"
 description: "How a voice-following teleprompter works out your script's language from its alphabet and wording, handles right-to-left text, and copes with mixed scripts."
 keywords: [multilingual teleprompter, teleprompter languages, speech recognition]
 date: 2026-10-29
-updated: 2026-11-13
+updated: 2026-12-30
 image: /images/blog/teleprompter-in-60-languages.jpg
 imageAlt: Script text in several scripts and alphabets
 ---
@@ -21,7 +21,7 @@ The first pass is the alphabet. Many writing systems belong to exactly one of th
 
 The second pass is wording, for everything written in Latin letters and the remaining Cyrillic. A language-identification model compares the text against the letter patterns of about sixty languages. A few sentences are enough for most of them. Close relatives need more: one line of Danish can pass for Norwegian, a paragraph cannot.
 
-Between the two passes the web app recognises 51 of its 65 languages on its own. The other 14 are ones no detector separates reliably from a neighbour, such as Malay from Indonesian or Croatian from Serbian, and you pick those from the menu once. The Mac app does the same job against the locales Apple's on-device recognition offers, which is more than sixty. If the guess is wrong, or the script is too short to be sure, the app says so and you choose manually.
+Between the two passes the web app recognises 51 of its 65 languages on its own. The other 14 are ones no detector separates reliably from a neighbour, such as Malay from Indonesian or Croatian from Serbian, and you pick those from the menu once. The Mac app does the same for the 22 languages that Apple's recognition handles on the Mac itself. If the guess is wrong, or the script is too short to be sure, the app says so and you choose manually.
 
 ## Right-to-left text and regional accents
 
@@ -35,7 +35,7 @@ Detection happens on the device as well. The text never leaves the app to be cla
 
 Where recognition runs matters for privacy, for latency and for whether the thing works on a plane.
 
-On Mac, gotoprompter uses Apple's Speech framework with on-device recognition. The audio is processed locally, nothing is sent anywhere, and it works offline once the dictation model for a language is installed, which macOS handles automatically for most languages in System Settings. The set of supported languages is Apple's, which is why we say "60+" rather than a fixed number: it grows with macOS releases.
+On Mac, gotoprompter uses Apple's Speech framework with on-device recognition. The audio is processed locally, nothing is sent anywhere, and it works offline once the speech model for a language is on the Mac. On macOS 26 the app fetches the model the first time you use a language; on macOS 14 and 15 you add it in System Settings under Keyboard, Dictation. The set of languages is Apple's. On macOS 26 it is 22, with 43 regional variants: Arabic, Cantonese, Chinese, Danish, Dutch, English, Finnish, French, German, Hebrew, Italian, Japanese, Korean, Malay, Norwegian, Portuguese, Russian, Spanish, Swedish, Thai, Turkish and Vietnamese. Apple recognises more languages on its servers, but we don't use those, because your voice would leave the Mac.
 
 In the browser, the web app uses the Web Speech API, which means the browser does the listening, not us. Where that happens depends on the browser and the language: Safari can recognise many languages on the device, while Chrome and Edge normally pass the audio to their vendor's speech service, which is also why voice scrolling there needs a connection. The browser's own privacy policy governs that, and we mention it in ours. Your script text is never sent anywhere either way. Firefox does not ship the API at all, so voice scrolling is unavailable there and the app offers Sound and Constant modes instead; those two work offline in every browser.
 
@@ -63,7 +63,7 @@ Switching modes takes one click, and the display settings carry over, so trying 
 
 **Which languages does the web app support?** Sixty-five: most European languages, Arabic, Hebrew, Persian and Urdu, Hindi, Bengali, Tamil, Telugu and other Indian languages, Chinese, Cantonese, Japanese, Korean, Thai, Vietnamese, Indonesian, Filipino, Swahili, Afrikaans and more. The full list is in the language menu inside the app, with the automatically detected ones marked. Which of them a given browser can actually recognise is up to that browser; if it cannot, the app tells you and falls back to English.
 
-**Does the Mac app need an internet connection to download a language?** The first time you use a language, macOS may download its on-device dictation model. After that recognition works fully offline.
+**Does the Mac app need an internet connection to download a language?** Once per language. The first time you use one, macOS downloads its speech model; after that recognition works fully offline.
 
 **My script is in English but I have an accent. Will it track?** Yes. Recognizers are trained on many accents, and the matcher tolerates occasional misheard words because it looks for runs of matching words, not perfection. If it lags, a closer microphone helps more than anything else.
 

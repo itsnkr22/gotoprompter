@@ -7,10 +7,10 @@ export interface ScriptToken {
   index: number;
   /** Displayed text ('' for break, '🛑' for stop). */
   raw: string;
-  /** Matching key: lowercase letters + digits only; '' when nothing remains. */
+  /** Matching key: lowercase letters, their marks, and digits; '' when nothing remains. */
   clean: string;
   kind: TokenKind;
-  /** Never matched by voice, never costs autoscroll time, never highlighted. */
+  /** Notes, breaks and pure symbols: never matched by voice, cost no autoscroll time, never highlighted. */
   skip: boolean;
   /** Inside [square brackets]. */
   isNote: boolean;
@@ -26,11 +26,13 @@ export interface TokenizeOptions {
 }
 
 export interface MatcherOptions {
-  /** 1..10 — size of the near window (number of speakable tokens inspected). */
+  /** 1..10 — how many script words may be skipped at once around the reading position. */
   lookaheadWords: number;
   locale?: string;
-  /** Words that may not, on their own, trigger a whole-script jump. */
+  /** Common words: half the evidence of others, and never the reason for a whole-script jump. */
   stopwords?: ReadonlySet<string>;
+  /** false: only follow the words around the reading position, never jump elsewhere. Default true. */
+  wholeScript?: boolean;
 }
 
 export type MatchResult =
@@ -39,12 +41,32 @@ export type MatchResult =
   | { type: 'none' }
   | { type: 'finished' };
 
-export type CommandName = 'go start' | 'go finish' | 'go next' | 'go back';
+/** 'go next' and 'go back' move by paragraph. The last two are for the host; they move nothing. */
+export type CommandName =
+  | 'go start'
+  | 'go finish'
+  | 'go next'
+  | 'go back'
+  | 'next sentence'
+  | 'previous sentence'
+  | 'mirror'
+  | 'follow mouse';
 export type CommandResult = { command: CommandName } | null;
 
+/** What can be said for each command. A command that is missing or has no phrases cannot be spoken. */
+export type CommandPhrases = Readonly<Partial<Record<CommandName, readonly string[]>>>;
+
 export interface CommandState {
-  /** Initially true. Set to false after a command fires; re-armed when a non-command update arrives. */
+  /** False after a command fired, until an update does not end in one. */
   armed: boolean;
+  /**
+   * Words in the transcript when command words were last dealt with: they ran, or the script says them.
+   * The recogniser repeating or correcting those words is not a new command.
+   */
+  settledAt: number;
+  /** The command words themselves, and how many commands in a row the transcript ended with. */
+  settledPhrase: readonly string[];
+  settledCommands: number;
 }
 
 export type AutoScrollMode = 'sound' | 'constant';
@@ -66,13 +88,4 @@ export interface LanguageEntry {
   /** ISO 639-1 code. */
   iso: string;
   rtl?: true;
-}
-
-/** Internal engine state shape (exposed for hosts that want to snapshot it). */
-export interface EngineState {
-  tokens: ScriptToken[];
-  currentIndex: number;
-  lastMatchedClean: string;
-  recentSpoken: string[];
-  commandArmed: boolean;
 }

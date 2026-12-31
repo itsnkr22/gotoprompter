@@ -1,0 +1,53 @@
+{
+  "script": "Eins zwei drei.\nDer nächste Satz ist wichtig.\nVier fünf sechs.\nSieben acht neun.",
+  "options": {
+    "locale": "de-DE"
+  },
+  "events": [
+    {
+      "transcript": "eins zwei"
+    },
+    {
+      "transcript": "eins zwei springt zum Ende"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "vorigen Absatz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "geht zum Anfang"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "tap": 4
+    },
+    {
+      "transcript": "der nächsten Satz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "folgt der Maus"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "spiele den Text"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "nächsten Platz"
+    }
+  ]
+}

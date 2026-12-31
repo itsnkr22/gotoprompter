@@ -18,7 +18,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'autoUpdate' reloads the page after a release, in the middle of a recording if need be.
+      registerType: 'prompt',
       includeAssets: [
         'icons/favicon.ico',
         'icons/favicon.svg',

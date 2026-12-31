@@ -25,6 +25,8 @@ export class SoundGate {
   private data: Uint8Array | null = null;
   private raf = 0;
   private running = false;
+  /** Counts start and stop, so a microphone that is granted too late is switched off again. */
+  private session = 0;
 
   constructor(private readonly getSensitivity: () => number) {}
 
@@ -34,9 +36,14 @@ export class SoundGate {
 
   async start(deviceId: string | null): Promise<MediaStream> {
     this.stop();
+    const session = this.session;
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: deviceId ? { deviceId: { exact: deviceId } } : true,
     });
+    if (session !== this.session) {
+      stream.getTracks().forEach((t) => t.stop());
+      throw new Error('stopped while waiting for the microphone');
+    }
     const Ctx =
       window.AudioContext ??
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -55,6 +62,8 @@ export class SoundGate {
 
   private poll = (): void => {
     if (!this.running || !this.analyser || !this.data) return;
+    // iOS suspends the audio for a phone call or Siri and leaves waking it to us.
+    if (this.ctx && this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
     this.analyser.getByteTimeDomainData(this.data as Uint8Array<ArrayBuffer>);
     const rms = rmsOf(this.data);
     this.level = rms;
@@ -63,6 +72,7 @@ export class SoundGate {
   };
 
   stop(): void {
+    this.session++;
     this.running = false;
     if (this.raf) cancelAnimationFrame(this.raf);
     this.raf = 0;

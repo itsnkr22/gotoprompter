@@ -40,10 +40,9 @@
       "title": "Help",
       "links": [
         { "label": "Support", "href": "/support/" },
-        { "label": "Download", "href": "/download/" },
-        { "label": "License & billing", "href": "/license/" },
+        { "label": "Download for Mac", "href": "/download/" },
         { "label": "Contact", "href": "mailto:{SUPPORT_EMAIL}" },
-        { "label": "Refund policy", "href": "/refund-policy/" }
+        { "label": "Refunds", "href": "/refund-policy/" }
       ]
     },
     {

@@ -1,18 +1,27 @@
 ---
 import { APP_NAME, SUPPORT_EMAIL } from '../../brand';
 import Legal from '../../layouts/Legal.astro';
-const updated = 'November 5, 2026';
+const updated = 'December 29, 2026';
 ---
 
-<Legal title="Terms of service" description={`The terms for using the ${APP_NAME} web app and the ${APP_NAME} Mac app, including the licence and payment terms.`}>
+<Legal title="Terms of service" description={`The terms for using the ${APP_NAME} web app and the ${APP_NAME} Mac app, including how Mac App Store purchases, renewals and refunds work.`}>
   <h2>Web app</h2>
-  <p>The web app is free for personal and commercial use. Its source code is published under the MIT licence; the hosted service is provided as-is, may change, and may be discontinued. Don't abuse the service — for example by hammering the Google Docs proxy or using it for anything other than loading your own documents into the teleprompter.</p>
+  <p>The web app is free for personal and commercial use. Its source code is published under the MIT licence; the hosted service is provided as-is, may change, and may be discontinued. Don't abuse the service — for example by hammering the Google Docs import or using it for anything other than loading your own documents into the teleprompter.</p>
   <h2>Mac app</h2>
-  <p>The Mac app is licensed, not sold. A license key is personal, works on up to 3 Macs at a time, may not be resold or shared, and the licensing mechanism may not be reverse engineered or circumvented. We may disable keys obtained fraudulently or through a chargeback. Pro renews yearly until cancelled from the billing portal. Lifetime covers all future versions of {APP_NAME} for Mac. The free tier is free for as long as we ship it.</p>
-  <h2>Payments</h2>
-  <p>Dodo Payments is the merchant of record: it sells you the licence, charges your payment method, and collects applicable taxes at checkout. Prices are shown in USD. Refunds follow our <a href="/refund-policy/">refund policy</a>.</p>
+  <p>The Mac app is distributed through Apple's Mac App Store and licensed to you, not sold. Your use of it is covered by Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">standard licence agreement for apps</a>, together with the Apple Media Services terms you accepted with your Apple Account. If these terms and Apple's licence agreement conflict about the Mac app, Apple's agreement applies.</p>
+  <p>The app is free for three custom scripts plus a demo script. Pro and Lifetime remove that limit.</p>
+  <h2>Purchases and renewals</h2>
+  <ul>
+    <li><strong>Pro</strong> is a yearly subscription. Apple charges your Apple Account when you confirm the purchase. It renews automatically at the price shown in the app unless you cancel at least 24 hours before the current period ends.</li>
+    <li><strong>Lifetime</strong> is a single payment. It covers all future versions of {APP_NAME} for Mac and does not renew.</li>
+    <li><strong>To cancel Pro</strong>, use your subscriptions in the App Store. You keep Pro until the end of the period you paid for. Buying Lifetime or deleting the app does not cancel a subscription.</li>
+    <li><strong>Prices</strong> on this website are in US dollars. The App Store shows the price for your country, with any tax, before you pay.</li>
+    <li><strong>Refunds</strong> are handled by Apple. See <a href="/refund-policy/">how refunds work</a>.</li>
+  </ul>
+  <h2>Screen sharing</h2>
+  <p>The Mac app asks macOS to leave its window out of screen sharing and recordings. Whether that works can depend on your macOS version and on the app doing the capture, so we can't guarantee it. Test it with your own setup before you rely on it.</p>
   <h2>Liability</h2>
-  <p>Both apps are provided as-is, without warranty of any kind. To the extent the law allows, we are not liable for lost recordings, missed calls, lost scripts, or any indirect or consequential damage. Where liability cannot be excluded, it is limited to the amount you paid us in the preceding 12 months.</p>
+  <p>Both apps are provided as-is, without warranty of any kind. To the extent the law allows, we are not liable for lost recordings, missed calls, lost scripts, or any indirect or consequential damage. Where liability cannot be excluded, it is limited to the amount you paid for the app in the preceding 12 months. Nothing here limits rights you have under consumer law.</p>
   <h2>Contact</h2>
   <p>Questions about these terms: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
   <p class="muted">Last updated: {updated}.</p>

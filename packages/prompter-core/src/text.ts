@@ -1,20 +1,25 @@
 // Text utilities from docs/ENGINE_SPEC.md §3.1 and §3.3.
 
-const NON_ALNUM = /[^\p{L}\p{N}]/gu;
-const EMOJI = /\p{Extended_Pictographic}/u;
+/** Everything but letters, digits and the marks that belong to letters (Hindi and Thai vowels, tones). */
+const NOT_IN_WORDS = /[^\p{L}\p{N}\p{Mn}\p{Mc}]/gu;
+/**
+ * Marks that recognisers leave out or that are not part of a word: Hebrew points, Arabic vowel signs,
+ * marks for symbols, variation selectors.
+ */
+const DROPPED_MARKS =
+  /[\u0591-\u05C7]|[\u0610-\u061A]|[\u064B-\u065F]|\u0670|[\u06D6-\u06ED]|[\u20D0-\u20FF]|[\uFE00-\uFE0F]|[\u{E0100}-\u{E01EF}]/gu;
 const SENTENCE_END = /[.!?。！？؟]["'”’)\]]*$/u;
 const LETTER = /\p{L}/gu;
 const SPACELESS_SCRIPT =
-  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/gu;
-const SEGMENT_LANGUAGES = new Set(['ja', 'zh', 'th', 'km', 'lo', 'my']);
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u30FC\p{Script=Hangul}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/gu;
+/** Letters and punctuation of scripts that put no spaces between words (not Hangul, which does). */
+const NO_SPACES =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u30FC\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}\u3000-\u303F\uFF00-\uFFEF]/u;
+const SEGMENT_LANGUAGES = new Set(['ja', 'zh', 'yue', 'th', 'km', 'lo', 'my']);
 
-/** Lowercase, NFC-normalised letters and digits only. '' when nothing remains. */
+/** Lowercase, NFC-normalised letters with their marks, and digits. '' when nothing remains. */
 export function cleanWord(piece: string): string {
-  return piece.normalize('NFC').replace(NON_ALNUM, '').toLowerCase();
-}
-
-export function isEmoji(piece: string): boolean {
-  return EMOJI.test(piece);
+  return piece.normalize('NFC').replace(NOT_IN_WORDS, '').replace(DROPPED_MARKS, '').toLowerCase();
 }
 
 export function isSentenceEnd(piece: string): boolean {
@@ -37,6 +42,16 @@ export function needsSegmentation(text: string, locale?: string): boolean {
   if (letters === 0) return false;
   const spaceless = text.match(SPACELESS_SCRIPT)?.length ?? 0;
   return spaceless / letters > 0.3;
+}
+
+/**
+ * Whether a space belongs between two neighbouring words. Chinese, Japanese, Thai and similar scripts
+ * are cut into words for matching, but written without spaces.
+ */
+export function needsSpaceBetween(a: string, b: string): boolean {
+  const last = [...a].pop();
+  const [first] = b;
+  return !(last && first && NO_SPACES.test(last) && NO_SPACES.test(first));
 }
 
 const OPENERS = new Set(['[', '(', '{', '"', '“', "'", '‘', '«', '「', '『', '（', '【']);

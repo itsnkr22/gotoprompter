@@ -1,0 +1,116 @@
+{
+  "script": "First we bake. Then we taste the warm bread together.",
+  "events": [
+    {
+      "transcript": "first we bake then we taste the warm bread together"
+    },
+    {
+      "transcript": "first we bake then we taste the warm bread together so good"
+    },
+    {
+      "transcript": "first we bake then we taste the warm bread together so good then we taste the warm"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "First",
+      "clean": "first",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "we",
+      "clean": "we",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "bake.",
+      "clean": "bake",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 2
+    },
+    {
+      "raw": "Then",
+      "clean": "then",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "we",
+      "clean": "we",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "taste",
+      "clean": "taste",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "warm",
+      "clean": "warm",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "bread",
+      "clean": "bread",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "together.",
+      "clean": "together",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 9
+    }
+  ],
+  "expectIndexAfterEach": [
+    10,
+    10,
+    8
+  ],
+  "expectResults": [
+    "near",
+    "finished",
+    "jump"
+  ]
+}

@@ -8,6 +8,9 @@
       "transcript": "bravo charlie delta"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "alpha bravo charlie delta"
     },
     {
@@ -622,12 +625,14 @@
   "expectIndexAfterEach": [
     62,
     62,
+    62,
     4,
     5
   ],
   "expectResults": [
     "tap",
     "none",
+    "utterance",
     "jump",
     "near"
   ]

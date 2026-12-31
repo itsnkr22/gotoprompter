@@ -8,37 +8,73 @@
       "transcript": "welcome to the weekly"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go forward"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "first we cover"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go to the end"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go previous"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go restart"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "welcome to"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go to the next"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go next"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "then we move"
@@ -47,22 +83,43 @@
       "transcript": "then we move forward"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "we go forward"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go to beginning"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "let us go"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go bottom"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go top"
@@ -287,49 +344,87 @@
     }
   ],
   "expectIndexAfterEach": [
-    1,
+    4,
+    4,
     6,
-    7,
+    6,
+    9,
+    9,
     23,
     23,
+    23,
+    23,
+    20,
+    20,
     20,
     20,
     0,
-    1,
+    0,
+    2,
+    2,
+    6,
+    6,
     6,
     6,
     12,
-    13,
-    14,
+    12,
+    15,
+    16,
+    16,
+    20,
+    20,
     20,
     20,
     0,
     0,
+    0,
+    0,
+    23,
+    23,
     23,
     23,
     0
   ],
   "expectResults": [
     "near",
+    "utterance",
     "command:go next",
+    "utterance",
     "near",
+    "utterance",
     "command:go finish",
+    "utterance",
     "none",
+    "utterance",
     "command:go back",
+    "utterance",
     "none",
+    "utterance",
     "command:go start",
+    "utterance",
     "near",
+    "utterance",
     "command:go next",
+    "utterance",
     "none",
+    "utterance",
     "command:go next",
+    "utterance",
     "near",
     "near",
+    "utterance",
     "command:go next",
+    "utterance",
     "none",
+    "utterance",
     "command:go start",
+    "utterance",
     "none",
+    "utterance",
     "command:go finish",
+    "utterance",
     "none",
+    "utterance",
     "command:go start"
   ]
 }

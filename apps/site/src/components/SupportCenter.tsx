@@ -16,7 +16,7 @@ const CHECKLIST = [
   'What went wrong and how to reproduce it',
   'A screenshot or short recording',
   "Audio issue? Your mic and how it's connected",
-  'Purchase issue? The email used at checkout and the last 4 characters of your key',
+  'Purchase issue? Your plan, and what Settings → Plan → Restore Purchases says. Never send payment details',
 ];
 
 export default function SupportCenter({ articles, appName, supportEmail }: Props) {

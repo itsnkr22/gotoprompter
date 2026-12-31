@@ -6,7 +6,7 @@ pause, and finds your place again when you skip ahead or go back.
 **Use it:** [gotoprompter.app/app/](https://gotoprompter.app/app/) · Website: [gotoprompter.app](https://gotoprompter.app)
 
 - Voice-following scrolling, plus sound-activated and constant-speed modes
-- 34 auto-detected languages
+- 65 languages, 51 of them detected automatically
 - Mirror mode for beam-splitter rigs
 - Built-in video recording
 - Google Docs import

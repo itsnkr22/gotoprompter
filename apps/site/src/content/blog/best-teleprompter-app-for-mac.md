@@ -4,7 +4,7 @@ metaTitle: "Mac teleprompter checklist: 5 things to test"
 description: "A criteria-based guide to picking a Mac teleprompter: voice tracking, capture exclusion, start friction, languages and pricing, with our bias stated plainly."
 keywords: [best teleprompter mac, teleprompter app macos, voice scrolling]
 date: 2026-10-31
-updated: 2026-11-13
+updated: 2026-12-29
 image: /images/blog/best-teleprompter-app-for-mac.jpg
 imageAlt: A checklist next to a Mac laptop
 ---
@@ -31,7 +31,7 @@ If you talk to a camera rather than read a news bulletin, this criterion outweig
 
 If you present over Zoom, Meet or Teams, or record your screen, the second question is whether other people can see the prompter.
 
-macOS lets an app exclude its window from screen capture. Apps that do this are invisible in every share and recording while staying visible to you. Apps that do not rely on workarounds: a second monitor, sharing a single window, or hoping nobody notices. Check that the setting exists, that it is on by default, and then verify it yourself by sharing your screen in a test meeting.
+macOS lets an app ask for its window to be left out of screen capture. When the call or recording app respects that, you see the prompter and nobody else does. It is not a guarantee: the result can depend on your macOS version and on the app doing the capture. Prompters without the setting rely on workarounds: a second monitor, sharing a single window, or hoping nobody notices. Check that the setting exists, that it is on by default, and then verify it yourself by sharing your screen in a test meeting.
 
 A related point is whether the window stays on top of full-screen apps. A prompter that disappears behind a full-screen Keynote deck is a prompter you will not use for presentations.
 
@@ -43,17 +43,17 @@ Friction decides whether you reach for the tool for a two-minute Loom or only fo
 
 ## Languages
 
-If you ever present in more than one language, check two things. First, which languages the recognizer supports; on-device Apple recognition covers more than sixty. Second, whether the app detects the language from the script or makes you pick it from a menu every time. Mixed-language scripts are a bonus: being able to bracket a foreign phrase so it is shown but not matched keeps the sync intact.
+If you ever present in more than one language, check two things. First, which languages the recognizer supports, and where. Apple's recognition on the Mac itself covers 22 languages on macOS 26; an app that lists far more sends your voice to a server for the rest. Second, whether the app detects the language from the script or makes you pick it from a menu every time. Mixed-language scripts are a bonus: being able to bracket a foreign phrase so it is shown but not matched keeps the sync intact.
 
 ## Price models
 
-Teleprompter usage is bursty, so the price model matters more than the price. The honest options are a free tier that is genuinely useful, a pay-once licence with clear update terms, and a subscription for people who prefer a smaller yearly amount. Be wary of trials that convert silently and of "free" apps whose one essential feature is paid. We wrote more in [[teleprompter-without-subscription]].
+Teleprompter usage is bursty, so the price model matters more than the price. The honest options are a free tier that is genuinely useful, a one-time purchase with clear update terms, and a subscription for people who prefer a smaller yearly amount. Be wary of trials that convert silently and of "free" apps whose one essential feature is paid. We wrote more in [[teleprompter-without-subscription]].
 
 Finally, ask where your scripts are stored and what the app sends over the network. A desktop prompter has no reason to upload your text.
 
 ## Our pick (with disclosure)
 
-We built gotoprompter, so of course we think it does well on these five criteria: whole-script voice tracking with backward scrolling, capture exclusion on by default, start-from-clipboard in one click from the menu bar, sixty-plus languages with automatic detection, and a free tier plus a Lifetime licence. That is also the order in which we built it.
+We built gotoprompter, so of course we think it does well on these five criteria: whole-script voice tracking with backward scrolling, capture exclusion on by default, start-from-clipboard in one click from the menu bar, on-device recognition in 22 languages that are detected from the script, and a free tier plus a one-time Lifetime purchase. That is also the order in which we built it.
 
 The honest way to use this article is not to take our word for it but to run the four-move tracking test on any app you are considering, including ours, and to share your screen once to see what shows up. Those two tests take three minutes and tell you more than any list.
 
@@ -65,7 +65,7 @@ The honest way to use this article is not to take our word for it but to run the
 
 **How does the free tier compare to paid?** The engine and every feature are identical. The free tier keeps three custom scripts plus a demo; Pro and Lifetime remove the limit.
 
-**Can I try it before paying?** Yes. Download the Mac app, use it with three scripts for as long as you like, and buy only if you need more.
+**Can I try it before paying?** Yes. Get the Mac app, use it with three scripts for as long as you like, and buy only if you need more.
 
 ---
 

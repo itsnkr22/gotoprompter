@@ -3,11 +3,11 @@
   "name": "Zoom",
   "platformName": "Zoom",
   "badgeText": "Works with Zoom",
-  "metaTitle": "Teleprompter for Zoom, hidden from everyone",
-  "metaDescription": "Read your notes naturally on Zoom. A floating teleprompter that follows your voice and is hidden from screen sharing and Zoom recordings.",
+  "metaTitle": "Teleprompter for Zoom, hidden on share",
+  "metaDescription": "Read your notes naturally on Zoom. A floating teleprompter that follows your voice and hides from screen sharing by default.",
   "eyebrow": "Zoom",
   "heroTitle": "The teleprompter for Zoom meetings",
-  "heroSubtitle": "Read your notes naturally while you present. The window floats over Zoom, scrolls as you speak, and never appears in a screen share or recording.",
+  "heroSubtitle": "Read your notes naturally while you present. The window floats over Zoom, scrolls as you speak, and is hidden from screen sharing by default.",
   "heroVideoId": "",
   "footerCtaHeadline": "Ready for your next Zoom call?",
   "hideSections": [],
@@ -46,7 +46,7 @@
   "faqOverrides": {
     "screen-sharing": {
       "q": "Will other Zoom participants see the teleprompter?",
-      "a": "No. When you share your screen or a window in Zoom, the prompter is hidden by macOS at the system level. Participants see your slides or screen, never the script."
+      "a": "It's built not to. When you share your screen in Zoom, the app asks macOS to leave the prompter out. Whether that works can depend on your macOS version, so do a quick test share first."
     }
   },
   "extraFaqs": [
@@ -58,12 +58,12 @@
     {
       "id": "zoom-recording",
       "q": "Will Zoom's local or cloud recording capture the window?",
-      "a": "No. The window is excluded from capture, so neither local nor cloud recordings contain it."
+      "a": "It's built not to. Recordings show what you share, and the app asks macOS to leave the prompter out of that. Make a short test recording to be sure."
     },
     {
       "id": "how-to",
       "q": "How do I use a teleprompter with Zoom?",
-      "a": "<ol><li>Launch {{APP_NAME}} from the menu bar.</li><li>Copy your script and click Start from clipboard.</li><li>Drag the transparent window next to your webcam.</li><li>Join the Zoom call and share your screen if needed — the prompter stays hidden.</li><li>Speak naturally; the script follows your voice.</li></ol>"
+      "a": "<ol><li>Launch {{APP_NAME}} from the menu bar.</li><li>Copy your script and click Start from clipboard.</li><li>Drag the transparent window next to your webcam.</li><li>Join the Zoom call and share your screen if needed. Check the share preview to confirm the prompter isn't in it.</li><li>Speak naturally; the script follows your voice.</li></ol>"
     }
   ]
 }

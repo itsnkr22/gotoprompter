@@ -9,6 +9,8 @@ export class FakeSpeechAdapter extends SpeechEmitter implements SpeechAdapter {
   startCount = 0;
   /** Set to make start() throw once (InvalidStateError simulation). */
   throwOnStart: Error | null = null;
+  /** The last final text, null while a sentence is still open. */
+  private said: string | null = '';
 
   setLanguage(locale: string): void {
     this.language = locale;
@@ -23,6 +25,7 @@ export class FakeSpeechAdapter extends SpeechEmitter implements SpeechAdapter {
     if (this.started) throw new Error('already started');
     this.started = true;
     this.startCount++;
+    this.said = '';
   }
 
   stop(): void {
@@ -31,8 +34,11 @@ export class FakeSpeechAdapter extends SpeechEmitter implements SpeechAdapter {
     this.emitEnd();
   }
 
+  /** The text of the current sentence so far. After a final one, other words begin a new sentence. */
   emit(text: string, isFinal = false): void {
-    this.emitTranscript({ text, isFinal });
+    const fresh = this.said !== null && (this.said === '' || !text.startsWith(this.said));
+    this.said = isFinal ? text : null;
+    this.emitTranscript({ text, isFinal, ...(fresh ? { fresh } : {}) });
   }
 
   override emitError(code: SpeechErrorCode, raw?: unknown): void {

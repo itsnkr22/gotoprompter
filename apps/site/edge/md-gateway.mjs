@@ -24,7 +24,7 @@ const DESCRIBED_BY = ['/llms.txt', '/llms-full.txt', '/ai.txt']
  */
 export const CONTENT_ROUTES = [
   /^\/$/,
-  /^\/(web|pricing|support|changelog|about|privacy|terms|refund-policy|download|license)\/?$/,
+  /^\/(web|pricing|support|changelog|about|privacy|terms|refund-policy|download)\/?$/,
   /^\/mac(\/[a-z0-9-]+)?\/?$/,
   /^\/blog(\/[a-z0-9-]+)?\/?$/,
 ];

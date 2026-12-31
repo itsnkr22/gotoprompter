@@ -1,0 +1,42 @@
+{
+  "script": "First we bake. Then we taste the bread! Is it good?\nNow the soup. It needs an hour.",
+  "options": {},
+  "events": [
+    {
+      "transcript": "first we bake then"
+    },
+    {
+      "transcript": "first we bake then next sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "next sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "previous sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "previous sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "mirror the text"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "then we taste"
+    }
+  ]
+}

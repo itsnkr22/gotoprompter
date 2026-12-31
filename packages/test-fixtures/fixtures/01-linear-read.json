@@ -77,6 +77,9 @@
       "transcript": "good morning and welcome back to the channel today we are building a small bookshelf from scrap wood grab a coffee and lets get started"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "anything else"
     }
   ],
@@ -333,6 +336,7 @@
     23,
     24,
     25,
+    25,
     25
   ],
   "expectResults": [
@@ -361,6 +365,7 @@
     "near",
     "near",
     "near",
+    "utterance",
     "finished"
   ]
 }

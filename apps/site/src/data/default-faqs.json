@@ -7,7 +7,7 @@
   {
     "id": "screen-sharing",
     "q": "Will the window show up during screen sharing or recordings?",
-    "a": "No. The window is excluded from screen capture by macOS, so it stays invisible in {{PLATFORM_NAME}} and every other conferencing or recording app, including QuickTime, OBS and Loom. This is a system-level exclusion, not a trick that can break mid-call. We still recommend a 10-second test before an important session."
+    "a": "It's built not to. The app asks macOS to leave its window out of screen sharing and recordings, and this is on by default. Whether {{PLATFORM_NAME}} respects it can depend on your macOS version and the app, so do a 10-second test share before an important session."
   },
   {
     "id": "apps-support",
@@ -17,7 +17,7 @@
   {
     "id": "script-storage",
     "q": "Where do I write my scripts?",
-    "a": "Wherever you already write — Google Docs, Apple Notes, Notion, Obsidian. Copy the text, click Start from clipboard in the menu bar, and the window opens with the script loaded. The app also keeps your last 100 scripts."
+    "a": "Wherever you already write — Google Docs, Apple Notes, Notion, Obsidian. Copy the text, click Start from clipboard in the menu bar, and the window opens with the script loaded. The app also keeps your scripts in a library."
   },
   {
     "id": "stage-directions",
@@ -47,7 +47,7 @@
   {
     "id": "data-privacy",
     "q": "Is my data private?",
-    "a": "Yes. Scripts and audio never leave your Mac. The app contacts the internet only to validate your license and check for updates."
+    "a": "Yes. Scripts and audio never leave your Mac. The app goes online only to check your purchases with Apple and, when needed, to get a speech model from Apple."
   },
   {
     "id": "supported-models",
@@ -57,7 +57,7 @@
   {
     "id": "pricing",
     "q": "Is the app free?",
-    "a": "It's free to use with up to 3 custom scripts, each with unlimited words and sessions, plus a demo script. If you need more scripts, upgrade to Pro (yearly) or buy Lifetime once."
+    "a": "It's free to use with up to 3 custom scripts, each with unlimited words and sessions, plus a demo script. If you need more scripts, upgrade to Pro (yearly) or buy Lifetime once, inside the app."
   },
   {
     "id": "read-naturally",

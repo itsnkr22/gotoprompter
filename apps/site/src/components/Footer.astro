@@ -4,7 +4,7 @@ import nav from '../data/nav.json';
 import { MAC_AVAILABLE } from '../launch';
 
 const year = new Date().getFullYear();
-const macOnly = new Set(['/download/', '/license/']);
+const macOnly = new Set(['/download/']);
 const columns = nav.footer.map((col) => ({
   ...col,
   links: col.links.filter((l) => MAC_AVAILABLE || !macOnly.has(l.href)),

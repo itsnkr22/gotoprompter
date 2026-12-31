@@ -1,0 +1,213 @@
+{
+  "script": "One two three.\nFour five six.\nSeven eight nine.\nTen eleven twelve.",
+  "options": {
+    "phrases": {
+      "go next": [
+        "onward"
+      ],
+      "go back": [],
+      "mirror": [
+        "looking glass",
+        "flip it"
+      ]
+    }
+  },
+  "events": [
+    {
+      "transcript": "one two"
+    },
+    {
+      "transcript": "one two onward"
+    },
+    {
+      "transcript": "one two onward onward"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go next"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go back"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "looking glass"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go to start"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "One",
+      "clean": "one",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "two",
+      "clean": "two",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "three.",
+      "clean": "three",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 2
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "Four",
+      "clean": "four",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "five",
+      "clean": "five",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "six.",
+      "clean": "six",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 6
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "Seven",
+      "clean": "seven",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "eight",
+      "clean": "eight",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "nine.",
+      "clean": "nine",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 10
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "Ten",
+      "clean": "ten",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "eleven",
+      "clean": "eleven",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "twelve.",
+      "clean": "twelve",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 14
+    }
+  ],
+  "expectIndexAfterEach": [
+    2,
+    4,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    0
+  ],
+  "expectResults": [
+    "near",
+    "command:go next",
+    "command:go next",
+    "utterance",
+    "none",
+    "utterance",
+    "none",
+    "utterance",
+    "command:mirror",
+    "utterance",
+    "command:go start"
+  ]
+}

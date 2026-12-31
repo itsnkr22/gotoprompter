@@ -51,7 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceCommandsEnabled: false,
   screenRotated: false,
   preserveFormatting: true,
-  smoothAnimations: false,
+  smoothAnimations: true,
   highlightActiveWord: true,
   fontSize: 40,
   lineHeight: 1.0,
@@ -193,6 +193,18 @@ export const useSettingsStore = create<SettingsStore>()(
     },
   ),
 );
+
+type Flips = Pick<Settings, 'mirrorVertical' | 'mirrorHorizontal'>;
+let lastFlips: Flips = { mirrorVertical: true, mirrorHorizontal: false };
+
+/** Off, or back to the flips that were on last. Returns whether the text is mirrored now. */
+export function toggleMirror(): boolean {
+  const { mirrorVertical, mirrorHorizontal, patch } = useSettingsStore.getState();
+  const wasOn = mirrorVertical || mirrorHorizontal;
+  if (wasOn) lastFlips = { mirrorVertical, mirrorHorizontal };
+  patch(wasOn ? { mirrorVertical: false, mirrorHorizontal: false } : lastFlips);
+  return !wasOn;
+}
 
 /** Plain snapshot of the settings values (no actions). */
 export function getSettings(): Settings {

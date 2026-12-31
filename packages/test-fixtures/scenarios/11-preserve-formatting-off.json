@@ -9,19 +9,37 @@
       "transcript": "go next"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go next"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "line three after"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go back"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go back"

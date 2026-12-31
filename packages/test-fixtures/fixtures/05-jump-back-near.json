@@ -65,7 +65,13 @@
       "transcript": "the first rule of editing is to cut anything that does not move the story the second rule is to trust"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "rule of editing is"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "cut anything that"
@@ -357,6 +363,8 @@
     21,
     22,
     22,
+    6,
+    6,
     10
   ],
   "expectResults": [
@@ -381,7 +389,9 @@
     "near",
     "near",
     "near",
-    "none",
-    "jump"
+    "utterance",
+    "jump",
+    "utterance",
+    "near"
   ]
 }

@@ -19,6 +19,9 @@ export function GoogleDocConnection() {
     setState('syncing');
     try {
       const text = await fetchGoogleDocText(googleDocUrl);
+      // The reader may have gone back and opened another script in the meantime.
+      const now = useRuntimeStore.getState();
+      if (now.phase !== 'prompter' || now.googleDocUrl !== googleDocUrl) return;
       track('refresh-google-doc-success');
       useRuntimeStore.getState().setScriptText(text);
       loadScript(text, googleDocUrl, { restoreIndex: services.controller?.index ?? 0 });

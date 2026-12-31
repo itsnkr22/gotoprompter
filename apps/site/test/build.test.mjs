@@ -25,8 +25,6 @@ const ROUTES = [
   '/mac/riverside/',
   '/pricing/',
   '/download/',
-  '/checkout/success/',
-  '/license/',
   '/refund-policy/',
   '/privacy/',
   '/terms/',
@@ -73,10 +71,10 @@ test('every blog post has a page and an OG image', () => {
   }
 });
 
-test('sitemap contains /app/ and not /checkout/success/', () => {
+test('sitemap contains /app/ and not the removed direct-sale pages', () => {
   const sitemap = read('sitemap-0.xml');
   assert.match(sitemap, /https:\/\/gotoprompter\.app\/app\//);
-  assert.doesNotMatch(sitemap, /checkout\/success/);
+  assert.doesNotMatch(sitemap, /\/checkout\/|\/license\//);
   assert.doesNotMatch(sitemap, /\/404/);
 });
 
@@ -120,12 +118,9 @@ test('head metadata: canonical, OG, robots, title suffix', () => {
   const web = page('/web/');
   assert.match(web, /<title>Free web teleprompter that follows your voice · gotoprompter<\/title>/);
   assert.match(web, /rel="canonical" href="https:\/\/gotoprompter\.app\/web\/"/);
-  assert.match(page('/checkout/success/'), /name="robots" content="noindex,follow"/);
-  assert.doesNotMatch(
-    page('/checkout/success/'),
-    /rel="canonical"/,
-    'noindex pages carry no canonical',
-  );
+  const notFound = page('/404.html');
+  assert.match(notFound, /name="robots" content="noindex,follow"/);
+  assert.doesNotMatch(notFound, /rel="canonical"/, 'noindex pages carry no canonical');
   assert.match(home, /name="robots" content="index,follow,max-image-preview:large/);
   assert.match(page('/404.html'.replace('.html', '.html')), /off-script/);
   for (const r of ROUTES.filter((x) => x.endsWith('/')))
@@ -158,7 +153,7 @@ test('internal links and images resolve', () => {
 });
 
 test(
-  'Mac "coming soon": no download or checkout CTA, no Mac offers, download page noindex',
+  'Mac "coming soon": no download CTA, no Mac offers, download page noindex',
   {
     skip: launch.macAvailable && 'Mac app is available (packages/config/launch.json)',
   },
@@ -168,11 +163,7 @@ test(
       const html = page(r);
       assert.doesNotMatch(html, />\s*Download for Mac\s*</, `download CTA on ${r}`);
       assert.doesNotMatch(html, /href="\/download\/"/, `link to /download/ on ${r}`);
-      assert.doesNotMatch(
-        html,
-        /client="idle"[^>]*PricingButtons|data-plan=/,
-        `checkout button on ${r}`,
-      );
+      assert.doesNotMatch(html, /apps\.apple\.com\/[^"]*id\d/, `App Store link on ${r}`);
     }
     for (const r of ['/', '/mac/', '/pricing/']) {
       for (const [, json] of page(r).matchAll(
@@ -190,12 +181,43 @@ test(
     const download = page('/download/');
     assert.match(download, /The Mac app is coming soon/);
     assert.match(download, /name="robots" content="noindex,follow"/);
-    assert.match(page('/license/'), /name="robots" content="noindex,follow"/);
-    assert.doesNotMatch(read('sitemap-0.xml'), /\/download\/|\/license\//);
+    assert.doesNotMatch(read('sitemap-0.xml'), /\/download\//);
     assert.match(read('llms.txt'), /coming soon/);
     assert.doesNotMatch(read('llms.txt'), /\/download\//);
   },
 );
+
+test(
+  'Mac app available: CTAs open the Mac App Store, plans carry offers, download page is public',
+  { skip: !launch.macAvailable && 'Mac app is coming soon (packages/config/launch.json)' },
+  () => {
+    for (const r of ['/', '/mac/', '/mac/zoom/', '/pricing/', '/download/']) {
+      assert.ok(page(r).includes(`href="${launch.macAppStoreUrl}"`), `App Store link on ${r}`);
+      assert.doesNotMatch(page(r), /coming soon/i, `"coming soon" on ${r}`);
+    }
+    const ld = [
+      ...page('/mac/').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+    ].flatMap((b) => [JSON.parse(b[1])].flat());
+    const app = ld.find((x) => x['@type'] === 'SoftwareApplication');
+    assert.deepEqual(
+      app.offers.map((o) => o.price),
+      ['0.00', '39.99', '99.99'],
+    );
+    assert.match(read('sitemap-0.xml'), /\/download\//);
+  },
+);
+
+test('no direct-sale wording left: the Mac app is sold only through the Mac App Store', () => {
+  const stale =
+    /Dodo|Sparkle|licen[sc]e key|merchant of record|billing portal|money-back|\.dmg\b|notari[sz]ed|up to (3|three) Macs/i;
+  const files = ROUTES.filter((r) => !/sitemap|robots/.test(r)).map((r) => [r, page(r)]);
+  for (const f of readdirSync(fileURLToPath(new URL('../src/content/blog/', import.meta.url))))
+    files.push([f, page(`/blog/${f.replace(/\.md$/, '')}/`)]);
+  for (const [name, text] of files)
+    assert.equal(text.match(stale)?.[0], undefined, `direct-sale wording on ${name}`);
+  for (const [name, text] of files)
+    assert.doesNotMatch(text, /href="\/(license|checkout)\//, `dead link on ${name}`);
+});
 
 test('AI files: every public page has a Markdown version, listed in llms.txt and llms-full.txt', () => {
   const catalog = read('_md/_catalog.md');
@@ -251,8 +273,7 @@ test('AI files: every public page has a Markdown version, listed in llms.txt and
     paths.length + 1,
     'one Markdown file per public page, plus the catalog',
   );
-  for (const p of ['checkout/success', 'license/portal', '404'])
-    assert.ok(!existsSync(`${dist}_md/${p}.md`), `no Markdown for ${p}`);
+  assert.ok(!existsSync(`${dist}_md/404.md`), 'no Markdown for 404');
   assert.ok(!readdirSync(dist).some((f) => f.endsWith('.md')), 'no .md files outside _md/');
   assert.match(llms, /^# gotoprompter\n\n> /);
   for (const h of [
@@ -264,7 +285,7 @@ test('AI files: every public page has a Markdown version, listed in llms.txt and
     'Optional',
   ])
     assert.match(llms, new RegExp(`^## ${h}$`, 'm'), `llms.txt has ${h}`);
-  assert.match(llms, /\(https:\/\/gotoprompter\.app\/support\/#activate-license\)/);
+  assert.match(llms, /\(https:\/\/gotoprompter\.app\/support\/#restore-purchase\)/);
   for (const s of [
     '[identity]',
     '[permissions]',
@@ -277,8 +298,6 @@ test('AI files: every public page has a Markdown version, listed in llms.txt and
   ])
     assert.ok(ai.includes(`\n${s}\n`), `ai.txt has ${s}`);
   assert.match(read('robots.txt'), /llms\.txt/);
-  for (const p of ['/checkout/success/', '/license/portal/'])
-    assert.ok(!llms.includes(`https://gotoprompter.app${p}`), `llms.txt leaves out ${p}`);
 });
 
 test('changelog entries render as lists', () => {
@@ -309,7 +328,7 @@ test('robots.txt explicitly allows AI crawlers with the same rules as everyone e
     assert.ok(agents.includes(a), `robots.txt names ${a}`);
   for (const g of groups) {
     assert.ok(g.includes('Allow: /'), `group ${g[0]} allows /`);
-    assert.ok(g.includes('Disallow: /checkout/'), `group ${g[0]} disallows /checkout/`);
+    assert.ok(g.includes('Disallow: /_md/'), `group ${g[0]} disallows /_md/`);
   }
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/gotoprompter\.app\/sitemap\.xml$/m);
 });
@@ -387,8 +406,8 @@ test('on-page SEO: title, description, canonical, robots, one h1, h2s, social ta
     assert.match(html, /<meta name="robots" content="index,follow/, `${p}: indexable`);
     assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${p}: one h1`);
     const main = html.split('<main')[1].split('</main>')[0];
-    // Short single-topic pages (refund policy, changelog entries rendered as h3) may skip h2.
-    if (!['/changelog/', '/refund-policy/'].includes(p))
+    // Changelog entries are rendered as h3, so that page may skip h2.
+    if (p !== '/changelog/')
       assert.ok((main.match(/<h2[\s>]/g) ?? []).length >= 1, `${p}: has h2 sections`);
     for (const tag of [
       'og:title',

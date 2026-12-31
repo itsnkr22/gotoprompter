@@ -6,7 +6,14 @@ export type VideoLayout = 'split' | 'overlay';
 export type Facing = 'user' | 'environment';
 export type ModalId =
   'browserUnsupported' | 'ipadPwaBlocked' | 'androidVideoLimit' | 'googleDocImport';
-export type ToastId = 'langDetectionWarning' | 'swUpdate' | 'recordingReady' | 'generic';
+export type ToastId =
+  | 'langDetectionWarning'
+  | 'swUpdate'
+  | 'recordingReady'
+  | 'speechTrouble'
+  | 'storage'
+  | 'undo'
+  | 'generic';
 
 export interface Toast {
   id: ToastId;
@@ -26,6 +33,8 @@ export interface PrompterRuntime {
   videoLayout: VideoLayout;
   facingMode: Facing;
   recording: boolean;
+  /** The camera is being opened or switched; recording has to wait. */
+  cameraBusy: boolean;
   googleDocUrl: string | null;
   detectedLanguage: string | null;
   selectedLanguage: string;
@@ -46,6 +55,7 @@ export interface RuntimeStore extends PrompterRuntime {
   setVideoLayout(l: VideoLayout): void;
   setFacing(f: Facing): void;
   setRecording(b: boolean): void;
+  setCameraBusy(b: boolean): void;
   setGoogleDocUrl(u: string | null): void;
   setLanguages(l: { detected: string | null; selected: string }): void;
   setCurrentIndex(i: number): void;
@@ -67,6 +77,7 @@ const initial: PrompterRuntime = {
   videoLayout: 'split',
   facingMode: 'user',
   recording: false,
+  cameraBusy: false,
   googleDocUrl: null,
   detectedLanguage: null,
   selectedLanguage: 'en-US',
@@ -88,6 +99,7 @@ export const useRuntimeStore = create<RuntimeStore>()((set, get) => ({
   setVideoLayout: (videoLayout) => set({ videoLayout }),
   setFacing: (facingMode) => set({ facingMode }),
   setRecording: (recording) => set({ recording }),
+  setCameraBusy: (cameraBusy) => set({ cameraBusy }),
   setGoogleDocUrl: (googleDocUrl) => set({ googleDocUrl }),
   setLanguages: ({ detected, selected }) =>
     set({ detectedLanguage: detected, selectedLanguage: selected }),

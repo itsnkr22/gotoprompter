@@ -13,6 +13,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const scenariosDir = join(here, '..', 'scenarios');
 /** Generated fixtures (scenario + tokens + expectations). Also read by the Swift tests. */
 export const fixturesDir = join(here, '..', 'fixtures');
+/** Generated copy of the engine's voice-command phrases, for the Swift tests. */
+export const commandPhrasesFile = join(here, '..', 'command-phrases.json');
 
 function readJsonDir<T>(dir: string): Array<T & { name: string }> {
   return readdirSync(dir)

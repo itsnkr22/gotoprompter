@@ -1,7 +1,6 @@
 /// <reference types="astro/client" />
 
 interface ImportMetaEnv {
-  readonly PUBLIC_API_BASE?: string;
   readonly PUBLIC_UMAMI_SRC?: string;
   readonly PUBLIC_UMAMI_WEBSITE_ID?: string;
 }

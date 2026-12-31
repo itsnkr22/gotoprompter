@@ -1,0 +1,23 @@
+{
+  "script": "We tested the new kitchen timer for three weeks. It never once burned the bread. That surprised everybody in the bakery.",
+  "events": [
+    {
+      "transcript": "we tested the new kitchen timer for three weeks it never once burned"
+    },
+    {
+      "transcript": "we tested the new kitchen timer for three weeks it never once burned it never once"
+    },
+    {
+      "transcript": "we tested the new kitchen timer for three weeks it never once burned it never once burned the bread"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "we tested the new kitchen timer"
+    },
+    {
+      "transcript": "we tested the new kitchen timer for"
+    }
+  ]
+}

@@ -1,15 +1,15 @@
 ---
-title: "Reading from a script on Zoom: a setup your audience can't see"
+title: "Reading from a script on Zoom: a setup that keeps it off the share"
 metaTitle: "Hidden script on Zoom: a Mac setup guide"
 description: A step-by-step Zoom setup on Mac, where to put the window, what font size works, how to test the screen share, and what recordings do and do not capture.
 keywords: [teleprompter zoom, zoom notes, screen share]
 date: 2026-11-04
-updated: 2026-11-13
+updated: 2026-12-29
 image: /images/blog/how-to-use-a-teleprompter-on-zoom.jpg
 imageAlt: A floating script window next to a webcam during a Zoom call
 ---
 
-> On a Mac, a prompter window can be excluded from screen capture at the operating-system level, so Zoom shares and recordings never contain it. Put the window under your camera, make the text bigger than feels natural, and run a ten-second share test before the call.
+> On a Mac, a prompter can ask macOS to leave its window out of screen shares and recordings. It works in many setups but not all, so test yours. Put the window under your camera, make the text bigger than feels natural, and run a ten-second share test before the call.
 
 ## Why most prompters show up in the share
 
@@ -19,7 +19,7 @@ Browser-based prompters and most desktop prompters live inside that captured are
 
 ## The macOS capture exclusion
 
-macOS lets an app mark a window as excluded from screen capture. Excluded windows are still drawn for the person at the keyboard but are left out of any screenshot, screen recording or screen share, no matter which app requests it. Zoom, Teams, Meet in a browser, OBS, QuickTime and Loom all go through the same capture path, so one setting covers all of them.
+macOS lets an app mark a window as private. You still see it, and capture apps that respect the mark leave it out of screenshots, recordings and shares. Not every capture does: the result can depend on your macOS version and on how the app captures the screen. That is why the test at the end of this guide matters.
 
 gotoprompter for Mac turns that flag on by default. There is no plug-in to install in Zoom and nothing to authorise, because Zoom never learns the window exists.
 
@@ -28,7 +28,7 @@ gotoprompter for Mac turns that flag on by default. There is no plug-in to insta
 1. **Write the script the way you talk.** Short sentences, contractions, and a blank line between ideas. Put cues such as [show slide] in square brackets; they are displayed but never counted as spoken.
 2. **Copy it and start from the clipboard.** Click the menu-bar icon and choose Start from clipboard. The prompter opens with the text loaded and listening.
 3. **Drag the window next to your webcam.** On a laptop that means the top centre of the screen. Keep it narrow so your eyes travel a few degrees, not across the display.
-4. **Join the Zoom call** and, if you need to, share your screen or your slides. The prompter stays visible to you and absent from the share.
+4. **Join the Zoom call** and, if you need to, share your screen or your slides. Check Zoom's share preview to confirm the prompter is not in it.
 5. **Talk.** The script follows your voice. If a participant asks a question, answer it; the script waits until you return to the text.
 
 ## Window placement and eye line
@@ -49,19 +49,19 @@ Speed does not apply in Voice mode because the script moves at your pace. If you
 
 ## Test before the call
 
-Thirty seconds of testing avoids the one scenario everyone fears. Start a Zoom meeting with yourself, share your screen, and look at the shared preview: the prompter should not be there. Start a local recording, read a sentence, stop, and open the file. Same result.
+Thirty seconds of testing avoids the one scenario everyone fears. Start a Zoom meeting with yourself, share your screen, and look at the shared preview: the prompter should not be there. Start a local recording, read a sentence, stop, and open the file to check that too.
 
-If you ever see the window in the preview, the exclusion setting has been turned off. In gotoprompter it lives under Settings, Overlay, "Hidden from screen sharing and recordings". We also recommend keeping an eye on Zoom's own updates; the exclusion is enforced by macOS, not by Zoom, so it has been stable across versions, but a test costs nothing.
+If you see the window in the preview, first check the setting: in gotoprompter it is under Settings, Display, "Hidden from screen sharing & recordings". If it is on and the window still shows, your macOS and Zoom versions are not respecting it. Share a single window instead of the whole screen, or put the prompter on a display you are not sharing. Test again after a macOS or Zoom update.
 
 ## Frequently asked questions
 
-**Does this work with Zoom in a browser?** Yes. Browser-based Zoom captures the screen through the same macOS API, so the window is excluded the same way.
+**Does this work with Zoom in a browser?** Yes, the prompter runs next to it like any other app. Test the share in that browser, because the result can differ from the Zoom app.
 
 **Will my camera feed show the window?** No. The exclusion is about what is drawn on screen. Your camera films you, and the window is not physically in the room.
 
 **Can other participants tell I am reading?** If the window is under the camera and the font is large, your eye line stays on the lens. The tell is usually eyes sweeping left to right across a wide block of text, which a narrow window prevents.
 
-**What about Windows or an iPad?** The capture exclusion is a macOS feature. On other platforms the free web app still scrolls with your voice, but keep it on a display you are not sharing.
+**What about Windows or an iPad?** Hiding the window from capture is a Mac app feature. On other platforms the free web app still scrolls with your voice, but keep it on a display you are not sharing.
 
 ---
 

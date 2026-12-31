@@ -1,0 +1,51 @@
+{
+  "script": "We grew by twenty four percent.\nThat is a lot.\nNow the plan for next year.\nThank you.",
+  "options": {},
+  "events": [
+    {
+      "transcript": "we grew by twenty four"
+    },
+    {
+      "transcript": "we grew by twenty four percent go next"
+    },
+    {
+      "transcript": "we grew by 24% go next"
+    },
+    {
+      "transcript": "we grew by 24% go next go back"
+    },
+    {
+      "transcript": "we grew by 24% go next go back"
+    },
+    {
+      "transcript": "we grew by 24% go next go back go next go next"
+    },
+    {
+      "transcript": "we grew by 24% go next go back go next go next"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "one two three go back"
+    },
+    {
+      "transcript": "123 go back"
+    },
+    {
+      "transcript": "123 go back go back"
+    },
+    {
+      "transcript": "123 go back go back"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go text go back"
+    },
+    {
+      "transcript": "go next go back"
+    }
+  ]
+}

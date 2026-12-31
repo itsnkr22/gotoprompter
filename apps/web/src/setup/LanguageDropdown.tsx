@@ -1,8 +1,9 @@
 // Language dropdown shared by the setup screen and the settings panel (spec §4.5).
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '../analytics';
 import { LANGUAGES_AUTO, LANGUAGES_MANUAL, detectLanguage, languageName } from '../languages';
 import { COPY } from '../modals/copy';
+import { reloadCurrentScript } from '../script/load-script';
 import { services } from '../services';
 import { useRuntimeStore } from '../state/runtime';
 import { useSettingsStore } from '../state/settings';
@@ -11,12 +12,20 @@ const openDropdowns = new Set<() => void>();
 export function closeAllDropdowns(): void {
   for (const close of openDropdowns) close();
 }
+export function dropdownOpen(): boolean {
+  return openDropdowns.size > 0;
+}
 
 export function handleLanguageChange(value: string): void {
   track('language-select', { language: value });
   const settings = useSettingsStore.getState();
   const runtime = useRuntimeStore.getState();
   settings.set('languageSetting', value);
+  if (runtime.phase === 'prompter') {
+    // Words are cut, compared and laid out by language, so the script on screen is loaded again.
+    reloadCurrentScript();
+    return;
+  }
   if (value === 'auto') {
     const text = runtime.scriptText.trim();
     if (text) {
@@ -30,9 +39,7 @@ export function handleLanguageChange(value: string): void {
   } else {
     runtime.setLanguages({ detected: null, selected: value });
   }
-  const selected = useRuntimeStore.getState().selectedLanguage;
-  services.speech?.setLanguage(selected);
-  services.controller?.configureMatcher({ locale: selected });
+  services.speech?.setLanguage(useRuntimeStore.getState().selectedLanguage);
 }
 
 export function dropdownTitle(languageSetting: string, detected: string | null): string {
@@ -52,7 +59,6 @@ export function LanguageDropdown({ idPrefix }: Props) {
   const [above, setAbove] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const menuRef = useRef<HTMLDivElement>(null);
-  const listboxId = useId();
 
   const options = [
     { value: 'auto', name: 'Automatic', group: 'top' as const },
@@ -81,6 +87,14 @@ export function LanguageDropdown({ idPrefix }: Props) {
     };
   }, [open]);
 
+  const optionId = (value: string): string => `${idPrefix}LangOpt-${value}`;
+  const activeId = optionId(options[activeIndex]?.value ?? 'auto');
+
+  // Keep the option that the arrow keys reached in view.
+  useEffect(() => {
+    if (open) document.getElementById(activeId)?.scrollIntoView?.({ block: 'nearest' });
+  }, [open, activeId]);
+
   const select = (value: string): void => {
     handleLanguageChange(value);
     setOpen(false);
@@ -88,7 +102,10 @@ export function LanguageDropdown({ idPrefix }: Props) {
 
   const onToggleKey = (e: React.KeyboardEvent): void => {
     if (!open) return;
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'Escape') {
+      e.stopPropagation(); // closes the menu, not the settings or the prompter
+      setOpen(false);
+    } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       setActiveIndex((i) => Math.min(options.length - 1, i + 1));
     } else if (e.key === 'ArrowUp') {
@@ -113,7 +130,7 @@ export function LanguageDropdown({ idPrefix }: Props) {
       key={o.value}
       type="button"
       role="option"
-      id={`${idPrefix}LangOpt-${o.value}`}
+      id={optionId(o.value)}
       aria-selected={languageSetting === o.value}
       data-value={o.value}
       className={`flex w-full items-center justify-between px-3 py-1.5 text-left text-sm hover:bg-raised ${
@@ -145,12 +162,20 @@ export function LanguageDropdown({ idPrefix }: Props) {
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-controls={listboxId}
+        aria-controls={`${idPrefix}LanguageMenu`}
+        aria-activedescendant={open ? activeId : undefined}
         className="flex h-[38px] w-full items-center justify-between rounded border border-line bg-raised px-3 text-left text-sm text-fg hover:bg-line focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         onClick={(e) => {
           e.stopPropagation();
           closeAllDropdowns();
-          setOpen((v) => !v);
+          if (open) return;
+          setActiveIndex(
+            Math.max(
+              0,
+              options.findIndex((o) => o.value === languageSetting),
+            ),
+          );
+          setOpen(true);
         }}
         onKeyDown={onToggleKey}
       >
@@ -172,7 +197,6 @@ export function LanguageDropdown({ idPrefix }: Props) {
           ref={menuRef}
           id={`${idPrefix}LanguageMenu`}
           role="listbox"
-          aria-activedescendant={`${idPrefix}LangOpt-${options[activeIndex]?.value ?? 'auto'}`}
           className={`vp-no-scrollbar absolute z-50 w-full overflow-y-auto rounded-lg border border-line bg-surface shadow-2xl max-h-[60vh] sm:max-h-[300px] ${
             above ? 'bottom-full mb-2' : 'top-full mt-1'
           }`}

@@ -1,25 +1,53 @@
 ---
 import { APP_NAME, SUPPORT_EMAIL } from '../../brand';
+import about from '../../data/about.json';
 import Legal from '../../layouts/Legal.astro';
-const updated = 'November 5, 2026';
+const updated = 'December 29, 2026';
 ---
 
-<Legal title="Privacy policy" description={`How ${APP_NAME} handles your scripts, your voice and your purchase data. Short version: we don't collect them.`}>
-  <h2>Our commitment</h2>
-  <p>We don't collect, store or sell your scripts or your voice. There are no accounts.</p>
-  <h2>Web app</h2>
-  <p>Scripts live in your browser's local storage. Speech recognition is done by your browser; depending on the browser it may use the vendor's speech service — see your browser's privacy policy. Google Docs import fetches the document you choose through our proxy and nothing is stored.</p>
+<Legal title="Privacy policy" description={`What ${APP_NAME} does and doesn't collect in the web app, the Mac app and on this website, and who handles your data. Your scripts and voice never reach us.`}>
+  <h2>The short version</h2>
+  <p>We never receive your scripts or your voice, there are no accounts, and we don't sell data or track you across sites. {APP_NAME} is made by {about.OWNER_NAME}, who is responsible for the data described here. Contact: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+
   <h2>Mac app</h2>
-  <p>Scripts, settings and statistics are stored on your Mac. Speech recognition runs on-device through Apple's Speech framework. Network requests are limited to: license activation and validation (your license key, a hashed device identifier, device name, app and OS version), update checks (Sparkle: app version and OS version), and, only if you opt in, anonymous usage signals through TelemetryDeck that never include script content.</p>
-  <h2>Website analytics</h2>
-  <p>We use cookie-less, privacy-respecting analytics (Umami) to count page views and clicks. No personal data, no cross-site tracking.</p>
-  <h2>Payments</h2>
-  <p>Checkout is operated by Dodo Payments, our merchant of record, which processes your payment details under its own privacy policy. We receive your email address, purchase details and license key.</p>
+  <ul>
+    <li><strong>Scripts, settings and statistics</strong> are stored on your Mac. We have no copy.</li>
+    <li><strong>Your voice</strong> is turned into text on your Mac by Apple's speech recognition. The audio is not uploaded or saved. macOS may download a language's speech model from Apple the first time you use it.</li>
+    <li><strong>Your clipboard</strong> is read when you start a script from it, and stays on your Mac.</li>
+    <li><strong>Analytics:</strong> the app does not send us any.</li>
+  </ul>
+
+  <h2>Mac app purchases</h2>
+  <p>You download the app and buy Pro or Lifetime through Apple's Mac App Store. Apple processes the payment under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>. We don't receive your name, email address or payment details. The app asks Apple which purchases belong to your Apple Account so it can unlock them. Apple gives us sales and download reports, and crash and usage reports from people who chose in macOS to share them with app developers. These don't tell us who you are.</p>
+
+  <h2>Web app</h2>
+  <ul>
+    <li><strong>Scripts and settings</strong> are kept in your browser's storage on your device. Clearing the site's data deletes them. Recordings you make are saved by you, on your device.</li>
+    <li><strong>Your voice</strong> is recognised by your browser, not by us. Depending on the browser, the audio may go to its maker's speech service. Chrome and Edge normally do this; Safari can recognise many languages on the device. See your browser's privacy policy.</li>
+    <li><strong>Google Docs import</strong> happens only when you ask for it. Our server fetches the document you link to and passes its text to your browser. We don't store or log the text or the link.</li>
+    <li><strong>A script counter:</strong> when a script starts, the web app tells our server that one was started, and nothing else. We keep only a total per day, for up to 40 days.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <p>We don't use advertising or tracking cookies, and we don't run an analytics service. Like any website, our hosting providers process technical data such as your IP address and browser type to deliver pages and keep the service secure.</p>
+  <p>To stop abuse, our server counts requests to the document import and the script counter. It uses a shortened, scrambled (hashed) form of your IP address, which is deleted automatically a few minutes later.</p>
+
   <h2>Email</h2>
-  <p>We send transactional emails about your purchase and license. No marketing emails without consent.</p>
+  <p>If you write to us, we receive your email address and whatever you include. We use it to answer you, and keep it only as long as we need for that. We don't send marketing email without your consent.</p>
+
+  <h2>Who else handles data</h2>
+  <ul>
+    <li><strong>Apple:</strong> the Mac App Store, payments, and speech recognition on your Mac.</li>
+    <li><strong>Vercel:</strong> hosts this website and the web app.</li>
+    <li><strong>Cloudflare:</strong> runs the server behind document import and the script counter.</li>
+    <li><strong>Google:</strong> serves the document when you use Google Docs import.</li>
+  </ul>
+  <p>These companies may process data in countries other than yours.</p>
+
   <h2>Your rights</h2>
-  <p>Under the GDPR, the CCPA and similar laws you can ask what personal data we hold about you (for most people: an email address and purchase records held with our merchant of record), ask for it to be corrected or deleted, and object to its processing. Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we'll answer within 30 days. Deleting purchase records disables the related license keys.</p>
+  <p>Under the GDPR, the CCPA and similar laws you can ask what personal data we hold about you, ask us to correct or delete it, and object to how we use it. For most people we hold nothing; if you have emailed us, we hold that email. Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we'll answer within 30 days. You can also complain to your local data protection authority. For your purchase records, ask Apple.</p>
+
   <h2>Changes</h2>
-  <p>If this policy changes in a way that matters, we'll say so on this page and in the changelog. Continued use after a change means you accept it.</p>
+  <p>If this policy changes in a way that matters, we'll say so on this page and in the <a href="/changelog/">changelog</a>.</p>
   <p class="muted">Last updated: {updated}.</p>
 </Legal>

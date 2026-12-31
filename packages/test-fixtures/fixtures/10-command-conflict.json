@@ -11,19 +11,34 @@
       "transcript": "when the meeting ends go back"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go back"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "to the office and file"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "then go next"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go next"
     },
     {
       "tap": 14
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go back"
@@ -230,23 +245,33 @@
     }
   ],
   "expectIndexAfterEach": [
-    1,
-    2,
-    5,
-    7,
+    4,
+    6,
+    6,
+    6,
+    6,
+    11,
+    11,
     17,
     17,
+    17,
+    14,
     14,
     0
   ],
   "expectResults": [
     "near",
     "near",
+    "utterance",
+    "none",
+    "utterance",
     "near",
+    "utterance",
     "near",
-    "jump",
+    "utterance",
     "none",
     "tap",
+    "utterance",
     "command:go back"
   ]
 }

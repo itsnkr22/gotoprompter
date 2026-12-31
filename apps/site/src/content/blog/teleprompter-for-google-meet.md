@@ -1,23 +1,23 @@
 ---
 title: "Google Meet and a hidden script: tab, window or whole screen"
 metaTitle: "Google Meet teleprompter: what gets shared"
-description: How to read a script on Google Meet in Chrome or Safari without participants seeing it, whether you share a tab, a window or your whole screen.
+description: How to keep your script out of a Google Meet share in Chrome or Safari, and what changes when you share a tab, a window or your whole screen.
 keywords: [teleprompter google meet, screen share, read naturally on camera]
 date: 2026-11-03
-updated: 2026-11-13
+updated: 2026-12-29
 image: /images/blog/teleprompter-for-google-meet.jpg
 imageAlt: Google Meet call with a hidden prompter window positioned under the camera
 ---
 
-> Meet runs in a browser, which changes nothing about the capture: a Mac prompter window excluded from screen recording is invisible whether you share a tab, a window or the screen. Place it under the camera, keep the font big, and test with a second account before it matters.
+> Sharing a tab or a single window sends only that, so a separate prompter window is not in it. Sharing the whole screen relies on macOS leaving the prompter out, which you should test. Place it under the camera, keep the font big, and test with a second account before it matters.
 
 ## Tab, window or screen?
 
-Google Meet offers three kinds of sharing, and people often pick one specifically to hide their notes. With a capture-excluded prompter the choice is yours to make on other grounds.
+Google Meet offers three kinds of sharing, and people often pick one specifically to hide their notes. Here is what each one sends.
 
 Sharing a **tab** sends only that browser tab, with tab audio if you want it. It is the best choice for slides in Google Slides or a web demo. Sharing a **window** sends one application window, useful for Keynote or a native app. Sharing the **entire screen** sends everything, which is what you want when you will be switching between apps.
 
-In every case the browser asks macOS for the pixels, and macOS leaves out windows that opted out of capture. gotoprompter's window is one of those, so it is absent from all three share types and from Meet's own recordings.
+A tab or window share never includes the prompter, because it is a separate window. For a full-screen share, gotoprompter asks macOS to leave its window out, and that is on by default. Whether it works can depend on your macOS version and browser, so a tab or window share is the safer choice when you can use one.
 
 ## Setup
 
@@ -29,7 +29,7 @@ The flow takes under a minute once the script exists.
 4. Open Meet in Chrome, Safari, Edge or whichever browser you use. No extension is required; the prompter is a separate Mac app and never talks to Meet.
 5. Share whatever you need to share. Glance at the window as you speak; the highlight follows your words.
 
-Meet's "present" preview in the bottom corner shows exactly what participants receive. The prompter will not be in it.
+Meet's "present" preview in the bottom corner shows exactly what participants receive. Check that the prompter is not in it.
 
 ## Eye line
 
@@ -41,7 +41,7 @@ If you present a lot, a small external webcam clipped at the top of the monitor,
 
 ## Troubleshooting
 
-**The window is visible in the share preview.** The capture-exclusion setting is off. In gotoprompter it lives under Settings, Overlay, "Hidden from screen sharing and recordings". Turn it on, re-share, and check the preview again.
+**The window is visible in the share preview.** Check that the setting is on: in gotoprompter it is under Settings, Display, "Hidden from screen sharing & recordings". Re-share and look at the preview again. If the window still shows, share a tab or a single window instead of the whole screen.
 
 **The script is not following me.** Confirm the microphone and speech-recognition permissions in System Settings, Privacy and Security, and that the script language matches what you are saying. Click any word in the window to resync the highlight to where you are.
 
@@ -51,13 +51,13 @@ If you present a lot, a small external webcam clipped at the top of the monitor,
 
 ## Frequently asked questions
 
-**Do I need a Chrome extension for Google Meet?** No. gotoprompter is a native Mac app. It works with Meet in any browser because the hiding happens in macOS, not in the browser.
+**Do I need a Chrome extension for Google Meet?** No. gotoprompter is a native Mac app. It runs next to Meet in any browser.
 
-**Will Meet's recording include the prompter?** No. Meet records the shared content and participant tiles through the same capture path, and the window is excluded from it.
+**Will Meet's recording include the prompter?** Meet records what you share, so if the prompter is not in your share preview it is not in the recording.
 
 **Can I use the free web app with Meet instead?** Yes, but keep it in a browser window you are not sharing. The web app cannot hide itself from capture; that is what the Mac app adds.
 
-**What if I share my screen and need the prompter on that same screen?** That is the normal case. The window stays on top of your screen for you and is left out of the pixels sent to Meet.
+**What if I share my screen and need the prompter on that same screen?** The window stays on top of your screen, and the app asks macOS to leave it out of the share. Test it first with a second account or a colleague.
 
 ---
 

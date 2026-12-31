@@ -13,10 +13,14 @@ export function applyDockOpacity(): void {
   dock.style.opacity = active ? String(useSettingsStore.getState().dockOpacity / 100) : '';
 }
 
+/** Counts starts, so a start that was cancelled while the browser asked for the microphone stays so. */
+let startAttempt = 0;
+
 export async function handleMicClick(): Promise<void> {
   const runtime = useRuntimeStore.getState();
   const mode = useSettingsStore.getState().scrollingMode;
   if (runtime.isStarting) {
+    startAttempt++;
     services.autoscroller?.stop();
     runtime.setIsStarting(false);
     applyDockOpacity();
@@ -36,7 +40,9 @@ export async function handleMicClick(): Promise<void> {
     runtime.setAutoscrollRunning(false);
   } else {
     runtime.setIsStarting(true);
+    const attempt = ++startAttempt;
     const ok = (await services.autoscroller?.start()) ?? false;
+    if (attempt !== startAttempt || !useRuntimeStore.getState().isStarting) return;
     useRuntimeStore.getState().setIsStarting(false);
     if (!ok) {
       if (mode === 'sound')

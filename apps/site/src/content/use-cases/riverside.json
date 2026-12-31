@@ -4,10 +4,10 @@
   "platformName": "Riverside",
   "badgeText": "Works with Riverside",
   "metaTitle": "Teleprompter for Riverside recordings",
-  "metaDescription": "Read scripted intros, ad reads and interview questions on Riverside with a floating teleprompter that follows your voice and stays out of the recording.",
+  "metaDescription": "Read scripted intros, ad reads and interview questions on Riverside with a floating teleprompter that follows your voice and hides from screen recordings.",
   "eyebrow": "Riverside",
   "heroTitle": "The teleprompter for Riverside sessions",
-  "heroSubtitle": "Scripted intros, ad reads and question lists, right next to your camera. Follows your voice, invisible to the recording.",
+  "heroSubtitle": "Scripted intros, ad reads and question lists, right next to your camera. Follows your voice, never in your camera feed.",
   "heroVideoId": "",
   "footerCtaHeadline": "Ready for a cleaner episode?",
   "hideSections": ["marquee"],
@@ -46,7 +46,7 @@
   "faqOverrides": {
     "screen-sharing": {
       "q": "Will the prompter be visible in my Riverside recording?",
-      "a": "No. Riverside records your camera feed and, if you share it, your screen through macOS — the prompter is excluded from screen capture and is never part of the camera image."
+      "a": "Not in your camera feed: that shows only what the camera sees. If you also share your screen, the app asks macOS to leave the prompter out. Whether that works can depend on your macOS version, so do a quick test share first."
     }
   },
   "extraFaqs": [

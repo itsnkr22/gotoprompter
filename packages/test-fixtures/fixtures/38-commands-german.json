@@ -1,0 +1,341 @@
+{
+  "script": "Willkommen in unserer Küche. Heute backen wir Brot.\nDazu brauchen wir Mehl und Wasser. Der nächste Satz ist wichtig: Geduld.\nZum Ende hin wird es knusprig.",
+  "options": {
+    "locale": "de-DE"
+  },
+  "events": [
+    {
+      "transcript": "willkommen in unserer"
+    },
+    {
+      "transcript": "willkommen in unserer nächster Absatz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "dazu brauchen wir"
+    },
+    {
+      "transcript": "dazu brauchen wir ein Satz weiter"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "der nächste satz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ein Satz zurück"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "Geh zum Ende"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "zurück zum Anfang"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go next"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "Willkommen",
+      "clean": "willkommen",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "in",
+      "clean": "in",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "unserer",
+      "clean": "unserer",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "Küche.",
+      "clean": "küche",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 3
+    },
+    {
+      "raw": "Heute",
+      "clean": "heute",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "backen",
+      "clean": "backen",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "wir",
+      "clean": "wir",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "Brot.",
+      "clean": "brot",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 7
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "Dazu",
+      "clean": "dazu",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "brauchen",
+      "clean": "brauchen",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "wir",
+      "clean": "wir",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "Mehl",
+      "clean": "mehl",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "und",
+      "clean": "und",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "Wasser.",
+      "clean": "wasser",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 14
+    },
+    {
+      "raw": "Der",
+      "clean": "der",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "nächste",
+      "clean": "nächste",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 16
+    },
+    {
+      "raw": "Satz",
+      "clean": "satz",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 17
+    },
+    {
+      "raw": "ist",
+      "clean": "ist",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 18
+    },
+    {
+      "raw": "wichtig:",
+      "clean": "wichtig",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 19
+    },
+    {
+      "raw": "Geduld.",
+      "clean": "geduld",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 20
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 21
+    },
+    {
+      "raw": "Zum",
+      "clean": "zum",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 22
+    },
+    {
+      "raw": "Ende",
+      "clean": "ende",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 23
+    },
+    {
+      "raw": "hin",
+      "clean": "hin",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 24
+    },
+    {
+      "raw": "wird",
+      "clean": "wird",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 25
+    },
+    {
+      "raw": "es",
+      "clean": "es",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 26
+    },
+    {
+      "raw": "knusprig.",
+      "clean": "knusprig",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 27
+    }
+  ],
+  "expectIndexAfterEach": [
+    3,
+    9,
+    9,
+    12,
+    15,
+    15,
+    18,
+    18,
+    15,
+    15,
+    27,
+    27,
+    0,
+    0,
+    0
+  ],
+  "expectResults": [
+    "near",
+    "command:go next",
+    "utterance",
+    "near",
+    "command:next sentence",
+    "utterance",
+    "near",
+    "utterance",
+    "command:previous sentence",
+    "utterance",
+    "command:go finish",
+    "utterance",
+    "command:go start",
+    "utterance",
+    "none"
+  ]
+}

@@ -1,8 +1,6 @@
 ---
 import pricing from '@gotoprompter/config/pricing';
-import { SUPPORT_EMAIL } from '../brand';
-import { MAC_AVAILABLE } from '../launch';
-import PricingButtons, { type PricingButton } from './PricingButtons';
+import { MAC_APP_STORE_URL, MAC_AVAILABLE } from '../launch';
 
 interface Plan {
   id: string;
@@ -14,20 +12,13 @@ interface Plan {
   tagline: string;
   highlight?: boolean;
   features: string[];
-  cta: { label: string; href?: string; plan?: string };
+  cta: { label: string };
 }
 interface Props {
   compact?: boolean;
-  autoSelect?: boolean;
 }
-const { compact = false, autoSelect = false } = Astro.props;
+const { compact = false } = Astro.props;
 const plans = pricing.plans as Plan[];
-const buttonFor = (p: Plan): PricingButton => ({
-  id: p.id,
-  label: p.cta.label,
-  ...(p.cta.plan ? { plan: p.cta.plan as PricingButton['plan'] } : { href: p.cta.href ?? '/download/' }),
-  highlight: Boolean(p.highlight),
-});
 ---
 
 <div class="pricing">
@@ -35,7 +26,7 @@ const buttonFor = (p: Plan): PricingButton => ({
     {
       plans.map((p) => (
         <div class={`card plan ${p.highlight ? 'highlight' : ''}`}>
-          {p.highlight && <span class="badge">Most popular</span>}
+          {p.highlight && <span class="badge">Recommended</span>}
           <h3>{p.name}</h3>
           {!compact && <p class="muted tagline">{p.tagline}</p>}
           <p class="price">
@@ -49,21 +40,14 @@ const buttonFor = (p: Plan): PricingButton => ({
             ))}
           </ul>
           <div class="cta">
-            {!MAC_AVAILABLE ? (
+            {MAC_AVAILABLE ? (
+              <a class={`btn ${p.highlight ? 'btn-primary' : 'btn-secondary'}`} href={MAC_APP_STORE_URL} data-umami-event={`pricing-${p.id}`}>
+                {p.cta.label}
+              </a>
+            ) : (
               <span class="btn btn-secondary soon" aria-disabled="true">
                 Coming soon
               </span>
-            ) : p.cta.plan ? (
-              <PricingButtons client:idle buttons={[buttonFor(p)]} supportEmail={SUPPORT_EMAIL} autoSelect={autoSelect} />
-            ) : (
-              <a class="btn btn-secondary" href={p.cta.href}>
-                {p.cta.label}
-              </a>
-            )}
-            {MAC_AVAILABLE && p.cta.plan && (
-              <noscript>
-                <p class="muted">Enable JavaScript to check out</p>
-              </noscript>
             )}
           </div>
         </div>
@@ -71,7 +55,7 @@ const buttonFor = (p: Plan): PricingButton => ({
     }
   </div>
   <p class="muted footnote">{pricing.footnote}</p>
-  <p class="muted footnote">{pricing.guarantee}</p>
+  <p class="muted footnote">No account with us. Your scripts stay on your Mac. Apple handles refunds: see <a href="/refund-policy/">how refunds work</a>.</p>
 </div>
 
 <style>
@@ -122,11 +106,6 @@ const buttonFor = (p: Plan): PricingButton => ({
   .soon {
     cursor: default;
     opacity: 0.7;
-  }
-  .cta :global(.pricing-error) {
-    color: var(--vp-color-danger);
-    font-size: 0.9375rem;
-    margin-top: 0.75rem;
   }
   .footnote {
     font-size: 0.875rem;

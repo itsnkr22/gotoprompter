@@ -9,5 +9,7 @@ Shared configuration for the workspace:
   `SUPPORT_EMAIL`, …). Replace values here once the owner answers §2.2; every app reads from this file.
   The Mac app mirrors these in `apps/mac/project.yml` (Info.plist is not generated from JSON).
 * `pricing.json` — plan names, prices and feature bullets shown by the site, the API's email
-  templates and the Mac upgrade sheet (`docs/spec/03-site.md` §2.6). Dodo product prices must be
-  kept equal by hand.
+  templates and the Mac upgrade sheet (`docs/spec/03-site.md` §2.6). The Mac app shows live App Store prices, so
+  keep these equal to App Store Connect by hand.
+* `launch.json` — `macAvailable` and `macAppStoreUrl`, the switch that takes the Mac app from "coming
+  soon" to on sale (`docs/RUNBOOK_RELEASE.md` §4).

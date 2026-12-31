@@ -7,49 +7,49 @@ import Hero from '../../components/Hero.astro';
 import PricingTable from '../../components/PricingTable.astro';
 import Base from '../../layouts/Base.astro';
 import { softwareApp } from '../../lib/seo';
-import { MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL } from '../../launch';
+import { MAC_APP_STORE_URL, MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL, MAC_STORE_LABEL } from '../../launch';
 
 const offers = (pricing.plans as { name: string; price: number }[]).map((p) => ({ name: p.name, price: p.price }));
 const rows: [string, string, string, string][] = [
   ['Custom scripts', '3', 'Unlimited', 'Unlimited'],
   ['Demo script', '✓', '✓', '✓'],
   ['Voice/sound/constant scrolling', '✓', '✓', '✓'],
-  ['Invisible on screen share', '✓', '✓', '✓'],
-  ['60+ languages', '✓', '✓', '✓'],
+  ['Hidden from screen sharing', '✓', '✓', '✓'],
+  ['22 languages, recognised on your Mac', '✓', '✓', '✓'],
   ['Presets & stats', '✓', '✓', '✓'],
-  ['Updates', '✓', 'while subscribed', 'forever'],
-  ['Macs per licence', '—', '3', '3'],
-  ['Money-back', '—', '14 days', '14 days'],
+  ['App updates', '✓', '✓', '✓'],
+  ['Every Mac on your Apple Account', '✓', '✓', '✓'],
+  ['Payment', '—', 'yearly, renews until cancelled', 'one-time'],
 ];
 const plan = (id: string) =>
   (pricing.plans as { id: string; price: number }[]).find((p) => p.id === id)?.price ?? 0;
-const planText = `Free for ${pricing.freeTier.scripts} scripts, Pro $${plan('pro_yearly').toFixed(2)} a year, Lifetime $${plan('lifetime').toFixed(2)} one-time, ${pricing.refundDays}-day money-back guarantee`;
+const planText = `Free for ${pricing.freeTier.scripts} scripts, Pro $${plan('pro_yearly').toFixed(2)} a year, Lifetime $${plan('lifetime').toFixed(2)} one-time, bought in the app through the Mac App Store`;
 const aiSummary = MAC_AVAILABLE
   ? `${APP_NAME} pricing. The web app is free. Mac app plans: ${planText}.`
   : `${APP_NAME} pricing. The web app is free. The Mac app is not on sale yet; planned pricing: ${planText}.`;
 const faqs = [
-  { id: 'delivery', q: 'How is the licence delivered?', a: 'By email, right after checkout, from our payment partner Dodo Payments. Paste it into Settings → License in the app.' },
-  { id: 'macs', q: 'Can I use it on more than one Mac?', a: 'Yes, up to three at a time. Deactivate a Mac in Settings → License to free a slot.' },
-  { id: 'ends', q: 'What happens when my Pro subscription ends?', a: 'The app keeps working with the free tier: your existing scripts stay readable, and you can keep three custom scripts. Buy Lifetime any time.' },
-  { id: 'refunds', q: 'Do you offer refunds?', a: 'Yes, 14 days, no questions. See the <a href="/refund-policy/">refund policy</a>.' },
-  { id: 'payment', q: 'Which payment methods are accepted?', a: 'Cards, Apple Pay and Google Pay, plus local methods depending on your country. Taxes are calculated at checkout.' },
-  { id: 'discount', q: 'Is there a student or team discount?', a: 'Not yet. Email us and tell us what you need.' },
+  { id: 'buy', q: 'How do I buy Pro or Lifetime?', a: 'Get the app from the Mac App Store, then open Settings → Plan and choose Pro or Lifetime. You pay with your Apple Account, and the script limit goes away at once. You don\'t need an account with us.' },
+  { id: 'macs', q: 'Can I use it on more than one Mac?', a: 'Yes. Your purchase works on every Mac signed in to the App Store with the same Apple Account. If it does not show up on another Mac, click Settings → Plan → Restore Purchases.' },
+  { id: 'ends', q: 'What happens when my Pro subscription ends?', a: 'The app goes back to the free tier. You can still open and read every script you made; the three you opened most recently stay editable. You can buy Lifetime any time.' },
+  { id: 'cancel', q: 'How do I cancel Pro?', a: 'In the app, open Settings → Plan → Manage subscription, or go to your subscriptions in the App Store. Cancel at least 24 hours before the renewal date and you will not be charged again. You keep Pro until the end of the period you paid for.' },
+  { id: 'switch', q: 'What if I buy Lifetime while I have Pro?', a: 'Lifetime starts right away, but Apple does not cancel your subscription for you. Cancel Pro in your App Store subscriptions so it does not renew.' },
+  { id: 'refunds', q: 'Can I get a refund?', a: 'Apple handles payments and decides on refunds. You can ask for one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. See <a href="/refund-policy/">how refunds work</a>.' },
   { id: 'web-free', q: 'Is the web teleprompter really free?', a: 'Yes. The <a href="/web/">web app</a> is free and open source, with no account and no script limit. Paid plans only apply to the <a href="/mac/">Mac app</a>.' },
-  { id: 'web-vs-mac', q: 'What does the Mac app add over the web app?', a: 'The Mac app floats over every other app and is hidden from screen sharing and recordings, for example on <a href="/mac/zoom/">Zoom</a> or <a href="/mac/google-meet/">Google Meet</a>. The web app runs in a browser tab, so it cannot do either.' },
+  { id: 'web-vs-mac', q: 'What does the Mac app add over the web app?', a: 'The Mac app floats over every other app and can hide its window from screen sharing and recordings, for example on <a href="/mac/zoom/">Zoom</a> or <a href="/mac/google-meet/">Google Meet</a>. The web app runs in a browser tab, so it cannot do either.' },
 ];
 ---
 
-<Base title="Teleprompter pricing: free web app, Mac plans" description={MAC_AVAILABLE ? 'The web teleprompter is free. The Mac app is free for 3 scripts, then Pro at $3.34 a month billed yearly or Lifetime at $99.99 once. 14-day refund.' : 'The web teleprompter is free forever, with no account. See the planned Mac app pricing: free for 3 scripts, then Pro yearly or a one-time Lifetime licence.'} aiSummary={aiSummary} jsonLd={softwareApp({ name: `${APP_NAME} for Mac`, os: 'macOS', url: '/pricing/', offers })}>
+<Base title="Teleprompter pricing: free web app, Mac plans" description={MAC_AVAILABLE ? 'The web teleprompter is free. The Mac app is free for 3 scripts, then Pro at $39.99 a year or Lifetime at $99.99 once, through the Mac App Store.' : 'The web teleprompter is free forever, with no account. See the planned Mac app pricing: free for 3 scripts, then Pro yearly or a one-time Lifetime purchase.'} aiSummary={aiSummary} jsonLd={softwareApp({ name: `${APP_NAME} for Mac`, os: 'macOS', url: '/pricing/', offers })}>
   {
     MAC_AVAILABLE ? (
-      <Hero eyebrow="Mac teleprompter pricing" eyebrowInTitle title="Pay yearly, pay once, or don't pay at all." sub="The web app is free forever. The Mac app is free for three scripts and unlocks unlimited scripts with Pro or Lifetime." primary={{ label: 'Download for Mac', href: '/download/', event: 'pricing-hero-download' }} secondary={{ label: 'Open the free web app', href: '/app/', event: 'pricing-hero-web' }} />
+      <Hero eyebrow="Mac teleprompter pricing" eyebrowInTitle title="Pay yearly, pay once, or don't pay at all." sub="The web app is free forever. The Mac app is free for three scripts and unlocks unlimited scripts with Pro or Lifetime." primary={{ label: MAC_STORE_LABEL, href: MAC_APP_STORE_URL, event: 'pricing-hero-download' }} secondary={{ label: 'Open the free web app', href: '/app/', event: 'pricing-hero-web' }} />
     ) : (
       <Hero eyebrow="Teleprompter pricing" eyebrowInTitle badge="Mac app coming soon" title="The web app is free. The Mac app is on its way." sub="The web app is free forever, with no account. The Mac app isn't available yet; below is the pricing we plan to launch with. Nothing is for sale today." primary={{ label: 'Open the free web app', href: '/app/', event: 'pricing-hero-web' }} secondary={{ label: MAC_NOTIFY_LABEL, href: MAC_NOTIFY_HREF, event: 'pricing-hero-notify' }} />
     )
   }
   <section class="container block" id="plans">
     <h2 class={MAC_AVAILABLE ? 'visually-hidden' : ''}>{MAC_AVAILABLE ? 'Plans' : 'Planned Mac app pricing'}</h2>
-    <PricingTable autoSelect />
+    <PricingTable />
   </section>
   <section class="container block">
     <h2>Compare Free, Pro and Lifetime</h2>
@@ -65,7 +65,7 @@ const faqs = [
   <FAQ items={faqs} initial={6} />
   {
     MAC_AVAILABLE ? (
-      <CTASection headline="Try it free first" primary={{ label: 'Download for Mac', href: '/download/', event: 'pricing-download' }} />
+      <CTASection headline="Try it free first" primary={{ label: MAC_STORE_LABEL, href: MAC_APP_STORE_URL, event: 'pricing-download' }} secondary={{ label: 'Requirements and setup', href: '/download/', event: 'pricing-requirements' }} />
     ) : (
       <CTASection headline="Start free in your browser" primary={{ label: 'Open the free web app', href: '/app/', event: 'pricing-footer-web' }} secondary={{ label: MAC_NOTIFY_LABEL, href: MAC_NOTIFY_HREF, event: 'pricing-footer-notify' }} />
     )

@@ -10,10 +10,10 @@ const entries = await getCollection('support');
 const articles: SupportArticle[] = entries.map((e) => ({ ...e.data, question: fillBrand(e.data.question), answerHtml: fillBrand(e.data.answerHtml) }));
 ---
 
-<Base title="Teleprompter help, support and tutorials" description={`Answers to common ${APP_NAME} questions: setting up voice scrolling, using the web and Mac apps, recording, languages, licences and billing.`} jsonLd={faqPage(articles.map((a) => ({ q: a.question, a: a.answerHtml })))}>
+<Base title="Teleprompter help, support and tutorials" description={`Answers to common ${APP_NAME} questions: setting up voice scrolling, using the web and Mac apps, recording, languages, plans and billing.`} jsonLd={faqPage(articles.map((a) => ({ q: a.question, a: a.answerHtml })))}>
   <section class="container block support-page">
     <h1>{APP_NAME} help and tutorials</h1>
-    <p class="muted lede">Answers about setup, voice scrolling, recording, licences and billing.</p>
+    <p class="muted lede">Answers about setup, voice scrolling, recording, plans and billing.</p>
     <SupportCenter client:load articles={articles} appName={APP_NAME} supportEmail={SUPPORT_EMAIL} />
     <noscript>
       <div class="static-list">

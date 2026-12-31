@@ -64,6 +64,8 @@ export function ControlsDock({ onVideo }: Props) {
     <div
       id="mainControlsDock"
       className="pointer-events-none fixed right-0 bottom-8 left-0 z-[9999] flex items-center justify-center gap-6 transition-opacity duration-300"
+      // A mouse click leaves the focus where it was, so Space keeps starting and stopping.
+      onMouseDown={(e) => e.preventDefault()}
     >
       <button
         id="resetAppBtn"

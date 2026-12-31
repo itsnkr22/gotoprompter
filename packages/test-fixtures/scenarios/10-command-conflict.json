@@ -11,19 +11,34 @@
       "transcript": "when the meeting ends go back"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go back"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "to the office and file"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "then go next"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go next"
     },
     {
       "tap": 14
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go back"

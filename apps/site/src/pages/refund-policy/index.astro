@@ -1,13 +1,23 @@
 ---
 import { APP_NAME, SUPPORT_EMAIL } from '../../brand';
 import Legal from '../../layouts/Legal.astro';
-const updated = 'November 5, 2026';
+const updated = 'December 29, 2026';
 ---
 
-<Legal title="Refund policy" description={`The 14-day money-back guarantee on ${APP_NAME} Pro and Lifetime for Mac: how refunds work, how to request one, and who processes them.`}>
-  <p><strong>14-day money-back guarantee.</strong> If {APP_NAME} Pro or Lifetime isn't right for you, email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> within 14 days of purchase with the email address you used at checkout. We'll refund you in full, no questions asked. Refunds are processed by our merchant of record, Dodo Payments, and usually appear within 5–10 business days depending on your bank.</p>
-  <p><strong>Subscriptions.</strong> Cancel any time from the billing portal; you keep access until the end of the paid period. Renewals are refundable within 14 days of the renewal charge.</p>
-  <p><strong>After a refund</strong> the license key is disabled and the app returns to the free tier. Your scripts stay on your Mac.</p>
-  <p><strong>The web app</strong> is free, so nothing to refund there.</p>
+<Legal title="Refunds for Mac purchases" description={`How to ask for a refund on ${APP_NAME} Pro or Lifetime for Mac. Purchases go through the Mac App Store, so Apple reviews and pays refunds.`}>
+  <p>{APP_NAME} Pro and Lifetime are sold through Apple's Mac App Store. Apple takes the payment, so <strong>Apple reviews and pays refunds</strong>. We can't issue one ourselves.</p>
+  <h2>How to ask for a refund</h2>
+  <ol>
+    <li>Go to <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> and sign in with the Apple Account you bought with. In the app, Settings → Plan → <strong>Request a refund</strong> opens the same page.</li>
+    <li>Choose <strong>Request a refund</strong>, pick a reason, and select {APP_NAME}.</li>
+    <li>Apple emails you its decision. How long the money takes depends on how you paid.</li>
+  </ol>
+  <p>Depending on where you live, you may also have a legal right to withdraw from a purchase. Apple handles those requests too.</p>
+  <h2>Cancelling Pro</h2>
+  <p>A refund and a cancellation are separate. To stop Pro renewing, cancel it in your <a href="https://apps.apple.com/account/subscriptions">App Store subscriptions</a>. You keep Pro until the end of the period you paid for.</p>
+  <h2>After a refund</h2>
+  <p>The app goes back to the free tier. Your scripts stay on your Mac.</p>
+  <h2>Something not working?</h2>
+  <p>Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. We can often fix the problem. The web app is free, so there is nothing to refund there.</p>
   <p class="muted">Last updated: {updated}.</p>
 </Legal>

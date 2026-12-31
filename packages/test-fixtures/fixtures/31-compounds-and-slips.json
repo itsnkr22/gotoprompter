@@ -1,0 +1,157 @@
+{
+  "script": "Our state-of-the-art, voice-following engine recognises colours and favourite recipes from anywhere in the text.",
+  "events": [
+    {
+      "transcript": "our state of the art"
+    },
+    {
+      "transcript": "our state of the art voice following"
+    },
+    {
+      "transcript": "our state of the art voice following engine recognizes colors"
+    },
+    {
+      "transcript": "our state of the art voice following engine recognizes colors and favorite recipe from any where in the text"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "Our",
+      "clean": "our",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "state-of-the-art,",
+      "clean": "stateoftheart",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "voice-following",
+      "clean": "voicefollowing",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "engine",
+      "clean": "engine",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "recognises",
+      "clean": "recognises",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "colours",
+      "clean": "colours",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "and",
+      "clean": "and",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "favourite",
+      "clean": "favourite",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "recipes",
+      "clean": "recipes",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "from",
+      "clean": "from",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "anywhere",
+      "clean": "anywhere",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "in",
+      "clean": "in",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "text.",
+      "clean": "text",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 13
+    }
+  ],
+  "expectIndexAfterEach": [
+    2,
+    3,
+    6,
+    14
+  ],
+  "expectResults": [
+    "near",
+    "near",
+    "near",
+    "near"
+  ]
+}

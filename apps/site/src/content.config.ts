@@ -30,7 +30,7 @@ const SUPPORT_CATEGORIES = [
   'Mac setup',
   'Web app',
   'Recording',
-  'License & billing',
+  'Plans & billing',
   'Privacy & support',
 ] as const;
 

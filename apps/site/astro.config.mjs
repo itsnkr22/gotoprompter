@@ -13,8 +13,8 @@ const launch = JSON.parse(
   readFileSync(new URL('../../packages/config/launch.json', import.meta.url), 'utf8'),
 );
 const site = `https://${brand.APP_DOMAIN}`;
-// While the Mac app is "coming soon", /download/ is a noindex placeholder and /license/ has no customers.
-const macOnly = launch.macAvailable ? [] : ['/download/', '/license/'];
+// While the Mac app is "coming soon", /download/ is a noindex placeholder.
+const macOnly = launch.macAvailable ? [] : ['/download/'];
 
 // lastmod for blog posts comes from their front matter (`updated`, else `date`). Other pages get no
 // lastmod: a build date on every URL would tell crawlers nothing changed is new.
@@ -52,10 +52,7 @@ export default defineConfig({
     preact({ compat: false }),
     sitemap({
       filter: (page) =>
-        !page.includes('/checkout/success/') &&
-        !page.includes('/license/portal/') && // noindex
-        !page.includes('/404') &&
-        !macOnly.some((p) => new URL(page).pathname.startsWith(p)),
+        !page.includes('/404') && !macOnly.some((p) => new URL(page).pathname.startsWith(p)),
       customPages: [`${site}/app/`],
       serialize: (item) => {
         const lastmod = postLastmod[new URL(item.url).pathname];

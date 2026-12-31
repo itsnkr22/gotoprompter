@@ -1,0 +1,230 @@
+{
+  "script": "We tested the new kitchen timer for three weeks. It never once burned the bread. That surprised everybody in the bakery.",
+  "events": [
+    {
+      "transcript": "we tested the new kitchen timer for three weeks it never once burned"
+    },
+    {
+      "transcript": "we tested the new kitchen timer for three weeks it never once burned it never once"
+    },
+    {
+      "transcript": "we tested the new kitchen timer for three weeks it never once burned it never once burned the bread"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "we tested the new kitchen timer"
+    },
+    {
+      "transcript": "we tested the new kitchen timer for"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "We",
+      "clean": "we",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "tested",
+      "clean": "tested",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "new",
+      "clean": "new",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "kitchen",
+      "clean": "kitchen",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "timer",
+      "clean": "timer",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "for",
+      "clean": "for",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "three",
+      "clean": "three",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "weeks.",
+      "clean": "weeks",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 8
+    },
+    {
+      "raw": "It",
+      "clean": "it",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "never",
+      "clean": "never",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "once",
+      "clean": "once",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "burned",
+      "clean": "burned",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "bread.",
+      "clean": "bread",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 14
+    },
+    {
+      "raw": "That",
+      "clean": "that",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "surprised",
+      "clean": "surprised",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 16
+    },
+    {
+      "raw": "everybody",
+      "clean": "everybody",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 17
+    },
+    {
+      "raw": "in",
+      "clean": "in",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 18
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 19
+    },
+    {
+      "raw": "bakery.",
+      "clean": "bakery",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 20
+    }
+  ],
+  "expectIndexAfterEach": [
+    13,
+    13,
+    15,
+    15,
+    6,
+    7
+  ],
+  "expectResults": [
+    "near",
+    "none",
+    "jump",
+    "utterance",
+    "jump",
+    "near"
+  ]
+}

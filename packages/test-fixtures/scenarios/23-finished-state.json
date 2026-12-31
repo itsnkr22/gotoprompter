@@ -11,10 +11,16 @@
       "transcript": "short script here"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "more words after the end"
     },
     {
       "tap": 0
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "script"

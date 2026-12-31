@@ -2,13 +2,27 @@
 
 ## Mac app
 ### 1.0.0 — in development
-- **Voice scrolling** - Whole-script tracking with backward scrolling, on-device, 60+ languages.
-- **Invisible overlay** - Excluded from screen sharing and recordings; always on top, even over full-screen apps.
+- **Voice scrolling** - Whole-script tracking with backward scrolling, on-device, 22 languages.
+- **Private overlay** - Hidden from screen sharing and recordings by default; always on top, even over full-screen apps.
 - **Menu bar workflow** - Start from clipboard, recent scripts, quick settings.
+- **Full screen** on any display with large text, and **mirroring** top to bottom or left to right for teleprompter glass.
+- **Foot pedals, presentation remotes and game controllers** - you choose what each button does, and they also work while another app is in front.
+- **Voice commands** in 22 languages, by paragraph or by sentence, or in your own words.
 - **Sound and constant modes**, **presets**, **stats**, **audio input selection**, **follow cursor**, **hover to pause**, **live edit**.
 - **Free tier** - 3 custom scripts plus a demo; Pro and Lifetime unlock unlimited.
 
 ## Web app
+### 2026-12 (steadier voice scrolling)
+
+- **Voice scrolling** uses every word once. The highlight no longer runs ahead on common words, jumps to a repeated phrase, or takes back a tap; after the last line you can read an earlier one again.
+- **Languages other than English** are followed more steadily: everyday words such as "et" or "der" no longer make the text jump.
+- **Voice commands** work in 22 languages, move by sentence too ("next sentence"), and can mirror the text.
+- **Scroll by hand** while reading: the text stays where you put it and the prompter goes on from there.
+- **Dropped connections** are bridged: listening resumes by itself instead of ending.
+- **Your text is saved while you type.** Clear All and Paste to Replace can be undone, the list of recent scripts holds 50, and the browser's Back button returns to the editor.
+- **Hindi, Thai, Japanese, Cantonese, Hebrew and Arabic** scripts are matched and laid out better.
+- **Updates** wait until you are back in the editor. The page never reloads while you read or record.
+
 ### 2026-11 (reliability update)
 
 - **65 languages** (was 34), 51 detected automatically, including right-to-left layout for Arabic, Hebrew, Persian and Urdu and regional variants such as Brazilian Portuguese.

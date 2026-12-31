@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadScript, resetApp } from '../src/script/load-script';
 import { services } from '../src/services';
+import { handleLanguageChange } from '../src/setup/LanguageDropdown';
 import { useHistoryStore } from '../src/state/history';
 import { useRuntimeStore } from '../src/state/runtime';
 import { DEFAULT_SETTINGS, useSettingsStore } from '../src/state/settings';
@@ -54,6 +55,23 @@ describe('loadScript', () => {
     expect(useHistoryStore.getState().items.length).toBe(before);
     expect(controller.load).toHaveBeenCalled();
     expect(controller.setIndex).toHaveBeenCalledWith(4, { animate: false });
+  });
+
+  it('a new language cuts the script on screen again and keeps the place', () => {
+    loadScript('今日は晴れです。明日も晴れるでしょう。');
+    useRuntimeStore.getState().setScriptText('今日は晴れです。明日も晴れるでしょう。');
+    const words = services.tokens.length;
+    expect(words).toBeGreaterThan(4);
+    const controller = { load: vi.fn(), setIndex: vi.fn(), scrollToCurrent: vi.fn(), index: 3 };
+    services.controller = controller as unknown as typeof services.controller;
+    services.speech = { setLanguage: vi.fn() } as unknown as typeof services.speech;
+    handleLanguageChange('en-US');
+    expect(services.tokens).toHaveLength(1);
+    expect(services.speech!.setLanguage).toHaveBeenLastCalledWith('en-US');
+    handleLanguageChange('ja-JP');
+    expect(services.tokens).toHaveLength(words);
+    expect(controller.load).toHaveBeenLastCalledWith(services.tokens, { locale: 'ja-JP' });
+    expect(useRuntimeStore.getState().selectedLanguage).toBe('ja-JP');
   });
 
   it('resetApp returns to setup and stops services', () => {

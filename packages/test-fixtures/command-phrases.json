@@ -1,0 +1,936 @@
+{
+  "en": {
+    "go start": [
+      "go to start",
+      "go to the start",
+      "go start",
+      "go the start",
+      "go to top",
+      "go to the top",
+      "go top",
+      "go the top",
+      "go to beginning",
+      "go to the beginning",
+      "go beginning",
+      "go the beginning",
+      "go to restart",
+      "go to the restart",
+      "go restart",
+      "go the restart"
+    ],
+    "go finish": [
+      "go to end",
+      "go to the end",
+      "go end",
+      "go the end",
+      "go to finish",
+      "go to the finish",
+      "go finish",
+      "go the finish",
+      "go to bottom",
+      "go to the bottom",
+      "go bottom",
+      "go the bottom"
+    ],
+    "go next": [
+      "go next",
+      "go forward",
+      "next paragraph",
+      "go to next",
+      "go to the next",
+      "go the next",
+      "go to forward",
+      "go to the forward",
+      "go the forward"
+    ],
+    "go back": [
+      "go back",
+      "go previous",
+      "previous paragraph",
+      "go to previous",
+      "go to the previous",
+      "go the previous",
+      "go to back",
+      "go to the back",
+      "go the back"
+    ],
+    "next sentence": [
+      "next sentence"
+    ],
+    "previous sentence": [
+      "previous sentence"
+    ],
+    "mirror": [
+      "mirror the text",
+      "mirror text",
+      "flip the text",
+      "flip text"
+    ],
+    "follow mouse": [
+      "follow the mouse",
+      "follow my mouse",
+      "follow mouse"
+    ]
+  },
+  "ar": {
+    "go start": [
+      "اذهب إلى البداية",
+      "اذهب الى البداية",
+      "ارجع إلى البداية",
+      "ارجع الى البداية",
+      "العودة إلى البداية",
+      "العودة الى البداية"
+    ],
+    "go finish": [
+      "اذهب إلى النهاية",
+      "اذهب الى النهاية"
+    ],
+    "go next": [
+      "الفقرة التالية",
+      "الفقره التاليه"
+    ],
+    "go back": [
+      "الفقرة السابقة",
+      "الفقره السابقه"
+    ],
+    "next sentence": [
+      "الجملة التالية",
+      "الجمله التاليه"
+    ],
+    "previous sentence": [
+      "الجملة السابقة",
+      "الجمله السابقه"
+    ],
+    "mirror": [
+      "اعكس النص",
+      "إعكس النص"
+    ],
+    "follow mouse": [
+      "اتبع الماوس",
+      "إتبع الماوس",
+      "اتبع المؤشر"
+    ]
+  },
+  "da": {
+    "go start": [
+      "gå til start",
+      "gå til starten",
+      "gå til begyndelsen",
+      "tilbage til start",
+      "tilbage til starten"
+    ],
+    "go finish": [
+      "gå til slutningen",
+      "gå til slut",
+      "gå til enden"
+    ],
+    "go next": [
+      "næste afsnit"
+    ],
+    "go back": [
+      "forrige afsnit"
+    ],
+    "next sentence": [
+      "næste sætning"
+    ],
+    "previous sentence": [
+      "forrige sætning"
+    ],
+    "mirror": [
+      "spejlvend teksten",
+      "spejlvend tekst",
+      "spejl teksten"
+    ],
+    "follow mouse": [
+      "følg musen",
+      "følger musen"
+    ]
+  },
+  "de": {
+    "go start": [
+      "gehe zum Anfang",
+      "geh zum Anfang",
+      "geht zum Anfang",
+      "geh an den Anfang",
+      "geht an den Anfang",
+      "zurück zum Anfang",
+      "zurück an den Anfang",
+      "springe zum Anfang",
+      "spring zum Anfang",
+      "ganz an den Anfang"
+    ],
+    "go finish": [
+      "gehe zum Ende",
+      "geh zum Ende",
+      "geht zum Ende",
+      "geh ans Ende",
+      "geht ans Ende",
+      "springe zum Ende",
+      "spring zum Ende",
+      "ganz ans Ende"
+    ],
+    "go next": [
+      "nächster Absatz",
+      "nächsten Absatz",
+      "ein Absatz weiter",
+      "einen Absatz weiter"
+    ],
+    "go back": [
+      "voriger Absatz",
+      "vorherigen Absatz",
+      "vorheriger Absatz",
+      "ein Absatz zurück",
+      "einen Absatz zurück"
+    ],
+    "next sentence": [
+      "nächster Satz",
+      "nächsten Satz",
+      "ein Satz weiter",
+      "einen Satz weiter"
+    ],
+    "previous sentence": [
+      "voriger Satz",
+      "vorherigen Satz",
+      "vorheriger Satz",
+      "ein Satz zurück",
+      "einen Satz zurück"
+    ],
+    "mirror": [
+      "Text spiegeln",
+      "spiegle den Text",
+      "spiegel den Text"
+    ],
+    "follow mouse": [
+      "folge der Maus",
+      "folg der Maus",
+      "der Maus folgen"
+    ]
+  },
+  "es": {
+    "go start": [
+      "ir al principio",
+      "ve al principio",
+      "b al principio",
+      "vuelve al principio",
+      "volver al principio",
+      "ir al inicio",
+      "ve al inicio",
+      "b al inicio",
+      "vuelve al inicio",
+      "volver al inicio"
+    ],
+    "go finish": [
+      "ir al final",
+      "ve al final",
+      "b al final"
+    ],
+    "go next": [
+      "siguiente párrafo",
+      "párrafo siguiente"
+    ],
+    "go back": [
+      "párrafo anterior",
+      "párrafo previo",
+      "un párrafo atrás"
+    ],
+    "next sentence": [
+      "siguiente frase",
+      "frase siguiente",
+      "oración siguiente",
+      "siguiente oración"
+    ],
+    "previous sentence": [
+      "frase anterior",
+      "una frase atrás",
+      "oración anterior"
+    ],
+    "mirror": [
+      "reflejar el texto",
+      "reflejar texto",
+      "invertir el texto",
+      "invierte el texto",
+      "invertir texto",
+      "voltear el texto"
+    ],
+    "follow mouse": [
+      "seguir el ratón",
+      "sigue el ratón",
+      "seguir al ratón",
+      "sigue al ratón",
+      "seguir el mouse",
+      "sigue el mouse",
+      "seguir el cursor",
+      "sigue el cursor"
+    ]
+  },
+  "fi": {
+    "go start": [
+      "siirry alkuun",
+      "mene alkuun",
+      "takaisin alkuun"
+    ],
+    "go finish": [
+      "siirry loppuun",
+      "mene loppuun"
+    ],
+    "go next": [
+      "seuraava kappale"
+    ],
+    "go back": [
+      "edellinen kappale"
+    ],
+    "next sentence": [
+      "seuraava lause",
+      "seuraava virke"
+    ],
+    "previous sentence": [
+      "edellinen lause",
+      "edellinen virke"
+    ],
+    "mirror": [
+      "peilaa teksti"
+    ],
+    "follow mouse": [
+      "seuraa hiirtä"
+    ]
+  },
+  "fr": {
+    "go start": [
+      "aller au début",
+      "va au début",
+      "allez au début",
+      "retour au début",
+      "retourner au début",
+      "revenir au début",
+      "reviens au début"
+    ],
+    "go finish": [
+      "aller à la fin",
+      "va à la fin",
+      "allez à la fin"
+    ],
+    "go next": [
+      "paragraphe suivant",
+      "prochain paragraphe"
+    ],
+    "go back": [
+      "paragraphe précédent",
+      "paragraphe d'avant"
+    ],
+    "next sentence": [
+      "phrase suivante",
+      "prochaine phrase"
+    ],
+    "previous sentence": [
+      "phrase précédente",
+      "phrase d'avant"
+    ],
+    "mirror": [
+      "inverser le texte",
+      "inverse le texte",
+      "retourner le texte",
+      "texte en miroir"
+    ],
+    "follow mouse": [
+      "suivre la souris",
+      "suis la souris",
+      "suivez la souris"
+    ]
+  },
+  "he": {
+    "go start": [
+      "לך להתחלה",
+      "לכי להתחלה",
+      "חזור להתחלה",
+      "חזרי להתחלה",
+      "חזרה להתחלה"
+    ],
+    "go finish": [
+      "לך לסוף",
+      "לכי לסוף"
+    ],
+    "go next": [
+      "הפסקה הבאה",
+      "פסקה הבאה"
+    ],
+    "go back": [
+      "הפסקה הקודמת",
+      "פסקה קודמת"
+    ],
+    "next sentence": [
+      "המשפט הבא",
+      "משפט הבא"
+    ],
+    "previous sentence": [
+      "המשפט הקודם",
+      "משפט קודם"
+    ],
+    "mirror": [
+      "הפוך את הטקסט",
+      "הפכי את הטקסט",
+      "שקף את הטקסט"
+    ],
+    "follow mouse": [
+      "עקוב אחרי העכבר",
+      "עקבי אחרי העכבר"
+    ]
+  },
+  "it": {
+    "go start": [
+      "vai all'inizio",
+      "va all'inizio",
+      "torna all'inizio"
+    ],
+    "go finish": [
+      "vai alla fine",
+      "va alla fine"
+    ],
+    "go next": [
+      "paragrafo successivo",
+      "prossimo paragrafo"
+    ],
+    "go back": [
+      "paragrafo precedente"
+    ],
+    "next sentence": [
+      "frase successiva",
+      "prossima frase"
+    ],
+    "previous sentence": [
+      "frase precedente"
+    ],
+    "mirror": [
+      "specchia il testo",
+      "rifletti il testo",
+      "capovolgi il testo"
+    ],
+    "follow mouse": [
+      "segui il mouse",
+      "segui il cursore"
+    ]
+  },
+  "ja": {
+    "go start": [
+      "最初に戻る",
+      "最初に戻って",
+      "先頭に戻る",
+      "先頭に戻って",
+      "最初へ戻る",
+      "最初戻る"
+    ],
+    "go finish": [
+      "最後に移動",
+      "最後へ移動",
+      "最後まで進む",
+      "最後まで進んで",
+      "最後に行く",
+      "最後へ行く",
+      "最後に行って"
+    ],
+    "go next": [
+      "次の段落",
+      "次の段落へ",
+      "次の段落に進む",
+      "次の段落に進んで"
+    ],
+    "go back": [
+      "前の段落",
+      "前の段落へ",
+      "前の段落に戻る",
+      "前の段落に戻って"
+    ],
+    "next sentence": [
+      "次の文",
+      "次の文章",
+      "次の分",
+      "次の文へ",
+      "次の文に進む",
+      "次の文に進んで"
+    ],
+    "previous sentence": [
+      "前の文",
+      "前の文章",
+      "前の分",
+      "前の文へ",
+      "前の文に戻る",
+      "前の文に戻って"
+    ],
+    "mirror": [
+      "文字を反転",
+      "テキストを反転",
+      "左右を反転",
+      "文字を反転して",
+      "テキストを反転して",
+      "左右を反転して"
+    ],
+    "follow mouse": [
+      "マウスを追いかけて",
+      "マウスを追いかける",
+      "マウスについてきて",
+      "マウスに追従",
+      "マウスを追従"
+    ]
+  },
+  "ko": {
+    "go start": [
+      "처음으로 가기",
+      "처음으로 가",
+      "처음으로 돌아가기",
+      "처음으로 돌아가",
+      "맨 처음으로"
+    ],
+    "go finish": [
+      "끝으로 가기",
+      "끝으로 가",
+      "맨 끝으로"
+    ],
+    "go next": [
+      "다음 문단",
+      "다음 단락",
+      "다음 문단으로",
+      "다음 단락으로"
+    ],
+    "go back": [
+      "이전 문단",
+      "이전 단락",
+      "이전 문단으로",
+      "이전 단락으로"
+    ],
+    "next sentence": [
+      "다음 문장",
+      "다음 문장으로"
+    ],
+    "previous sentence": [
+      "이전 문장",
+      "이전 문장으로"
+    ],
+    "mirror": [
+      "글자 반전",
+      "텍스트 반전",
+      "좌우 반전"
+    ],
+    "follow mouse": [
+      "마우스 따라가기",
+      "마우스 따라가",
+      "마우스 따라와"
+    ]
+  },
+  "ms": {
+    "go start": [
+      "pergi ke permulaan",
+      "kembali ke permulaan",
+      "pergi ke awal",
+      "kembali ke awal"
+    ],
+    "go finish": [
+      "pergi ke penghujung",
+      "pergi ke akhir",
+      "pergi ke hujung"
+    ],
+    "go next": [
+      "perenggan seterusnya",
+      "perenggan berikutnya"
+    ],
+    "go back": [
+      "perenggan sebelumnya",
+      "perenggan sebelum ini"
+    ],
+    "next sentence": [
+      "ayat seterusnya",
+      "ayat berikutnya"
+    ],
+    "previous sentence": [
+      "ayat sebelumnya",
+      "ayat sebelum ini"
+    ],
+    "mirror": [
+      "cerminkan teks",
+      "terbalikkan teks"
+    ],
+    "follow mouse": [
+      "ikut tetikus",
+      "ikuti tetikus"
+    ]
+  },
+  "nb": {
+    "go start": [
+      "gå til starten",
+      "gå til start",
+      "gå til begynnelsen",
+      "tilbake til starten",
+      "tilbake til start"
+    ],
+    "go finish": [
+      "gå til slutten",
+      "gå til slutt"
+    ],
+    "go next": [
+      "neste avsnitt"
+    ],
+    "go back": [
+      "forrige avsnitt"
+    ],
+    "next sentence": [
+      "neste setning"
+    ],
+    "previous sentence": [
+      "forrige setning"
+    ],
+    "mirror": [
+      "speilvend teksten",
+      "speilvend tekst",
+      "speil teksten"
+    ],
+    "follow mouse": [
+      "følg musen",
+      "følger musen",
+      "følg musa"
+    ]
+  },
+  "nl": {
+    "go start": [
+      "ga naar het begin",
+      "gaat naar het begin",
+      "terug naar het begin",
+      "ga naar begin"
+    ],
+    "go finish": [
+      "ga naar het einde",
+      "gaat naar het einde",
+      "ga naar het eind",
+      "ga naar einde"
+    ],
+    "go next": [
+      "volgende alinea",
+      "volgende paragraaf"
+    ],
+    "go back": [
+      "vorige alinea",
+      "vorige paragraaf"
+    ],
+    "next sentence": [
+      "volgende zin"
+    ],
+    "previous sentence": [
+      "vorige zin"
+    ],
+    "mirror": [
+      "tekst spiegelen",
+      "spiegel de tekst",
+      "spiegel tekst"
+    ],
+    "follow mouse": [
+      "volg de muis",
+      "volgt de muis",
+      "volg muis"
+    ]
+  },
+  "pt": {
+    "go start": [
+      "ir para o início",
+      "vá para o início",
+      "vai para o início",
+      "voltar ao início",
+      "volte ao início",
+      "ir para o começo",
+      "vá para o começo",
+      "voltar ao começo"
+    ],
+    "go finish": [
+      "ir para o final",
+      "vá para o final",
+      "vai para o final",
+      "ir para o fim",
+      "vá para o fim",
+      "vai para o fim"
+    ],
+    "go next": [
+      "próximo parágrafo",
+      "parágrafo seguinte"
+    ],
+    "go back": [
+      "parágrafo anterior"
+    ],
+    "next sentence": [
+      "próxima frase",
+      "frase seguinte"
+    ],
+    "previous sentence": [
+      "frase anterior"
+    ],
+    "mirror": [
+      "espelhar o texto",
+      "espelhar texto",
+      "inverter o texto",
+      "inverter texto"
+    ],
+    "follow mouse": [
+      "seguir o mouse",
+      "siga o mouse",
+      "seguir o rato",
+      "segue o rato",
+      "seguir o cursor"
+    ]
+  },
+  "ru": {
+    "go start": [
+      "перейти в начало",
+      "перейди в начало",
+      "вернуться в начало",
+      "вернись в начало",
+      "в самое начало"
+    ],
+    "go finish": [
+      "перейти в конец",
+      "перейди в конец",
+      "в самый конец"
+    ],
+    "go next": [
+      "следующий абзац"
+    ],
+    "go back": [
+      "предыдущий абзац"
+    ],
+    "next sentence": [
+      "следующее предложение"
+    ],
+    "previous sentence": [
+      "предыдущее предложение"
+    ],
+    "mirror": [
+      "отразить текст",
+      "отрази текст",
+      "перевернуть текст",
+      "переверни текст"
+    ],
+    "follow mouse": [
+      "следуй за мышью",
+      "следовать за мышью",
+      "следуй за мышкой"
+    ]
+  },
+  "sv": {
+    "go start": [
+      "gå till början",
+      "gå till starten",
+      "gå till start",
+      "tillbaka till början"
+    ],
+    "go finish": [
+      "gå till slutet"
+    ],
+    "go next": [
+      "nästa stycke"
+    ],
+    "go back": [
+      "föregående stycke",
+      "förra stycket"
+    ],
+    "next sentence": [
+      "nästa mening"
+    ],
+    "previous sentence": [
+      "föregående mening",
+      "förra meningen"
+    ],
+    "mirror": [
+      "spegelvänd texten",
+      "spegelvänd text",
+      "spegla texten"
+    ],
+    "follow mouse": [
+      "följ musen",
+      "följer musen"
+    ]
+  },
+  "th": {
+    "go start": [
+      "กลับไปที่จุดเริ่มต้น",
+      "ไปที่จุดเริ่มต้น",
+      "กลับไปจุดเริ่มต้น",
+      "ไปจุดเริ่มต้น"
+    ],
+    "go finish": [
+      "ไปที่ตอนจบ",
+      "ไปตอนจบ",
+      "ไปที่จุดสิ้นสุด",
+      "ไปท้ายสุด"
+    ],
+    "go next": [
+      "ย่อหน้าถัดไป",
+      "ย่อหน้าต่อไป"
+    ],
+    "go back": [
+      "ย่อหน้าก่อนหน้า",
+      "ย่อหน้าก่อน"
+    ],
+    "next sentence": [
+      "ประโยคถัดไป",
+      "ประโยคต่อไป"
+    ],
+    "previous sentence": [
+      "ประโยคก่อนหน้า",
+      "ประโยคก่อน"
+    ],
+    "mirror": [
+      "กลับด้านข้อความ",
+      "พลิกข้อความ"
+    ],
+    "follow mouse": [
+      "ติดตามเมาส์",
+      "ตามเมาส์"
+    ]
+  },
+  "tr": {
+    "go start": [
+      "başa git",
+      "başa dön",
+      "en başa git",
+      "en başa dön"
+    ],
+    "go finish": [
+      "sona git",
+      "en sona git"
+    ],
+    "go next": [
+      "sonraki paragraf"
+    ],
+    "go back": [
+      "önceki paragraf"
+    ],
+    "next sentence": [
+      "sonraki cümle"
+    ],
+    "previous sentence": [
+      "önceki cümle"
+    ],
+    "mirror": [
+      "metni aynala",
+      "metni yansıt",
+      "yazıyı aynala",
+      "yazıyı çevir"
+    ],
+    "follow mouse": [
+      "fareyi takip et",
+      "fareyi izle"
+    ]
+  },
+  "vi": {
+    "go start": [
+      "quay lại đầu bài",
+      "về đầu bài",
+      "quay về đầu bài"
+    ],
+    "go finish": [
+      "đến cuối bài",
+      "xuống cuối bài",
+      "tới cuối bài"
+    ],
+    "go next": [
+      "đoạn tiếp theo",
+      "đoạn kế tiếp"
+    ],
+    "go back": [
+      "đoạn trước đó",
+      "đoạn phía trước"
+    ],
+    "next sentence": [
+      "câu tiếp theo",
+      "câu kế tiếp"
+    ],
+    "previous sentence": [
+      "câu trước đó",
+      "câu phía trước"
+    ],
+    "mirror": [
+      "lật văn bản",
+      "lật ngược văn bản"
+    ],
+    "follow mouse": [
+      "theo dõi chuột",
+      "đi theo chuột"
+    ]
+  },
+  "yue": {
+    "go start": [
+      "返去開頭",
+      "返到開頭",
+      "回到開頭",
+      "跳到開頭"
+    ],
+    "go finish": [
+      "去到結尾",
+      "跳到結尾",
+      "跳到最後"
+    ],
+    "go next": [
+      "下一段"
+    ],
+    "go back": [
+      "上一段"
+    ],
+    "next sentence": [
+      "下一句"
+    ],
+    "previous sentence": [
+      "上一句"
+    ],
+    "mirror": [
+      "反轉文字",
+      "鏡像文字"
+    ],
+    "follow mouse": [
+      "跟住滑鼠",
+      "跟住個滑鼠",
+      "跟隨滑鼠"
+    ]
+  },
+  "zh": {
+    "go start": [
+      "回到开头",
+      "回到開頭",
+      "跳到开头",
+      "跳到開頭"
+    ],
+    "go finish": [
+      "跳到结尾",
+      "跳到結尾",
+      "跳到最后",
+      "跳到最後"
+    ],
+    "go next": [
+      "下一段",
+      "下一段落",
+      "下一個段落",
+      "下一个段落"
+    ],
+    "go back": [
+      "上一段",
+      "上一段落",
+      "上一個段落",
+      "上一个段落"
+    ],
+    "next sentence": [
+      "下一句",
+      "下一句话",
+      "下一句話"
+    ],
+    "previous sentence": [
+      "上一句",
+      "上一句话",
+      "上一句話"
+    ],
+    "mirror": [
+      "翻转文字",
+      "翻轉文字",
+      "镜像文字",
+      "鏡像文字"
+    ],
+    "follow mouse": [
+      "跟随鼠标",
+      "跟着鼠标",
+      "跟隨滑鼠",
+      "跟著滑鼠"
+    ]
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "script": "We grew by twenty four percent.\nThat is a lot.\nNow the plan for next year.\nThank you.",
+  "options": {},
+  "events": [
+    {
+      "transcript": "we grew by twenty four"
+    },
+    {
+      "transcript": "we grew by twenty four percent go next"
+    },
+    {
+      "transcript": "we grew by 24% go next"
+    },
+    {
+      "transcript": "we grew by 24% go next go back"
+    },
+    {
+      "transcript": "we grew by 24% go next go back"
+    },
+    {
+      "transcript": "we grew by 24% go next go back go next go next"
+    },
+    {
+      "transcript": "we grew by 24% go next go back go next go next"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "one two three go back"
+    },
+    {
+      "transcript": "123 go back"
+    },
+    {
+      "transcript": "123 go back go back"
+    },
+    {
+      "transcript": "123 go back go back"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go text go back"
+    },
+    {
+      "transcript": "go next go back"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "We",
+      "clean": "we",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "grew",
+      "clean": "grew",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "by",
+      "clean": "by",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "twenty",
+      "clean": "twenty",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "four",
+      "clean": "four",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "percent.",
+      "clean": "percent",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 5
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "That",
+      "clean": "that",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "is",
+      "clean": "is",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "a",
+      "clean": "a",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "lot.",
+      "clean": "lot",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 10
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "Now",
+      "clean": "now",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "plan",
+      "clean": "plan",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 14
+    },
+    {
+      "raw": "for",
+      "clean": "for",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "next",
+      "clean": "next",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 16
+    },
+    {
+      "raw": "year.",
+      "clean": "year",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 17
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 18
+    },
+    {
+      "raw": "Thank",
+      "clean": "thank",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 19
+    },
+    {
+      "raw": "you.",
+      "clean": "you",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 20
+    }
+  ],
+  "expectIndexAfterEach": [
+    5,
+    7,
+    7,
+    0,
+    0,
+    7,
+    7,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "expectResults": [
+    "near",
+    "command:go next",
+    "none",
+    "command:go back",
+    "none",
+    "command:go next",
+    "none",
+    "utterance",
+    "command:go back",
+    "none",
+    "command:go back",
+    "none",
+    "utterance",
+    "command:go back",
+    "none"
+  ]
+}

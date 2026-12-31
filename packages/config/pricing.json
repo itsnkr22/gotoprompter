@@ -1,8 +1,6 @@
 {
   "currency": "USD",
   "freeTier": { "scripts": 3 },
-  "activationLimit": 3,
-  "refundDays": 14,
   "plans": [
     {
       "id": "free",
@@ -14,11 +12,11 @@
       "features": [
         "3 custom scripts + demo script",
         "Voice, sound and constant scrolling",
-        "Invisible on screen share",
-        "60+ languages",
+        "Hidden from screen sharing",
+        "22 languages, recognised on your Mac",
         "All display settings"
       ],
-      "cta": { "label": "Download free", "href": "/download/" }
+      "cta": { "label": "Get it on the Mac App Store" }
     },
     {
       "id": "pro_yearly",
@@ -32,11 +30,10 @@
       "features": [
         "Unlimited scripts",
         "Everything in Free",
-        "All updates while subscribed",
-        "Use on up to 3 Macs",
-        "Cancel anytime"
+        "Every Mac on your Apple Account",
+        "Cancel anytime in the App Store"
       ],
-      "cta": { "label": "Get Pro", "plan": "pro_yearly" }
+      "cta": { "label": "Get the app, then upgrade" }
     },
     {
       "id": "lifetime",
@@ -48,13 +45,12 @@
       "features": [
         "Unlimited scripts",
         "Everything in Free",
+        "Every Mac on your Apple Account",
         "All future updates",
-        "Use on up to 3 Macs",
         "No subscription"
       ],
-      "cta": { "label": "Buy Lifetime", "plan": "lifetime" }
+      "cta": { "label": "Get the app, then upgrade" }
     }
   ],
-  "footnote": "No account required. Runs entirely on your Mac. Your text never leaves your device. Prices in USD; local taxes are calculated at checkout.",
-  "guarantee": "14-day money-back guarantee on Pro and Lifetime."
+  "footnote": "Pro and Lifetime are bought inside the app and paid through your Apple Account. Prices are in US dollars; the App Store shows the price and tax for your country."
 }

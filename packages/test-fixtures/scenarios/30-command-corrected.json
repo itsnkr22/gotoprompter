@@ -1,0 +1,26 @@
+{
+  "script": "One small step for the first part.\nTwo more things in the second part.\nThree closing words for the third part.",
+  "options": {
+    "voiceCommands": true
+  },
+  "events": [
+    {
+      "transcript": "one small step"
+    },
+    {
+      "transcript": "one small step go next"
+    },
+    {
+      "transcript": "one small step go text"
+    },
+    {
+      "transcript": "one small step go next"
+    },
+    {
+      "transcript": "one small step go to next"
+    },
+    {
+      "transcript": "one small step go next go next"
+    }
+  ]
+}

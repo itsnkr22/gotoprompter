@@ -2,7 +2,12 @@ import { tokenize } from '@gotoprompter/prompter-core';
 import { describe, expect, it, vi } from 'vitest';
 import { PrompterController } from '../src/prompter/prompter-controller';
 import { DEFAULT_SETTINGS } from '../src/state/settings';
-import { __resetStorageForTests, safeLocalStorage } from '../src/state/storage';
+import {
+  __resetStorageForTests,
+  onStorageFailure,
+  safeLocalStorage,
+  storageFailure,
+} from '../src/state/storage';
 
 function mount(script: string) {
   const container = document.createElement('div');
@@ -29,16 +34,21 @@ describe('edge cases', () => {
     expect(() => c.restart()).not.toThrow();
   });
 
-  it('20,000 words render in one pass and a far setIndex touches only the delta', () => {
-    const words = Array.from({ length: 20000 }, (_, i) => `w${i}`).join(' ');
-    const t0 = performance.now();
-    const { c, container } = mount(words);
-    expect(container.children).toHaveLength(20000);
-    c.setIndex(19999);
-    expect(container.querySelector('#w-19999')).toHaveClass('vp-word-current');
-    expect(container.querySelector('#w-0')).toHaveClass('vp-word-past');
-    expect(performance.now() - t0).toBeLessThan(5000);
-  });
+  it('20,000 words load and scroll in time proportional to their number', () => {
+    const measure = (count: number): number => {
+      const words = Array.from({ length: count }, (_, i) => `w${i}`).join(' ');
+      const t0 = performance.now();
+      const { c, container } = mount(words);
+      expect(container.children).toHaveLength(count);
+      c.setIndex(count - 1);
+      expect(container.querySelector(`#w-${count - 1}`)).toHaveClass('vp-word-current');
+      expect(container.querySelector('#w-0')).toHaveClass('vp-word-past');
+      return performance.now() - t0;
+    };
+    // Compared with a small script on the same machine, so other programs do not matter much.
+    const small = Math.min(measure(1000), measure(1000), measure(1000));
+    expect(measure(20_000) / small).toBeLessThan(200); // 20 times the words; 400 would be quadratic
+  }, 60_000);
 
   it('a 200-character word still matches on its clean form', () => {
     const long = 'x'.repeat(200);
@@ -47,18 +57,21 @@ describe('edge cases', () => {
     expect(c.feedTranscript(long)).toEqual({ type: 'near', index: 2 });
   });
 
-  it('storage falls back to memory when localStorage throws', () => {
+  it('what cannot be stored stays in memory, and saving resumes when it is possible again', () => {
     __resetStorageForTests();
-    const original = Storage.prototype.setItem;
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    Storage.prototype.setItem = () => {
-      throw new Error('QuotaExceededError');
-    };
+    const told = vi.fn();
+    onStorageFailure(told);
+    const refuse = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
     safeLocalStorage.setItem('k', 'v');
     expect(safeLocalStorage.getItem('k')).toBe('v');
-    expect(warn).toHaveBeenCalledTimes(1);
-    Storage.prototype.setItem = original;
+    expect(storageFailure('k')).toBe('full');
+    expect(told).toHaveBeenCalledExactlyOnceWith('full');
+    refuse.mockRestore();
+    safeLocalStorage.setItem('k', 'v2');
+    expect(localStorage.getItem('k')).toBe('v2');
+    expect(storageFailure('k')).toBeNull();
     __resetStorageForTests();
-    warn.mockRestore();
   });
 });

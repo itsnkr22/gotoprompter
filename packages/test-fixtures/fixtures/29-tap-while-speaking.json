@@ -1,0 +1,194 @@
+{
+  "script": "Read this line aloud first. Then read this second line aloud too. And finish with the third.",
+  "events": [
+    {
+      "transcript": "read this line aloud first then read this second"
+    },
+    {
+      "transcript": "read this line aloud first then read this second line"
+    },
+    {
+      "tap": 1
+    },
+    {
+      "transcript": "read this line aloud first then read this second line"
+    },
+    {
+      "transcript": "read this line aloud first then read this second line aloud"
+    },
+    {
+      "transcript": "read this line aloud first then read this second line aloud this line aloud"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "Read",
+      "clean": "read",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "this",
+      "clean": "this",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "line",
+      "clean": "line",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "aloud",
+      "clean": "aloud",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "first.",
+      "clean": "first",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 4
+    },
+    {
+      "raw": "Then",
+      "clean": "then",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "read",
+      "clean": "read",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "this",
+      "clean": "this",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "second",
+      "clean": "second",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "line",
+      "clean": "line",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "aloud",
+      "clean": "aloud",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "too.",
+      "clean": "too",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 11
+    },
+    {
+      "raw": "And",
+      "clean": "and",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "finish",
+      "clean": "finish",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "with",
+      "clean": "with",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 14
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "third.",
+      "clean": "third",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 16
+    }
+  ],
+  "expectIndexAfterEach": [
+    9,
+    10,
+    1,
+    1,
+    4,
+    4
+  ],
+  "expectResults": [
+    "near",
+    "near",
+    "tap",
+    "none",
+    "near",
+    "none"
+  ]
+}

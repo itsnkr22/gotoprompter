@@ -1,0 +1,45 @@
+{
+  "script": "Thank you so much for watching, and see you in the next one.",
+  "options": {},
+  "events": [
+    {
+      "transcript": "thank you so much for watching and see you in the"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next in the"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next in the next"
+    },
+    {
+      "transcript": "thank you so much for watching and see you in the next in the next won"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "tap": 10
+    },
+    {
+      "transcript": "in the next"
+    },
+    {
+      "transcript": "in the next won"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "command": "go finish"
+    },
+    {
+      "transcript": "hello again"
+    },
+    {
+      "transcript": "hello again everybody"
+    }
+  ]
+}

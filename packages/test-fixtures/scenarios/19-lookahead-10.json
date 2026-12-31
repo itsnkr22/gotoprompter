@@ -8,7 +8,13 @@
       "transcript": "ten"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "twelve"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "eleven twelve"

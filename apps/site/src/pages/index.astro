@@ -1,6 +1,6 @@
 ---
 import pricing from '@gotoprompter/config/pricing';
-import { MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL, MAC_SOON_LABEL } from '../launch';
+import { MAC_APP_STORE_URL, MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL, MAC_SOON_LABEL } from '../launch';
 import { APP_NAME, fillBrand } from '../brand';
 import CTASection from '../components/CTASection.astro';
 import FAQ from '../components/FAQ.astro';
@@ -28,17 +28,18 @@ const webBullets = [
   'Works offline as an installable app',
   'Mirror mode for teleprompter glass',
   '65 languages, most detected automatically',
-  'Voice commands: go back, go forward, go restart',
+  'Voice commands in 22 languages',
   'Built-in video recording',
   'Google Docs import',
   'Your scripts never leave your device',
 ];
 const macBullets = [
-  'Invisible in Zoom, Google Meet, Teams, OBS and recordings',
+  'Hidden from screen sharing and recordings by a macOS privacy setting',
   'Always on top, even over full-screen apps',
   'Start from your clipboard in one click',
-  '60+ languages with automatic detection',
+  '22 languages, recognised on your Mac',
   'Transparent window, follows your cursor',
+  'Full screen, mirroring, foot pedals and remotes',
   'Presets, stats, audio input selection',
   'Free for 3 scripts — upgrade when you need more',
 ];
@@ -55,11 +56,11 @@ const macBullets = [
     eyebrow="Voice-following teleprompter"
     eyebrowInTitle
     title="Read your script. Keep your eyes on the lens."
-    sub={`${APP_NAME} listens as you speak and scrolls to where you are — pause, ad-lib, skip ahead or go back, it follows. Free in your browser. Invisible on Mac screen shares.`}
+    sub={`${APP_NAME} listens as you speak and scrolls to where you are — pause, ad-lib, skip ahead or go back, it follows. Free in your browser. The Mac app stays out of screen shares.`}
     primary={{ label: 'Open the free web app', href: '/app/', event: 'home-hero-open-app' }}
     secondary={
       MAC_AVAILABLE
-        ? { label: 'Download for Mac', href: '/download/', event: 'home-hero-download-mac' }
+        ? { label: 'Download for Mac', href: MAC_APP_STORE_URL, event: 'home-hero-download-mac' }
         : { label: MAC_SOON_LABEL, href: '/mac/', event: 'home-hero-mac-soon' }
     }
     trust="Open source web app · No account · Your scripts stay on your device"
@@ -78,11 +79,11 @@ const macBullets = [
       </div>
       <div class="card product">
         <p class="eyebrow">{MAC_AVAILABLE ? 'Mac app · Free to try · Pro & Lifetime' : 'Mac app · Coming soon'}</p>
-        <h2>Floats over everything. Seen by no one.</h2>
+        <h2>Floats over everything. Stays out of the share.</h2>
         <ul>{macBullets.map((b) => <li>{b}</li>)}</ul>
         <div class="links">
           <a class="btn btn-primary" href="/mac/" data-umami-event="home-cta-mac-app">See the Mac app →</a>
-          {MAC_AVAILABLE ? <a href="/download/">Download</a> : <a href={MAC_NOTIFY_HREF}>{MAC_NOTIFY_LABEL}</a>}
+          {MAC_AVAILABLE ? <a href={MAC_APP_STORE_URL}>Mac App Store</a> : <a href={MAC_NOTIFY_HREF}>{MAC_NOTIFY_LABEL}</a>}
           <a href="/pricing/">Pricing</a>
         </div>
       </div>

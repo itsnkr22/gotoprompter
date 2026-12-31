@@ -1,8 +1,7 @@
 ---
 import { APP_NAME } from '../../brand';
-import DownloadCard from '../../components/DownloadCard.astro';
 import Base from '../../layouts/Base.astro';
-import { MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL } from '../../launch';
+import { MAC_APP_STORE_URL, MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL, MAC_STORE_LABEL } from '../../launch';
 ---
 
 {
@@ -24,38 +23,37 @@ import { MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL } from '../../launch';
 {
   MAC_AVAILABLE && (
 
-<Base title="Download for Mac" description={`Download ${APP_NAME} for macOS 14 or later. Notarised, auto-updating, free for three scripts.`}>
-  <section class="container block">
+<Base title="Download the Mac teleprompter" description={`Get ${APP_NAME} from the Mac App Store: a teleprompter that follows your voice, for macOS 14 or later on Apple silicon and Intel. Free for three scripts.`}>
+  <section class="container block get">
     <p class="eyebrow">{APP_NAME} for macOS</p>
     <h1>Download for Mac</h1>
-    <DownloadCard />
+    <p class="muted">Free for three scripts. Upgrade inside the app when you need more.</p>
+    <p><a class="btn btn-primary" href={MAC_APP_STORE_URL} data-umami-event="download-click">{MAC_STORE_LABEL}</a></p>
   </section>
   <section class="container block info">
     <div class="grid-2">
       <div class="card">
         <h2>Install</h2>
         <ol>
-          <li>Open the downloaded .dmg</li>
-          <li>Drag {APP_NAME} into Applications</li>
-          <li>Launch it from the menu bar — look for the icon at the top right of your screen.</li>
+          <li>Open the Mac App Store page and click Get</li>
+          <li>Open {APP_NAME} from Applications</li>
+          <li>Look for its icon in the menu bar, at the top right of your screen</li>
         </ol>
       </div>
       <div class="card">
         <h2>First run</h2>
-        <p class="muted">On first launch macOS asks for Microphone and Speech Recognition access. Both run on your device; nothing is uploaded.</p>
-      </div>
-      <div class="card">
-        <h2>Having trouble opening it?</h2>
-        <p class="muted">{APP_NAME} is signed with an Apple Developer ID and notarised by Apple, so it opens without warnings. If you see "cannot be opened", the download was interrupted — download it again. We never ask you to bypass Gatekeeper.</p>
+        <p class="muted">macOS asks for Microphone and Speech Recognition access. Speech is recognised on your Mac; no audio is uploaded.</p>
       </div>
       <div class="card">
         <h2>Requirements</h2>
-        <p class="muted">macOS 14 Sonoma or later · Apple silicon or Intel · about 10 MB on disk · microphone</p>
+        <p class="muted">macOS 14 Sonoma or later · Apple silicon or Intel · a microphone for voice scrolling</p>
+      </div>
+      <div class="card">
         <h2>Updates</h2>
-        <p class="muted">The app checks for updates once a day and installs them with one click. You can also check from the menu bar.</p>
+        <p class="muted">Updates come through the Mac App Store, automatically if you have automatic updates turned on.</p>
       </div>
     </div>
-    <p><a href="/changelog/">Release history →</a></p>
+    <p class="more"><a href="/pricing/">Plans and prices →</a> · <a href="/changelog/">Release history →</a></p>
     <p class="muted">Prefer not to install anything? <a href="/app/">Use the free web app.</a></p>
   </section>
 </Base>
@@ -71,6 +69,9 @@ import { MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL } from '../../launch';
     flex-wrap: wrap;
     gap: 0.75rem;
     margin: 1.5rem 0;
+  }
+  .info .more {
+    margin-top: 1.5rem;
   }
   .info ol {
     padding-left: 1.25rem;

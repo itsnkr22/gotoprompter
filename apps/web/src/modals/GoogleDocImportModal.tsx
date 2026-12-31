@@ -1,5 +1,5 @@
 // Google Doc import modal (spec §12.1, §12.3).
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { track } from '../analytics';
 import { fetchGoogleDocText } from '../script/gdoc';
 import { loadScript } from '../script/load-script';
@@ -13,8 +13,17 @@ export function GoogleDocImportModal() {
   const [url, setUrl] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Closing the dialog cancels the import: a late answer must not replace what is typed by then. */
+  const open = useRef(true);
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+    };
+  }, []);
 
   const importDoc = async (): Promise<void> => {
+    if (busy) return;
     const value = url.trim();
     if (!value) {
       setError(COPY.gdocInvalidUrl);
@@ -24,6 +33,7 @@ export function GoogleDocImportModal() {
     setError(null);
     try {
       const text = await fetchGoogleDocText(value);
+      if (!open.current) return;
       track('import-google-doc-success');
       setScriptText(text);
       closeModal();

@@ -1,0 +1,23 @@
+{
+  "script": "Read this line aloud first. Then read this second line aloud too. And finish with the third.",
+  "events": [
+    {
+      "transcript": "read this line aloud first then read this second"
+    },
+    {
+      "transcript": "read this line aloud first then read this second line"
+    },
+    {
+      "tap": 1
+    },
+    {
+      "transcript": "read this line aloud first then read this second line"
+    },
+    {
+      "transcript": "read this line aloud first then read this second line aloud"
+    },
+    {
+      "transcript": "read this line aloud first then read this second line aloud this line aloud"
+    }
+  ]
+}

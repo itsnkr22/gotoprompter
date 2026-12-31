@@ -38,6 +38,7 @@ export function pinDockToVisualViewport(
   };
   window.addEventListener('orientationchange', onOrientation);
   window.addEventListener('pageshow', update);
+  dock.addEventListener('vp-relayout', update); // sent when settings change, e.g. Rotate Screen
   const observer = new MutationObserver(() => requestAnimationFrame(update));
   observer.observe(prompterContainer, { attributes: true, attributeFilter: ['class', 'style'] });
   requestAnimationFrame(update);
@@ -46,6 +47,7 @@ export function pinDockToVisualViewport(
     vv?.removeEventListener('scroll', update);
     window.removeEventListener('orientationchange', onOrientation);
     window.removeEventListener('pageshow', update);
+    dock.removeEventListener('vp-relayout', update);
     observer.disconnect();
   };
 }

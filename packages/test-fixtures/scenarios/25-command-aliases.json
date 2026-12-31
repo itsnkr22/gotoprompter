@@ -4,26 +4,125 @@
     "voiceCommands": true
   },
   "events": [
-    { "transcript": "welcome to the weekly" },
-    { "transcript": "go forward" },
-    { "transcript": "first we cover" },
-    { "transcript": "go to the end" },
-    { "transcript": "ok" },
-    { "transcript": "go previous" },
-    { "transcript": "ok" },
-    { "transcript": "go restart" },
-    { "transcript": "welcome to" },
-    { "transcript": "go to the next" },
-    { "transcript": "ok" },
-    { "transcript": "go next" },
-    { "transcript": "then we move" },
-    { "transcript": "then we move forward" },
-    { "transcript": "we go forward" },
-    { "transcript": "ok" },
-    { "transcript": "go to beginning" },
-    { "transcript": "let us go" },
-    { "transcript": "go bottom" },
-    { "transcript": "ok" },
-    { "transcript": "go top" }
+    {
+      "transcript": "welcome to the weekly"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go forward"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "first we cover"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go to the end"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ok"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go previous"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ok"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go restart"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "welcome to"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go to the next"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ok"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go next"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "then we move"
+    },
+    {
+      "transcript": "then we move forward"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "we go forward"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ok"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go to beginning"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "let us go"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go bottom"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ok"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go top"
+    }
   ]
 }

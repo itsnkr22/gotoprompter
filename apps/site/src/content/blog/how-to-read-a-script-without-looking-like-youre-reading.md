@@ -59,7 +59,7 @@ Then record the real take, and if a sentence goes wrong, simply say it again. Th
 
 **What if I need to look at slides or a demo while talking?** Keep the prompter small and near the camera, and write cues such as [show slide 3] so you know when to glance away. A voice-following prompter waits while you do.
 
-**Does this work for live calls, not just recordings?** Yes, and it is arguably more useful there, because you cannot do a second take. On a Mac, use a prompter that is excluded from screen sharing so the notes stay yours.
+**Does this work for live calls, not just recordings?** Yes, and it is arguably more useful there, because you cannot do a second take. On a Mac, use a prompter that can hide from screen sharing, and test it with a quick share first, so the notes stay yours.
 
 ---
 

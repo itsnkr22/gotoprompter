@@ -54,7 +54,7 @@ We would rather you know before you plan a presentation around it.
 
 A browser tab cannot float above other applications. If you need the script on top of a full-screen Keynote deck or a Zoom window, a web page is behind it. And a browser tab cannot exclude itself from screen capture: if you share your screen on a call, the tab is part of the share like everything else.
 
-Both limitations come from the browser sandbox, which is the same thing that makes the web app safe to run from any link. Fixing them needs a native app with operating-system permissions, which is exactly what our Mac app is: the same engine, in a window that stays on top and disappears from shares and recordings. If you present on Zoom, Meet or Teams from a Mac, that is the one to use. Everywhere else, the web app is the complete product, not a demo.
+Both limitations come from the browser sandbox, which is the same thing that makes the web app safe to run from any link. Fixing them needs a native app with operating-system permissions, which is exactly what our Mac app is: the same engine, in a window that stays on top and is hidden from shares and recordings by default. If you present on Zoom, Meet or Teams from a Mac, that is the one to use. Everywhere else, the web app is the complete product, not a demo.
 
 ## Frequently asked questions
 

@@ -1,9 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { Matcher } from '../src/matcher.js';
+import { isSimilar, Matcher } from '../src/matcher.js';
 import { tokenize } from '../src/tokenizer.js';
 
 const mk = (script: string, lookaheadWords = 5, preserveFormatting = true) =>
   new Matcher(tokenize(script, { preserveFormatting }), { lookaheadWords });
+
+describe('the last word', () => {
+  // What Apple's recogniser wrote for "動画でお会いしましょう". It cuts words differently from ICU.
+  it('of a script without spaces may be several pieces that were misheard', () => {
+    const script = '今日は晴れです。また次の動画でお会いしましょう。';
+    const m = new Matcher(tokenize(script, { preserveFormatting: true, locale: 'ja-JP' }), {
+      lookaheadWords: 5,
+      locale: 'ja-JP',
+    });
+    const said = '今日は晴れですまた次の動画で会しましょ';
+    for (let end = 1; end <= said.length; end++) m.feedTranscript(said.slice(0, end));
+    m.feedTranscript(said);
+    expect(m.isFinished()).toBe(true);
+  });
+
+  it('waits until enough of it was heard', () => {
+    const m = mk('thank you for your cooperation');
+    m.feedTranscript('thank you for your');
+    expect(m.feedTranscript('thank you for your cor')).toEqual({ type: 'none' });
+    expect(m.feedTranscript('thank you for your corporate')).toEqual({ type: 'near', index: 5 });
+  });
+
+  it('is not over when the reader was sent there', () => {
+    const m = mk('one two three four five');
+    m.setIndex(4);
+    expect(m.feedTranscript('something else')).toEqual({ type: 'none' });
+    expect(m.isFinished()).toBe(false);
+  });
+});
 
 describe('Matcher near window', () => {
   it('advances word by word on a growing interim transcript', () => {
@@ -20,40 +49,85 @@ describe('Matcher near window', () => {
     expect(m.feedTranscript('hello')).toEqual({ type: 'near', index: 3 });
   });
 
-  it('respects the lookahead window size', () => {
-    const m1 = mk('a b c d e f', 1);
-    expect(m1.feedTranscript('c')).toEqual({ type: 'none' });
-    const m3 = mk('a b c d e f', 3);
-    expect(m3.feedTranscript('c')).toEqual({ type: 'near', index: 3 });
+  it('moves past every word it heard, however many arrive at once', () => {
+    const m = mk('one two three four five six seven');
+    expect(m.feedTranscript('one two three')).toEqual({ type: 'near', index: 3 });
+    expect(m.feedTranscript('one two three four five six')).toEqual({ type: 'near', index: 6 });
   });
 
-  it('nearest matching word wins, not the first spoken', () => {
-    const m = mk('one two three four');
-    expect(m.feedTranscript('three two')).toEqual({ type: 'near', index: 2 });
+  it('uses every spoken word once: repeated and final results change nothing', () => {
+    const m = mk('what if the cat sat, and what if the cat stood up again?');
+    expect(m.feedTranscript('what if the cat')).toEqual({ type: 'near', index: 4 });
+    for (let i = 0; i < 5; i++) expect(m.feedTranscript('what if the cat').type).toBe('none');
+    expect(m.currentIndex).toBe(4);
   });
 
-  it('repeat guard: the same word is not matched twice from one utterance unless at position 0', () => {
-    const m = mk('the the the end');
-    expect(m.feedTranscript('the')).toEqual({ type: 'near', index: 1 });
-    // "the" again at position 0 of the window is allowed
-    expect(m.feedTranscript('the the')).toEqual({ type: 'near', index: 2 });
-    const m2 = mk('say hello then hello again');
-    expect(m2.feedTranscript('say hello')).toEqual({ type: 'near', index: 1 });
-    expect(m2.feedTranscript('say hello')).toEqual({ type: 'near', index: 2 });
-    // lastMatched is 'hello' and the next 'hello' is at window position 1 → guarded
-    expect(m2.feedTranscript('say hello')).toEqual({ type: 'none' });
+  it('lookahead limits how far one word may skip', () => {
+    expect(mk('alpha bravo charlie delta', 1).feedTranscript('charlie')).toEqual({ type: 'none' });
+    expect(mk('alpha bravo charlie delta', 5).feedTranscript('charlie').type).toBe('near');
+    expect(mk('alpha bravo the charlie delta', 5).feedTranscript('the')).toEqual({ type: 'none' });
   });
 
-  it('reports finished once past the end and never moves again', () => {
-    const m = mk('a b');
-    m.feedTranscript('a');
-    m.feedTranscript('a b');
+  it('a common word heard among others does not move the script', () => {
+    const m = mk('the harbour opens at six');
+    m.feedTranscript('well so i think that the');
+    expect(m.currentIndex).toBeLessThanOrEqual(1);
+  });
+
+  it('words said before a tap cannot undo it', () => {
+    const m = mk('read this first line aloud and then the second line follows');
+    m.feedTranscript('read this first line aloud and then the');
+    m.setIndex(2);
+    expect(m.feedTranscript('read this first line aloud and then the')).toEqual({ type: 'none' });
+    expect(m.feedTranscript('read this first line aloud and then the first line').type).toBe(
+      'near',
+    );
+    expect(m.currentIndex).toBe(4);
+  });
+
+  it('follows on after a new utterance and after dropped words', () => {
+    const m = mk('one two three four five six seven eight');
+    m.feedTranscript('one two three four');
+    expect(m.forget('one two')).toBe(2);
+    expect(m.feedTranscript('three four five').type).toBe('near');
+    expect(m.currentIndex).toBe(5);
+    m.beginUtterance();
+    m.feedTranscript('six');
+    expect(m.currentIndex).toBe(6);
+    m.noteHeard('six go next');
+    expect(m.feedTranscript('six go next')).toEqual({ type: 'none' });
+  });
+
+  it('notices a new transcript even when nobody says so', () => {
+    const m = mk('hi everyone welcome back to the show about boats');
+    m.feedTranscript('hi everyone');
+    m.feedTranscript('welcome');
+    expect(m.feedTranscript('welcome back')).toEqual({ type: 'near', index: 4 });
+  });
+
+  it('matches compounds, split words and small slips', () => {
+    const m = mk('Our voice-following app recognises everybody.');
+    m.feedTranscript('our voice following app recognizes every body');
     expect(m.isFinished()).toBe(true);
-    expect(m.feedTranscript('anything')).toEqual({ type: 'finished' });
-    expect(m.currentIndex).toBe(2);
+    expect(isSimilar('colour', 'color')).toBe(true);
+    expect(isSimilar('videos', 'video')).toBe(true);
+    expect(isSimilar('then', 'when')).toBe(false);
+    expect(isSimilar('cat', 'car')).toBe(false);
   });
 
-  it('setIndex clamps and clears repeat protection; restart goes to the first speakable', () => {
+  it('reports finished past the end, and only a re-read moves it again', () => {
+    const m = mk('first we bake then we taste the warm bread together');
+    m.feedTranscript('first we bake then we taste the warm bread together');
+    expect(m.isFinished()).toBe(true);
+    expect(m.feedTranscript('first we bake then we taste the warm bread together thanks')).toEqual({
+      type: 'finished',
+    });
+    m.beginUtterance();
+    expect(m.feedTranscript('then we taste the warm').type).toBe('jump');
+    expect(m.tokens[m.currentIndex]!.clean).toBe('bread');
+  });
+
+  it('setIndex clamps; restart goes to the first speakable', () => {
     const m = mk('[x] a b c');
     m.setIndex(99);
     expect(m.isFinished()).toBe(true);
@@ -118,14 +192,30 @@ describe('Matcher whole-script re-anchor', () => {
     expect(m.currentIndex).toBe(4);
   });
 
-  it('prefers the nearest candidate when a phrase repeats', () => {
-    const m = mk('thank you all. intro. thank you all again. middle. thank you all finally.');
-    m.setIndex(8); // around the second occurrence
-    const r = m.feedTranscript('xx thank you all');
-    // near window: from index 8 ('again.'?) -> depends; ensure jump lands on the nearest occurrence
-    expect(r.type === 'jump' || r.type === 'near').toBe(true);
-    const idx = m.currentIndex;
-    expect(Math.abs(idx - 8)).toBeLessThan(6);
+  it('prefers the nearest place when a phrase repeats', () => {
+    const middle = Array.from({ length: 30 }, (_, i) => `filler${i}`).join(' ');
+    const m = mk(`fresh warm bread today. ${middle} fresh warm bread tomorrow. ${middle}`);
+    m.setIndex(44);
+    expect(m.feedTranscript('fresh warm bread').type).toBe('jump');
+    expect(m.tokens[m.currentIndex]!.clean).toBe('tomorrow');
+  });
+
+  it('stays when the phrase just read also stands elsewhere', () => {
+    const middle = Array.from({ length: 40 }, (_, i) => `filler${i}`).join(' ');
+    const m = mk(`this is morning bread radio. ${middle} this was morning bread radio.`);
+    m.feedTranscript('this is morning bread radio');
+    const here = m.currentIndex;
+    m.beginUtterance();
+    expect(m.feedTranscript('morning bread radio')).toEqual({ type: 'none' });
+    expect(m.currentIndex).toBe(here);
+  });
+
+  it('can be told to stay in the neighbourhood', () => {
+    const m = new Matcher(tokenize(script, { preserveFormatting: true }), {
+      lookaheadWords: 5,
+      wholeScript: false,
+    });
+    expect(m.feedTranscript('guidance computer steers the vehicle')).toEqual({ type: 'none' });
   });
 
   it('does not count landing on the current position as a jump', () => {
@@ -133,4 +223,44 @@ describe('Matcher whole-script re-anchor', () => {
     m.setIndex(3);
     expect(m.feedTranscript('one two three')).toEqual({ type: 'none' });
   });
+});
+
+/** Reads a text aloud to the matcher the way recognisers deliver it, and checks the place after each word. */
+describe('reading a whole text', () => {
+  const text = `Hi everyone, and welcome back to the channel. Today I'm going to show you how we built our new app,
+    and why we think it's going to change the way you record videos.
+
+    When you record a video, you have to remember what you want to say. And when you forget what you want to say,
+    you have to start again. So we asked ourselves a simple question. What if the script could follow you? What if
+    you could look at the camera, talk the way you normally talk, and the words would just be there?
+
+    If you pause, it pauses. If you skip ahead, it skips ahead. And if you go back, it goes back. Thank you, thank
+    you for your time, and thank you for your trust.`;
+  const tokens = tokenize(text, { preserveFormatting: true, locale: 'en-US' });
+  const spoken = tokens.filter((t) => !t.skip);
+
+  /** Feeds `sizes`-word pieces; `twice` repeats every result, as finals repeat the last interim. */
+  const read = (sizes: number[], twice: boolean, perUtterance = Infinity) => {
+    const m = new Matcher(tokens, { lookaheadWords: 5, locale: 'en-US' });
+    const wrong: string[] = [];
+    let from = 0;
+    let to = 0;
+    for (let i = 0; to < spoken.length; i++) {
+      to = Math.min(spoken.length, to + sizes[i % sizes.length]!);
+      const said = spoken.slice(from, to).map((t) => t.raw);
+      for (let k = 0; k < (twice ? 2 : 1); k++) m.feedTranscript(said.join(' '));
+      const next = spoken[to]?.index ?? tokens.length;
+      if (m.currentIndex !== next) wrong.push(`after "${said.slice(-4).join(' ')}"`);
+      if (to - from >= perUtterance) {
+        m.beginUtterance();
+        from = to;
+      }
+    }
+    return wrong;
+  };
+
+  it('stays on the word, one word at a time', () => expect(read([1], false)).toEqual([]));
+  it('stays on the word when results repeat', () => expect(read([1], true)).toEqual([]));
+  it('stays on the word in bursts', () => expect(read([4, 1, 7, 2, 9], true)).toEqual([]));
+  it('stays on the word across utterances', () => expect(read([1, 2], true, 11)).toEqual([]));
 });

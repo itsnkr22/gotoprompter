@@ -1,5 +1,8 @@
 // Renders the active modal and the toast stack from runtime state (spec §13).
+import { useFlagsStore } from '../state/flags';
 import { useRuntimeStore } from '../state/runtime';
+import type { ToastId } from '../state/runtime';
+import { discardRecordings } from '../video/video-mode';
 import { GoogleDocImportModal } from './GoogleDocImportModal';
 import { Modal } from './Modal';
 import { Toast } from './Toast';
@@ -13,6 +16,17 @@ export function Modals() {
   const closeModal = useRuntimeStore((r) => r.closeModal);
   const toasts = useRuntimeStore((r) => r.toasts);
   const dismissToast = useRuntimeStore((r) => r.dismissToast);
+
+  /** The reader closed a toast (it did not time out). */
+  const close = (id: ToastId): void => {
+    if (id === 'recordingReady') {
+      if (!window.confirm(COPY.recordingDiscardConfirm)) return;
+      discardRecordings();
+    }
+    if (id === 'swUpdate')
+      useFlagsStore.getState().set({ swUpdateDismissedAt: new Date().toISOString() });
+    dismissToast(id);
+  };
 
   let modal: React.ReactNode = null;
   if (openModal === 'browserUnsupported') {
@@ -52,7 +66,12 @@ export function Modals() {
       {toasts.length > 0 ? (
         <div className="pointer-events-none fixed inset-x-0 bottom-24 z-[10001] flex flex-col items-center gap-2">
           {toasts.map((t) => (
-            <Toast key={t.id} toast={t} onDismiss={() => dismissToast(t.id)} />
+            <Toast
+              key={t.id}
+              toast={t}
+              onExpire={() => dismissToast(t.id)}
+              onDismiss={() => close(t.id)}
+            />
           ))}
         </div>
       ) : null}

@@ -12,12 +12,12 @@
   {
     "id": "web-vs-mac",
     "q": "What's the difference between the web app and the Mac app?",
-    "a": "Both scroll with your voice. The web app runs in a browser tab with no download. The Mac app adds a floating window that stays on top of every app and is excluded from screen sharing and recordings, 60+ languages, a script library, presets, stats and menu-bar controls."
+    "a": "Both scroll with your voice. The web app runs in a browser tab with no download. The Mac app adds a floating window that stays on top of every app and is hidden from screen sharing and recordings by default, recognition on your Mac in 22 languages, a script library, presets, stats and menu-bar controls."
   },
   {
     "id": "hidden",
     "q": "Will other people see my script on a call?",
-    "a": "On Mac, no. The prompter window is excluded from screen capture at the operating-system level, so Zoom, Google Meet, Teams, OBS, QuickTime and similar tools do not record it. Only you see it."
+    "a": "The Mac app is built to keep it private: it asks macOS to leave the prompter window out of screen sharing and recordings. Whether that works can depend on your macOS version and the app you call with, so test it with a quick share first. The web app can't hide itself."
   },
   {
     "id": "off-script",
@@ -37,12 +37,12 @@
   {
     "id": "privacy",
     "q": "Is my script private?",
-    "a": "Yes. Scripts stay on your device and there is no account. On Mac, speech recognition runs on-device. In the web app your browser does it: Safari can recognise many languages on the device, while Chrome and Edge normally send the audio to their vendor's speech service, which needs a connection. The only network calls the Mac app makes are license checks and update checks."
+    "a": "Yes. Scripts stay on your device and there is no account. On Mac, speech recognition runs on-device. In the web app your browser does it: Safari can recognise many languages on the device, while Chrome and Edge normally send the audio to their vendor's speech service, which needs a connection. The Mac app goes online only to check your purchases with Apple and, when needed, to get a speech model from Apple."
   },
   {
     "id": "account",
     "q": "Do I need an account?",
-    "a": "No. There is no sign-up anywhere. Mac purchases are delivered as a license key by email."
+    "a": "No. There is no sign-up anywhere. The Mac app uses the Apple Account you already have for the App Store."
   },
   {
     "id": "languages",

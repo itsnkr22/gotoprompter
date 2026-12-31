@@ -1,0 +1,242 @@
+{
+  "script": "Eins zwei drei.\nDer nächste Satz ist wichtig.\nVier fünf sechs.\nSieben acht neun.",
+  "options": {
+    "locale": "de-DE"
+  },
+  "events": [
+    {
+      "transcript": "eins zwei"
+    },
+    {
+      "transcript": "eins zwei springt zum Ende"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "vorigen Absatz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "geht zum Anfang"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "tap": 4
+    },
+    {
+      "transcript": "der nächsten Satz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "folgt der Maus"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "spiele den Text"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "nächsten Platz"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "Eins",
+      "clean": "eins",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "zwei",
+      "clean": "zwei",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "drei.",
+      "clean": "drei",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 2
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "Der",
+      "clean": "der",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "nächste",
+      "clean": "nächste",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "Satz",
+      "clean": "satz",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "ist",
+      "clean": "ist",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 7
+    },
+    {
+      "raw": "wichtig.",
+      "clean": "wichtig",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 8
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "Vier",
+      "clean": "vier",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "fünf",
+      "clean": "fünf",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "sechs.",
+      "clean": "sechs",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 12
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "Sieben",
+      "clean": "sieben",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 14
+    },
+    {
+      "raw": "acht",
+      "clean": "acht",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "neun.",
+      "clean": "neun",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 16
+    }
+  ],
+  "expectIndexAfterEach": [
+    2,
+    16,
+    16,
+    14,
+    14,
+    0,
+    0,
+    4,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+  ],
+  "expectResults": [
+    "near",
+    "command:go finish",
+    "utterance",
+    "command:go back",
+    "utterance",
+    "command:go start",
+    "utterance",
+    "tap",
+    "near",
+    "utterance",
+    "command:follow mouse",
+    "utterance",
+    "command:mirror",
+    "utterance",
+    "none"
+  ]
+}

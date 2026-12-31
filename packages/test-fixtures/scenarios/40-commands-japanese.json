@@ -1,0 +1,36 @@
+{
+  "script": "今日は晴れです。散歩に行きます。\n明日は雨です。家で本を読みます。\n週末は山に登ります。",
+  "options": {
+    "locale": "ja-JP",
+    "segmenterDependent": true
+  },
+  "events": [
+    {
+      "transcript": "次の段落"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "次 の 段落"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "前の段落"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "次の文"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "最初に戻る"
+    }
+  ]
+}

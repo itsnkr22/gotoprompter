@@ -2,13 +2,19 @@
 import { useEffect } from 'react';
 import { resetApp, restartScript } from '../script/load-script';
 import { services } from '../services';
+import { closeAllDropdowns, dropdownOpen } from '../setup/LanguageDropdown';
 import { useRuntimeStore } from '../state/runtime';
 import { handleMicClick } from './mic-state';
 
 const EDITABLE = 'input, textarea, select, [contenteditable]';
+/** Controls that Space and Enter operate themselves. */
+const CONTROL = 'button, a[href], [role="option"]';
+
+const within = (target: EventTarget | null, selector: string): boolean =>
+  !!(target as HTMLElement | null)?.closest?.(selector);
 
 export function isEditableTarget(target: EventTarget | null): boolean {
-  return !!(target as HTMLElement | null)?.closest?.(EDITABLE);
+  return within(target, EDITABLE);
 }
 
 /** Returns true when the key was handled. Exported for unit tests. */
@@ -18,21 +24,29 @@ export function handlePrompterKey(event: KeyboardEvent): boolean {
   if (isEditableTarget(event.target)) return false;
   if (event.metaKey || event.ctrlKey || event.altKey) return false;
   const c = services.controller;
-  switch (event.key) {
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (key === ' ' && within(event.target, CONTROL)) return false;
+  // Inside the settings, the other keys belong to the controls there.
+  if (within(event.target, '#settingsPanel') && key !== 'Escape' && key !== 's') return false;
+  if (event.repeat && !key.startsWith('Arrow')) {
+    // A key that is held down acts once; a held Space must not scroll the page either.
+    if (key === ' ') event.preventDefault();
+    return true;
+  }
+  switch (key) {
     case ' ':
       event.preventDefault();
       void handleMicClick();
       return true;
     case 'r':
-    case 'R':
       restartScript();
       return true;
     case 'Escape':
-      if (runtime.settingsOpen) runtime.toggleSettings(false);
+      if (dropdownOpen()) closeAllDropdowns();
+      else if (runtime.settingsOpen) runtime.toggleSettings(false);
       else resetApp();
       return true;
     case 's':
-    case 'S':
       runtime.toggleSettings();
       return true;
     case 'ArrowLeft':

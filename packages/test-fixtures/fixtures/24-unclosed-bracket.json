@@ -5,6 +5,9 @@
       "transcript": "note that never"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "across lines"
     }
   ],
@@ -85,8 +88,8 @@
       "raw": "across",
       "clean": "across",
       "kind": "word",
-      "skip": true,
-      "isNote": true,
+      "skip": false,
+      "isNote": false,
       "isSentenceEnd": false,
       "index": 8
     },
@@ -94,18 +97,20 @@
       "raw": "lines",
       "clean": "lines",
       "kind": "word",
-      "skip": true,
-      "isNote": true,
+      "skip": false,
+      "isNote": false,
       "isSentenceEnd": false,
       "index": 9
     }
   ],
   "expectIndexAfterEach": [
-    10,
+    8,
+    8,
     10
   ],
   "expectResults": [
-    "finished",
-    "finished"
+    "none",
+    "utterance",
+    "near"
   ]
 }

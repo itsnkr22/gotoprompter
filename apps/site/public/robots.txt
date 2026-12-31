@@ -8,7 +8,6 @@
 # Disallow comes before Allow so first-match parsers agree with longest-match ones (RFC 9309).
 
 User-agent: *
-Disallow: /checkout/
 Disallow: /_md/
 Allow: /
 
@@ -23,7 +22,6 @@ User-agent: DuckAssistBot
 User-agent: MistralAI-User
 User-agent: Meta-ExternalFetcher
 User-agent: YouBot
-Disallow: /checkout/
 Disallow: /_md/
 Allow: /
 
@@ -42,7 +40,6 @@ User-agent: Diffbot
 User-agent: PetalBot
 User-agent: Timpibot
 User-agent: ImagesiftBot
-Disallow: /checkout/
 Disallow: /_md/
 Allow: /
 

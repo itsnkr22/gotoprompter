@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { track } from '../analytics';
 import { APP_DOMAIN, APP_NAME } from '../brand';
 import { loadScript } from '../script/load-script';
+import { useHistoryStore } from '../state/history';
 import { useRuntimeStore } from '../state/runtime';
 import { LanguageDropdown } from './LanguageDropdown';
 import { QuickActions } from './QuickActions';
@@ -78,7 +79,10 @@ export function SetupScreen() {
             className="rounded-full bg-accent px-6 py-2 text-base font-bold text-accent-contrast shadow-lg shadow-accent/20 transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 md:px-8 md:py-3 md:text-lg"
             onClick={() => {
               track('start-teleprompter');
-              loadScript(scriptText);
+              // An unchanged import stays connected to its Google Doc.
+              const saved = useHistoryStore.getState().items;
+              const text = scriptText.trim();
+              loadScript(text, saved.find((i) => i.text === text)?.googleDocUrl ?? null);
             }}
           >
             Start Teleprompter

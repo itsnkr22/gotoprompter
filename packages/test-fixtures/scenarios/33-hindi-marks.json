@@ -1,0 +1,17 @@
+{
+  "script": "का घर और की किताब के पास को देखो",
+  "options": {
+    "locale": "hi-IN"
+  },
+  "events": [
+    {
+      "transcript": "का घर"
+    },
+    {
+      "transcript": "का घर और की"
+    },
+    {
+      "transcript": "का घर और की किताब के पास"
+    }
+  ]
+}

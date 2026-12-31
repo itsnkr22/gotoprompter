@@ -1,12 +1,12 @@
 ---
 import { APP_NAME } from '../brand';
 import nav from '../data/nav.json';
-import { MAC_AVAILABLE } from '../launch';
+import { MAC_APP_STORE_URL, MAC_AVAILABLE } from '../launch';
 
 const path = Astro.url.pathname;
 const macish = path.startsWith('/mac/') || path === '/pricing/' || path === '/download/';
 const cta = macish && MAC_AVAILABLE
-  ? { label: 'Download for Mac', href: '/download/', event: 'header-download-mac' }
+  ? { label: 'Download for Mac', href: MAC_APP_STORE_URL, event: 'header-download-mac' }
   : { label: 'Open web app', href: '/app/', event: 'header-open-app' };
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---

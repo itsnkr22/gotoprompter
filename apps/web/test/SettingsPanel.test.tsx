@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { SettingsPanel } from '../src/settings/SettingsPanel';
 import { useFlagsStore } from '../src/state/flags';
@@ -48,6 +48,14 @@ describe('SettingsPanel', () => {
     expect(useSettingsStore.getState().mirrorVertical).toBe(true);
     expect(useSettingsStore.getState().mirrorHorizontal).toBe(true);
     expect(container.querySelector('#refreshGoogleDocContainer')).not.toBeNull();
+  });
+
+  it('names the voice commands in the language of the script', () => {
+    const { container, rerender } = render(<SettingsPanel />);
+    expect(container).toHaveTextContent('Say "go next", "go back", "next sentence", "go to start"');
+    act(() => useRuntimeStore.setState({ selectedLanguage: 'de-DE' }));
+    rerender(<SettingsPanel />);
+    expect(container).toHaveTextContent('Say "nächster Absatz", "voriger Absatz", "nächster Satz"');
   });
 
   it('applies live changes to the store', () => {

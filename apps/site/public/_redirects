@@ -1,3 +1,6 @@
 /app  /app/  301
 /download/mac  /download/  301
 /docs  /support/  301
+/license/  /support/  301
+/license/portal/  /support/  301
+/checkout/success/  /pricing/  301

@@ -1,10 +1,11 @@
 // Prompter screen (spec §6). Owns the controller lifetime and applies settings to the DOM.
+import type { CommandName } from '@gotoprompter/prompter-core';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { track } from '../analytics';
 import { services } from '../services';
 import { SettingsPanel } from '../settings/SettingsPanel';
 import { useRuntimeStore } from '../state/runtime';
-import { getSettings, useSettingsStore } from '../state/settings';
+import { getSettings, toggleMirror, useSettingsStore } from '../state/settings';
 import { ControlsDock } from './ControlsDock';
 import { applySettingsToDom } from './apply-settings';
 import { lockBodyScroll, unlockBodyScroll } from './body-scroll-lock';
@@ -15,12 +16,20 @@ import { setWakeLock } from './wake-lock';
 import { VideoContainer, VideoControls } from '../video/VideoLayer';
 import { enterVideoMode, exitVideoMode } from '../video/video-mode';
 
-const COMMAND_LABELS = {
+const MOVED: Partial<Record<CommandName, string>> = {
   'go start': '⏮ Back to the start',
   'go finish': '⏭ Jumped to the end',
   'go next': '↓ Next paragraph',
   'go back': '↑ Previous paragraph',
-} as const;
+  'next sentence': '↓ Next sentence',
+  'previous sentence': '↑ Previous sentence',
+};
+
+/** Does what is left to do for a voice command and says what happened. */
+function finishCommand(command: CommandName): string {
+  if (command === 'mirror') return toggleMirror() ? 'Mirrored' : 'Mirroring is off';
+  return MOVED[command] ?? command;
+}
 
 let videoBusy = false;
 async function toggleVideoMode(): Promise<void> {
@@ -63,7 +72,7 @@ export function PrompterScreen() {
       onIndexChange: (i) => useRuntimeStore.getState().setCurrentIndex(i),
       onCommand: (command) => {
         track('voice-command', { command });
-        useRuntimeStore.getState().showToast('generic', COMMAND_LABELS[command], 1500);
+        useRuntimeStore.getState().showToast('generic', finishCommand(command), 1500);
       },
     });
     services.controller = controller;
@@ -119,6 +128,7 @@ export function PrompterScreen() {
         useRuntimeStore.getState().videoMode,
       language,
     });
+    services.controller?.scrollToCurrent({ animate: false });
     document.getElementById('mainControlsDock')?.dispatchEvent(new Event('vp-relayout'));
   }, [settings, language]);
 
@@ -129,16 +139,18 @@ export function PrompterScreen() {
           ref={scrollRef}
           id="scrollContainer"
           className="vp-no-scrollbar relative h-full w-full flex-grow overflow-y-auto"
-          style={{ touchAction: 'pan-y' }}
+          style={{ touchAction: settings.screenRotated ? 'pan-x' : 'pan-y' }}
         >
-          <div id="topSpacer" className="h-[45vh]" />
+          {/* Room for the first and the last line to reach the active line. */}
+          <div id="topSpacer" style={{ height: `${settings.activeLinePosition}%` }} />
           <div
             ref={scriptRef}
             id="scriptContent"
             role="document"
             aria-live="off"
-            className="mx-auto max-w-5xl px-8 pb-[50vh] outline-none"
+            className="mx-auto max-w-5xl outline-none"
           />
+          <div id="bottomSpacer" style={{ height: `${100 - settings.activeLinePosition}%` }} />
         </div>
         <VideoControls />
       </div>

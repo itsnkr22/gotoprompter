@@ -121,6 +121,23 @@ describe('languages', () => {
     ).toBeUndefined();
   });
 
+  it('symbols, fractions and stage notes do not change the language', () => {
+    const kitchen =
+      'Hi everyone, welcome back to my kitchen. Today we are making the softest pancakes you have ever had. ';
+    const texts = [
+      `${kitchen}You need 1½ cups of flour, ½ teaspoon of salt, 2½ teaspoons of baking powder, ½ cup of sugar and ½ stick of butter.`,
+      `${kitchen}Intro | Dough | Baking | Tasting | Goodbye.`,
+      `${kitchen}· Flour · Sugar · Salt · Butter · Milk`,
+      'Welcome to the weekly update.\nAnna | Website | Monday\nBen | Support | Tuesday\nPlease tell me if these dates do not work for you.',
+      `[ein tiefer Atemzug, dann langsam in die Kamera lächeln und warten] ${kitchen}`,
+    ];
+    for (const text of texts) {
+      const { locale, confidence } = detectLanguage(text);
+      expect(locale, text).toBe('en-US');
+      expect(confidence, text).toBeGreaterThan(0.5);
+    }
+  });
+
   it("prefers the reader's regional variant", () => {
     const original = Object.getOwnPropertyDescriptor(navigator, 'languages');
     Object.defineProperty(navigator, 'languages', { value: ['pt-BR', 'en'], configurable: true });

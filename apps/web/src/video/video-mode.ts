@@ -15,6 +15,35 @@ const warnBeforeUnload = (e: BeforeUnloadEvent): void => {
   e.returnValue = COPY.recordingLeaveWarning;
 };
 
+/** Finished files that still wait for a tap on "Save" (iOS home-screen app). */
+let unsaved: File[] = [];
+
+function offerUnsaved(): void {
+  const runtime = useRuntimeStore.getState();
+  if (unsaved.length === 0) return runtime.dismissToast('recordingReady');
+  const message = unsaved.length === 1 ? COPY.recordingReady : COPY.recordingsReady(unsaved.length);
+  runtime.showToast('recordingReady', message, Infinity, {
+    label: COPY.recordingSave,
+    onClick: () => {
+      // All at once where the share sheet takes several files, else one after the other.
+      const files = navigator.canShare({ files: unsaved }) ? [...unsaved] : unsaved.slice(0, 1);
+      navigator
+        .share({ files })
+        .then(() => {
+          unsaved = unsaved.filter((f) => !files.includes(f));
+          offerUnsaved();
+        })
+        .catch(() => {
+          /* sheet dismissed: the toast stays so the files can still be saved */
+        });
+    },
+  });
+}
+
+export function discardRecordings(): void {
+  unsaved = [];
+}
+
 /**
  * Hand the finished file to the user. An iOS home-screen app cannot download a blob, so there
  * the file goes through the share sheet, opened from a button because sharing needs a tap.
@@ -29,18 +58,8 @@ export function deliverRecording(blob: Blob, filename: string): void {
   if (canShareFiles) {
     const file = new File([blob], filename, { type: blob.type });
     if (navigator.canShare({ files: [file] })) {
-      const runtime = useRuntimeStore.getState();
-      runtime.showToast('recordingReady', COPY.recordingReady, Infinity, {
-        label: COPY.recordingSave,
-        onClick: () => {
-          navigator
-            .share({ files: [file] })
-            .then(() => useRuntimeStore.getState().dismissToast('recordingReady'))
-            .catch(() => {
-              /* sheet dismissed: the toast stays so the file can still be saved */
-            });
-        },
-      });
+      unsaved.push(file);
+      offerUnsaved();
       return;
     }
   }
@@ -165,6 +184,10 @@ async function attachStream(stream: MediaStream): Promise<void> {
   const v = previewEl();
   recorder.attach(stream);
   stream.getVideoTracks?.()[0]?.addEventListener('ended', () => onCameraEnded(stream));
+  stream.getAudioTracks?.()[0]?.addEventListener('ended', () => {
+    if (recorder.stream === stream)
+      useRuntimeStore.getState().showToast('generic', COPY.videoMicLost, 6000);
+  });
   if (!v) return;
   v.srcObject = stream;
   v.muted = true;
@@ -180,33 +203,55 @@ function stopStream(stream: MediaStream | null): void {
   stream?.getTracks().forEach((t) => t.stop());
 }
 
-export async function enterVideoMode(): Promise<boolean> {
-  const runtime = useRuntimeStore.getState();
-  if (runtime.videoMode) return true;
-  if (!useSettingsStore.getState().selectedVideoDeviceId) runtime.setFacing('user');
-  const stream = await acquireStream();
-  if (!stream) return false;
-  // The prompter may have been closed while the permission prompt was open.
-  if (useRuntimeStore.getState().phase !== 'prompter' || !previewEl()) {
-    stopStream(stream);
-    return false;
+/**
+ * Counts every change of the camera. After waiting for the browser, code goes on only if nothing else
+ * happened in between: a camera that nobody is waiting for any more must not stay on.
+ */
+let change = 0;
+
+async function changeCamera(work: (still: () => boolean) => Promise<boolean>): Promise<boolean> {
+  const mine = ++change;
+  const still = (): boolean => mine === change;
+  useRuntimeStore.getState().setCameraBusy(true);
+  try {
+    return await work(still);
+  } finally {
+    if (still()) useRuntimeStore.getState().setCameraBusy(false);
   }
-  useRuntimeStore.getState().enterVideo();
-  await attachStream(stream);
-  applyVideoLayout('split');
-  setTimeout(() => services.controller?.scrollToCurrent({ animate: false }), 50);
-  if (isAndroid()) {
-    useRuntimeStore.getState().openModalId('androidVideoLimit');
-    services.speech?.stop();
-  }
-  if (!recordingSupported())
-    useRuntimeStore.getState().showToast('generic', COPY.recordingUnsupported, 5000);
-  track('video-mode-enter');
-  return true;
+}
+
+export function enterVideoMode(): Promise<boolean> {
+  if (useRuntimeStore.getState().videoMode) return Promise.resolve(true);
+  return changeCamera(async (still) => {
+    if (!useSettingsStore.getState().selectedVideoDeviceId)
+      useRuntimeStore.getState().setFacing('user');
+    const stream = await acquireStream();
+    if (!stream) return false;
+    // The prompter may have been closed while the permission prompt was open.
+    if (!still() || useRuntimeStore.getState().phase !== 'prompter' || !previewEl()) {
+      stopStream(stream);
+      return false;
+    }
+    useRuntimeStore.getState().enterVideo();
+    applyVideoLayout('split');
+    if (isAndroid()) {
+      useRuntimeStore.getState().openModalId('androidVideoLimit');
+      services.speech?.stop();
+    }
+    await attachStream(stream);
+    if (!still()) return false;
+    setTimeout(() => services.controller?.scrollToCurrent({ animate: false }), 50);
+    if (!recordingSupported())
+      useRuntimeStore.getState().showToast('generic', COPY.recordingUnsupported, 5000);
+    track('video-mode-enter');
+    return true;
+  });
 }
 
 export function exitVideoMode(): void {
+  change++; // a camera that is still being opened is closed as soon as it answers
   const runtime = useRuntimeStore.getState();
+  runtime.setCameraBusy(false);
   // Also runs when only a stream is left over, so the camera light never stays on.
   if (!runtime.videoMode && !recorder.stream) return;
   if (recorder.recording) recorder.stop(); // still downloads
@@ -234,31 +279,61 @@ export function toggleVideoLayout(): void {
   track('video-layout-toggle', { layout: next });
 }
 
-/** Acquire a new stream with the current constraints and swap it in; returns false on failure. */
-export async function swapStream(): Promise<boolean> {
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia(getMediaConstraints());
+/**
+ * Swap in a stream with the current constraints. Returns false when that failed; the picture is then
+ * the old one again, or Video mode has ended because no camera could be opened at all.
+ */
+export function swapStream(revert: () => void = () => {}): Promise<boolean> {
+  return changeCamera(async (still) => {
+    const silent = recorder.stream?.getAudioTracks?.().length === 0; // the microphone is blocked
+    const open = async (): Promise<boolean> => {
+      const md = navigator.mediaDevices;
+      let stream: MediaStream;
+      try {
+        stream = await md.getUserMedia(getMediaConstraints()).catch((error: unknown) => {
+          if (!silent) throw error;
+          return md.getUserMedia({ ...getMediaConstraints(), audio: false });
+        });
+      } catch {
+        return false;
+      }
+      if (!still() || !useRuntimeStore.getState().videoMode) {
+        stopStream(stream);
+        return true; // something else has taken over
+      }
+      stopStream(recorder.stream);
+      await attachStream(stream);
+      return true;
+    };
+    if (await open()) return true;
+    // Many phones cannot open a second camera while the first one is on.
+    if (!still()) return true;
     stopStream(recorder.stream);
-    await attachStream(stream);
-    return true;
-  } catch {
+    if (await open()) return true;
+    if (!still()) return true;
+    revert();
+    if (!(await open()) && still()) {
+      exitVideoMode();
+      useRuntimeStore.getState().showToast('generic', COPY.cameraLost, 6000);
+    }
     return false;
-  }
+  });
 }
 
 export async function flipCamera(): Promise<void> {
   const r = useRuntimeStore.getState();
-  if (!r.videoMode || r.recording) return;
-  const prev = r.facingMode;
-  r.setFacing(prev === 'user' ? 'environment' : 'user');
+  if (!r.videoMode || r.recording || r.cameraBusy) return;
+  const before = r.facingMode;
+  const deviceBefore = useSettingsStore.getState().selectedVideoDeviceId;
+  r.setFacing(before === 'user' ? 'environment' : 'user');
   useSettingsStore.getState().set('selectedVideoDeviceId', null);
-  const ok = await swapStream();
-  if (!ok) {
-    useRuntimeStore.getState().setFacing(prev);
-    useRuntimeStore.getState().showToast('generic', 'This device has only one camera.', 4000);
-    return;
-  }
-  track('video-flip-camera', { facing: useRuntimeStore.getState().facingMode });
+  const ok = await swapStream(() => {
+    useRuntimeStore.getState().setFacing(before);
+    useSettingsStore.getState().set('selectedVideoDeviceId', deviceBefore);
+  });
+  if (ok) track('video-flip-camera', { facing: useRuntimeStore.getState().facingMode });
+  else if (useRuntimeStore.getState().videoMode)
+    useRuntimeStore.getState().showToast('generic', COPY.cameraOnlyOne, 4000);
 }
 
 /** Settings selects changed (spec §9.12). */
@@ -266,17 +341,20 @@ export async function handleDeviceChange(): Promise<void> {
   const r = useRuntimeStore.getState();
   const mode = useSettingsStore.getState().scrollingMode;
   if (r.videoMode && !r.recording) {
-    const ok = await swapStream();
-    if (!ok)
-      useRuntimeStore.getState().showToast('generic', "Couldn't switch to that device.", 4000);
+    const ok = await swapStream(() =>
+      useSettingsStore
+        .getState()
+        .patch({ selectedVideoDeviceId: null, selectedAudioDeviceId: null }),
+    );
+    if (!ok && useRuntimeStore.getState().videoMode)
+      useRuntimeStore.getState().showToast('generic', COPY.cameraSwitchFailed, 4000);
   }
   if (r.autoscrollRunning && mode === 'sound' && services.autoscroller) {
-    services.autoscroller.stop();
     const ok = await services.autoscroller.start();
-    if (!ok) useRuntimeStore.getState().setAutoscrollRunning(false);
-  } else if (r.listening && mode === 'voice' && services.speech) {
-    services.speech.stop();
-    setTimeout(() => services.speech?.start(), 400);
+    if (!ok && !services.autoscroller.running)
+      useRuntimeStore.getState().setAutoscrollRunning(false);
+  } else if (r.listening && mode === 'voice') {
+    services.speech?.restart();
   }
 }
 
@@ -285,6 +363,7 @@ export function startRecording(): void {
     useRuntimeStore.getState().showToast('generic', COPY.recordingUnsupported, 5000);
     return;
   }
+  if (useRuntimeStore.getState().cameraBusy) return; // the old picture is about to end
   recorder.start();
 }
 

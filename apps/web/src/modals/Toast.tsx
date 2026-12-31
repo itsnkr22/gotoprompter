@@ -1,19 +1,24 @@
 // Toast primitive (spec §13).
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { Toast as ToastModel } from '../state/runtime';
 
 interface Props {
   toast: ToastModel;
+  /** Its time is over. */
+  onExpire: () => void;
+  /** The reader closed it. */
   onDismiss: () => void;
 }
 
-export function Toast({ toast, onDismiss }: Props) {
+export function Toast({ toast, onExpire, onDismiss }: Props) {
+  const expire = useRef(onExpire);
+  expire.current = onExpire;
   useEffect(() => {
     if (!Number.isFinite(toast.until)) return;
     const ms = Math.max(0, toast.until - Date.now());
-    const t = setTimeout(onDismiss, ms);
+    const t = setTimeout(() => expire.current(), ms);
     return () => clearTimeout(t);
-  }, [toast.until, onDismiss]);
+  }, [toast.until]);
 
   return (
     <div

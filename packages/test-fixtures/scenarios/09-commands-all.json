@@ -8,34 +8,64 @@
       "transcript": "paragraph one"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go next"
     },
     {
       "transcript": "go next"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "paragraph three has"
     },
     {
-      "transcript": "go back"
-    },
-    {
-      "transcript": "ok"
+      "utterance": true
     },
     {
       "transcript": "go back"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go back"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go finish"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go to start"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "paragraph one has three"

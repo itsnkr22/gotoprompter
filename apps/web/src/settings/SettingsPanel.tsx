@@ -1,5 +1,6 @@
 // Settings panel (spec §9). Section order is normative.
-import { useEffect, useRef } from 'react';
+import { commandPhrases } from '@gotoprompter/prompter-core';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { track, trackDebounced } from '../analytics';
 import { COPY } from '../modals/copy';
 import { stopAllScrolling } from '../prompter/mic-state';
@@ -28,6 +29,15 @@ const MODE_DESCRIPTIONS: Record<ScrollingMode, string> = {
   constant: 'Scrolls at a steady speed you choose. No microphone needed.',
 };
 
+/** The most useful voice commands, in the language of the script. */
+function commandHint(locale: string): string {
+  const phrases = commandPhrases(locale);
+  const examples = (['go next', 'go back', 'next sentence', 'go start'] as const).map(
+    (command) => `"${phrases[command]?.[0]}"`,
+  );
+  return `Say ${examples.join(', ')} and more, then pause`;
+}
+
 const AlignIcon = ({ d }: { d: string }) => (
   <svg
     className="mx-auto h-4 w-4"
@@ -44,11 +54,19 @@ export function SettingsPanel() {
   const s = useSettingsStore();
   const toggleSettings = useRuntimeStore((r) => r.toggleSettings);
   const googleDocUrl = useRuntimeStore((r) => r.googleDocUrl);
+  const language = useRuntimeStore((r) => r.selectedLanguage);
   const panelRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    track('settings-toggle');
-    return () => document.getElementById('toggleSettingsBtn')?.focus();
+  useEffect(() => track('settings-toggle'), []);
+
+  // Someone who works with the keyboard goes on at the button that opened the panel. After a mouse
+  // click nothing gets the focus, so Space starts and stops listening again.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    return () => {
+      if (panel?.querySelector(':focus-visible'))
+        document.getElementById('toggleSettingsBtn')?.focus();
+    };
   }, []);
 
   const setKey = <K extends keyof Settings>(key: K, value: Settings[K]): void => {
@@ -224,7 +242,7 @@ export function SettingsPanel() {
         <Toggle
           id="voiceCommandToggle"
           label="Voice Commands"
-          hint={'Say "go back", "go forward", "go restart" or "go to the end"'}
+          hint={commandHint(language)}
           checked={s.voiceCommandsEnabled}
           onChange={(v) => setKey('voiceCommandsEnabled', v)}
         />

@@ -38,16 +38,19 @@ body {
 }
 
 /* ── Prompter tokens (spec §6.2) ─────────────────────────────────────── */
+#scriptContent {
+  overflow-wrap: anywhere;
+}
 .vp-word {
-  display: inline-block;
-  margin-right: 0.6em;
-  margin-bottom: 0.2em;
+  padding-block: 0.1em; /* a taller target to tap; does not move the lines */
   cursor: pointer;
-  overflow-wrap: break-word;
-  word-break: break-word;
   transition:
     opacity 0.3s,
     color 0.1s;
+}
+/* A far jump changes thousands of words at once: fading them all would freeze the page. */
+.vp-no-fade .vp-word {
+  transition: none;
 }
 .vp-word-future {
   opacity: 0.8;
@@ -78,14 +81,16 @@ body {
   cursor: default;
 }
 .vp-show-stops .vp-stop {
-  display: inline-block;
+  display: inline;
 }
 .vp-break {
   display: block;
   width: 100%;
   height: var(--paragraph-spacing, 1em);
 }
-.vp-smooth .vp-word-current {
+.vp-smooth.vp-highlight .vp-word-current {
+  --from: 100% 0;
+  --to: 0 0;
   transition: none;
   color: transparent;
   background-image: linear-gradient(
@@ -94,17 +99,27 @@ body {
     var(--base-color, #fff) 50%
   );
   background-size: 200% 100%;
-  background-position: 100% 0;
+  background-position: var(--from);
   -webkit-background-clip: text;
   background-clip: text;
   animation: vp-wipe 0.25s linear forwards;
 }
+/* Right-to-left words are wiped from the right. */
+.vp-smooth.vp-highlight .vp-word-current.vp-word-rtl {
+  --from: 0 0;
+  --to: 100% 0;
+  background-image: linear-gradient(
+    to left,
+    var(--vp-color-accent) 50%,
+    var(--base-color, #fff) 50%
+  );
+}
 @keyframes vp-wipe {
   from {
-    background-position: 100% 0;
+    background-position: var(--from);
   }
   to {
-    background-position: 0 0;
+    background-position: var(--to);
   }
 }
 .vp-no-scrollbar {
@@ -115,7 +130,7 @@ body {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .vp-smooth .vp-word-current {
+  .vp-smooth.vp-highlight .vp-word-current {
     animation: none;
     color: var(--vp-color-accent);
     background: none;

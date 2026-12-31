@@ -1,0 +1,29 @@
+{
+  "options": {
+    "voiceCommands": true
+  },
+  "script": "Part one is short.\nPart two is short.\nPart three is short.\nPart four is short.",
+  "events": [
+    {
+      "transcript": "part one"
+    },
+    {
+      "transcript": "part one go next"
+    },
+    {
+      "transcript": "part one go next go next"
+    },
+    {
+      "transcript": "part one go next go next"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go next"
+    },
+    {
+      "transcript": "go next"
+    }
+  ]
+}

@@ -1,13 +1,23 @@
 // Deterministic scenario replay used by the golden fixtures (docs/ENGINE_SPEC.md §10).
 // Both the TypeScript and Swift test suites implement exactly these semantics.
 import { AutoScroller } from './autoscroller.js';
-import { commandTargetIndex, createCommandState, detectCommand } from './commands.js';
+import { commandPhrases } from './command-phrases.js';
+import {
+  CommandVocabulary,
+  commandTargetIndex,
+  createCommandState,
+  detectCommand,
+} from './commands.js';
 import { Matcher } from './matcher.js';
 import { tokenize } from './tokenizer.js';
-import type { AutoScrollMode, CommandName, ScriptToken } from './types.js';
+import type { AutoScrollMode, CommandName, CommandPhrases, ScriptToken } from './types.js';
 
 export type ScenarioEvent =
   | { transcript: string }
+  /** The host says that the recogniser starts a new transcript. */
+  | { utterance: true }
+  /** The recogniser dropped these words from the start of its transcript. */
+  | { forget: string }
   | { tap: number }
   | { command: CommandName }
   | { tick: number; sound?: boolean };
@@ -16,6 +26,8 @@ export interface ScenarioOptions {
   preserveFormatting?: boolean; // default true
   lookaheadWords?: number; // default 5
   voiceCommands?: boolean; // default true
+  /** The reader's own phrases; they replace the built-in ones of the same command. */
+  phrases?: CommandPhrases;
   locale?: string;
   autoscroll?: { mode: AutoScrollMode; scrollSpeed: number; soundHoldMs?: number };
   /** Token boundaries depend on the platform word segmenter (CJK); the Swift suite compares loosely. */
@@ -45,8 +57,9 @@ export function replayScenario(scenario: Scenario): ReplayResult {
       ? { lookaheadWords: o.lookaheadWords ?? 5 }
       : { lookaheadWords: o.lookaheadWords ?? 5, locale: o.locale };
   const matcher = new Matcher(tokens, matcherOpts);
-  const cmdState = createCommandState();
+  let cmdState = createCommandState();
   const voiceCommands = o.voiceCommands ?? true;
+  const vocabulary = new CommandVocabulary({ ...commandPhrases(o.locale), ...o.phrases }, o.locale);
   const scroller = o.autoscroll
     ? new AutoScroller(
         tokens,
@@ -63,14 +76,28 @@ export function replayScenario(scenario: Scenario): ReplayResult {
     if ('transcript' in ev) {
       let handled = false;
       if (voiceCommands) {
-        const cmd = detectCommand(ev.transcript, cmdState, tokens, matcher.currentIndex, o.locale);
+        const cmd = detectCommand(
+          ev.transcript,
+          cmdState,
+          tokens,
+          matcher.currentIndex,
+          vocabulary,
+        );
         if (cmd) {
+          matcher.noteHeard(ev.transcript);
           matcher.setIndex(commandTargetIndex(cmd.command, tokens, matcher.currentIndex));
           results.push(`command:${cmd.command}`);
           handled = true;
         }
       }
       if (!handled) results.push(matcher.feedTranscript(ev.transcript).type);
+    } else if ('utterance' in ev) {
+      matcher.beginUtterance();
+      cmdState = createCommandState();
+      results.push('utterance');
+    } else if ('forget' in ev) {
+      cmdState.settledAt = Math.max(0, cmdState.settledAt - matcher.forget(ev.forget));
+      results.push('forget');
     } else if ('tap' in ev) {
       matcher.setIndex(ev.tap);
       results.push('tap');

@@ -1,0 +1,294 @@
+{
+  "script": "今日は晴れです。散歩に行きます。\n明日は雨です。家で本を読みます。\n週末は山に登ります。",
+  "options": {
+    "locale": "ja-JP",
+    "segmenterDependent": true
+  },
+  "events": [
+    {
+      "transcript": "次の段落"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "次 の 段落"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "前の段落"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "次の文"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "最初に戻る"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "今日",
+      "clean": "今日",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "は",
+      "clean": "は",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "晴れ",
+      "clean": "晴れ",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 2
+    },
+    {
+      "raw": "です。",
+      "clean": "です",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 3
+    },
+    {
+      "raw": "散歩",
+      "clean": "散歩",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "に",
+      "clean": "に",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "行き",
+      "clean": "行き",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "ます。",
+      "clean": "ます",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 7
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "明日",
+      "clean": "明日",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "は",
+      "clean": "は",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 10
+    },
+    {
+      "raw": "雨",
+      "clean": "雨",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "です。",
+      "clean": "です",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 12
+    },
+    {
+      "raw": "家",
+      "clean": "家",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "で",
+      "clean": "で",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 14
+    },
+    {
+      "raw": "本",
+      "clean": "本",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "を",
+      "clean": "を",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 16
+    },
+    {
+      "raw": "読み",
+      "clean": "読み",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 17
+    },
+    {
+      "raw": "ます。",
+      "clean": "ます",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 18
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 19
+    },
+    {
+      "raw": "週末",
+      "clean": "週末",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 20
+    },
+    {
+      "raw": "は",
+      "clean": "は",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 21
+    },
+    {
+      "raw": "山",
+      "clean": "山",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 22
+    },
+    {
+      "raw": "に",
+      "clean": "に",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 23
+    },
+    {
+      "raw": "登り",
+      "clean": "登り",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 24
+    },
+    {
+      "raw": "ます。",
+      "clean": "ます",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 25
+    }
+  ],
+  "expectIndexAfterEach": [
+    9,
+    9,
+    20,
+    20,
+    9,
+    9,
+    13,
+    13,
+    0
+  ],
+  "expectResults": [
+    "command:go next",
+    "utterance",
+    "command:go next",
+    "utterance",
+    "command:go back",
+    "utterance",
+    "command:next sentence",
+    "utterance",
+    "command:go start"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "script": "One two three.\nFour five six.\nSeven eight nine.\nTen eleven twelve.",
+  "options": {
+    "phrases": {
+      "go next": ["onward"],
+      "go back": [],
+      "mirror": ["looking glass", "flip it"]
+    }
+  },
+  "events": [
+    {
+      "transcript": "one two"
+    },
+    {
+      "transcript": "one two onward"
+    },
+    {
+      "transcript": "one two onward onward"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go next"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go back"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "looking glass"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go to start"
+    }
+  ]
+}

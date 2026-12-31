@@ -8,34 +8,64 @@
       "transcript": "paragraph one"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go next"
     },
     {
       "transcript": "go next"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "paragraph three has"
     },
     {
-      "transcript": "go back"
-    },
-    {
-      "transcript": "ok"
+      "utterance": true
     },
     {
       "transcript": "go back"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go back"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go finish"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "go to start"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "paragraph one has three"
@@ -260,31 +290,51 @@
     }
   ],
   "expectIndexAfterEach": [
-    1,
+    2,
+    2,
     6,
     6,
-    7,
+    6,
+    9,
+    9,
     6,
     6,
+    6,
+    6,
+    0,
+    0,
     0,
     0,
     23,
     23,
+    23,
+    23,
     0,
-    1
+    0,
+    4
   ],
   "expectResults": [
     "near",
+    "utterance",
     "command:go next",
     "none",
+    "utterance",
     "near",
+    "utterance",
     "command:go back",
+    "utterance",
     "none",
+    "utterance",
     "command:go back",
+    "utterance",
     "none",
+    "utterance",
     "command:go finish",
+    "utterance",
     "none",
+    "utterance",
     "command:go start",
+    "utterance",
     "near"
   ]
 }

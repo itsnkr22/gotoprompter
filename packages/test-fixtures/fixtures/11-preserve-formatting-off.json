@@ -9,19 +9,37 @@
       "transcript": "go next"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go next"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "line three after"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go back"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "ok"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "go back"
@@ -131,19 +149,31 @@
   "expectIndexAfterEach": [
     3,
     3,
+    3,
+    3,
     6,
-    7,
+    6,
+    9,
+    9,
+    6,
+    6,
     6,
     6,
     3
   ],
   "expectResults": [
     "command:go next",
+    "utterance",
     "none",
+    "utterance",
     "command:go next",
+    "utterance",
     "near",
+    "utterance",
     "command:go back",
+    "utterance",
     "none",
+    "utterance",
     "command:go back"
   ]
 }

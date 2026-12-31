@@ -48,15 +48,45 @@ describe('tokenize', () => {
     expect(t[1]!.isNote).toBe(false);
   });
 
-  it('an unclosed bracket skips everything to the end', () => {
-    const t = tokenize('[note that never closes\nmore text', { preserveFormatting: true });
-    expect(t.filter((x) => x.kind === 'word').every((x) => x.skip && x.isNote)).toBe(true);
+  it('a missing closing bracket only silences the rest of its line', () => {
+    const notes = (text: string) =>
+      tokenize(text, { preserveFormatting: true })
+        .filter((x) => x.isNote)
+        .map((x) => x.raw);
+    expect(notes('say [note that never closes\nmore text\nand [a real one] here')).toEqual([
+      '[note',
+      'that',
+      'never',
+      'closes',
+      '[a',
+      'real',
+      'one]',
+    ]);
+    expect(notes('[a note over\ntwo lines] then text')).toEqual([
+      '[a',
+      'note',
+      'over',
+      'two',
+      'lines]',
+    ]);
   });
 
-  it('skips emoji pieces, including emoji inside a word', () => {
-    const t = tokenize('great 🎉 wow🎉 fine', { preserveFormatting: true });
-    expect(t.map((x) => x.skip)).toEqual([false, true, true, false]);
-    expect(t[1]!.isNote).toBe(false);
+  it('skips emoji of their own, not the words they are attached to', () => {
+    const t = tokenize('great 🎉 wow🎉 fine ❤️ Gotoprompter™ 2026©', { preserveFormatting: true });
+    expect(t.map((x) => x.skip)).toEqual([false, true, false, false, true, false, false]);
+    expect(t.map((x) => x.clean)).toEqual(['great', '', 'wow', 'fine', '', 'gotoprompter', '2026']);
+  });
+
+  it('keeps the vowel signs that tell Hindi words apart', () => {
+    const t = tokenize('का की के को', { preserveFormatting: true, locale: 'hi-IN' });
+    expect(new Set(t.map((x) => x.clean)).size).toBe(4);
+  });
+
+  it('segments Cantonese', () => {
+    expect(
+      tokenize('今日天氣好好，我哋去公園行下。', { preserveFormatting: true, locale: 'yue-HK' })
+        .length,
+    ).toBeGreaterThan(4);
   });
 
   it('skips punctuation-only pieces (empty clean)', () => {

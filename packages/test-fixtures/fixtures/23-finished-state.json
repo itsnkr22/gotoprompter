@@ -11,10 +11,16 @@
       "transcript": "short script here"
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "more words after the end"
     },
     {
       "tap": 0
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "script"
@@ -54,6 +60,8 @@
     2,
     3,
     3,
+    3,
+    0,
     0,
     2
   ],
@@ -61,8 +69,10 @@
     "near",
     "near",
     "near",
+    "utterance",
     "finished",
     "tap",
+    "utterance",
     "near"
   ]
 }

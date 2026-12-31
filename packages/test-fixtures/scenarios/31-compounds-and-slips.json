@@ -1,0 +1,17 @@
+{
+  "script": "Our state-of-the-art, voice-following engine recognises colours and favourite recipes from anywhere in the text.",
+  "events": [
+    {
+      "transcript": "our state of the art"
+    },
+    {
+      "transcript": "our state of the art voice following"
+    },
+    {
+      "transcript": "our state of the art voice following engine recognizes colors"
+    },
+    {
+      "transcript": "our state of the art voice following engine recognizes colors and favorite recipe from any where in the text"
+    }
+  ]
+}

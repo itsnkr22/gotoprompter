@@ -23,7 +23,13 @@
       "transcript": ""
     },
     {
+      "utterance": true
+    },
+    {
       "transcript": "um"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "then"
@@ -33,6 +39,9 @@
     },
     {
       "transcript": "then we cut them once"
+    },
+    {
+      "utterance": true
     },
     {
       "transcript": "finally we sand"

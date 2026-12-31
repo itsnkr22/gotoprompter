@@ -1,0 +1,243 @@
+{
+  "script": "First we bake. Then we taste the bread! Is it good?\nNow the soup. It needs an hour.",
+  "options": {},
+  "events": [
+    {
+      "transcript": "first we bake then"
+    },
+    {
+      "transcript": "first we bake then next sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "next sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "previous sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "previous sentence"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "mirror the text"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "then we taste"
+    }
+  ],
+  "tokens": [
+    {
+      "raw": "First",
+      "clean": "first",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 0
+    },
+    {
+      "raw": "we",
+      "clean": "we",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 1
+    },
+    {
+      "raw": "bake.",
+      "clean": "bake",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 2
+    },
+    {
+      "raw": "Then",
+      "clean": "then",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 3
+    },
+    {
+      "raw": "we",
+      "clean": "we",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 4
+    },
+    {
+      "raw": "taste",
+      "clean": "taste",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 5
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 6
+    },
+    {
+      "raw": "bread!",
+      "clean": "bread",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 7
+    },
+    {
+      "raw": "Is",
+      "clean": "is",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 8
+    },
+    {
+      "raw": "it",
+      "clean": "it",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 9
+    },
+    {
+      "raw": "good?",
+      "clean": "good",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 10
+    },
+    {
+      "raw": "",
+      "clean": "",
+      "kind": "break",
+      "skip": true,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 11
+    },
+    {
+      "raw": "Now",
+      "clean": "now",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 12
+    },
+    {
+      "raw": "the",
+      "clean": "the",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 13
+    },
+    {
+      "raw": "soup.",
+      "clean": "soup",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 14
+    },
+    {
+      "raw": "It",
+      "clean": "it",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 15
+    },
+    {
+      "raw": "needs",
+      "clean": "needs",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 16
+    },
+    {
+      "raw": "an",
+      "clean": "an",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": false,
+      "index": 17
+    },
+    {
+      "raw": "hour.",
+      "clean": "hour",
+      "kind": "word",
+      "skip": false,
+      "isNote": false,
+      "isSentenceEnd": true,
+      "index": 18
+    }
+  ],
+  "expectIndexAfterEach": [
+    4,
+    8,
+    8,
+    12,
+    12,
+    8,
+    8,
+    3,
+    3,
+    3,
+    3,
+    6
+  ],
+  "expectResults": [
+    "near",
+    "command:next sentence",
+    "utterance",
+    "command:next sentence",
+    "utterance",
+    "command:previous sentence",
+    "utterance",
+    "command:previous sentence",
+    "utterance",
+    "command:mirror",
+    "utterance",
+    "near"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "script": "Willkommen in unserer Küche. Heute backen wir Brot.\nDazu brauchen wir Mehl und Wasser. Der nächste Satz ist wichtig: Geduld.\nZum Ende hin wird es knusprig.",
+  "options": {
+    "locale": "de-DE"
+  },
+  "events": [
+    {
+      "transcript": "willkommen in unserer"
+    },
+    {
+      "transcript": "willkommen in unserer nächster Absatz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "dazu brauchen wir"
+    },
+    {
+      "transcript": "dazu brauchen wir ein Satz weiter"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "der nächste satz"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "ein Satz zurück"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "Geh zum Ende"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "zurück zum Anfang"
+    },
+    {
+      "utterance": true
+    },
+    {
+      "transcript": "go next"
+    }
+  ]
+}

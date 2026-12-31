@@ -2,6 +2,12 @@
 import { supportMailto } from '../brand';
 import features from '../data/mac-features.json';
 
+interface Feature {
+  id: string;
+  title: string;
+  text: string;
+  video?: string;
+}
 interface Props {
   initial?: number;
 }
@@ -12,26 +18,28 @@ const { initial = 6 } = Astro.props;
   <div class="section-head">
     <h2>See it work</h2>
     <p>
-      Twelve things it does well. If something's missing, tell us.{' '}
+      {features.length} things it does well. If something's missing, tell us.{' '}
       <a href={supportMailto('Feature request')} data-umami-event="mac-feature-request">Request a feature</a>
     </p>
   </div>
   <div class="grid-3 features">
     {
-      features.map((f, i) => (
+      (features as Feature[]).map((f, i) => (
         <article class={`card ${i >= initial ? 'feature-extra' : ''}`} id={`feature-${f.id}`}>
-          <video
-            class="feature-video"
-            muted
-            loop
-            playsinline
-            preload="none"
-            poster={`/videos/mac/posters/${f.video}.jpg`}
-            data-src={`/videos/mac/${f.video}.mp4`}
-            width="640"
-            height="400"
-            aria-label={f.title}
-          />
+          {f.video && (
+            <video
+              class="feature-video"
+              muted
+              loop
+              playsinline
+              preload="none"
+              poster={`/videos/mac/posters/${f.video}.jpg`}
+              data-src={`/videos/mac/${f.video}.mp4`}
+              width="640"
+              height="400"
+              aria-label={f.title}
+            />
+          )}
           <h3>{f.title}</h3>
           <p class="muted" style="margin:0">{f.text}</p>
         </article>

@@ -8,8 +8,10 @@ import { useHistoryStore } from '../state/history';
 import { useRuntimeStore } from '../state/runtime';
 import { useSettingsStore } from '../state/settings';
 import { exitVideoMode } from '../video/video-mode';
+import { samePlace } from './same-place';
 
 export interface LoadOptions {
+  /** The script on screen is loaded again: go on at this word of it. */
   restoreIndex?: number;
 }
 
@@ -44,10 +46,10 @@ export function loadScript(
     preserveFormatting: settings.preserveFormatting,
     locale: useRuntimeStore.getState().selectedLanguage,
   });
-  services.tokens = tokens;
   services.pendingRestoreIndex = isReload
-    ? Math.min(opts.restoreIndex!, Math.max(0, tokens.length - 1))
+    ? samePlace(services.tokens, tokens, opts.restoreIndex!)
     : null;
+  services.tokens = tokens;
 
   if (services.controller && runtime.phase === 'prompter') {
     // Already prompting (re-tokenize or resync): load in place.

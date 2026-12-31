@@ -4,10 +4,10 @@
   "platformName": "Google Meet",
   "badgeText": "Works with Google Meet",
   "metaTitle": "Teleprompter for Google Meet, hidden on share",
-  "metaDescription": "A voice-following teleprompter window that floats over Google Meet in Chrome or Safari and stays invisible when you share your screen or tab.",
+  "metaDescription": "A voice-following teleprompter window that floats over Google Meet in Chrome or Safari and hides by default when you share your screen or tab.",
   "eyebrow": "Google Meet",
   "heroTitle": "The teleprompter for Google Meet",
-  "heroSubtitle": "Read your script naturally during Meet calls. Hidden from other participants, following your voice in real time.",
+  "heroSubtitle": "Read your script naturally during Meet calls. Hidden from screen sharing by default, following your voice in real time.",
   "heroVideoId": "",
   "footerCtaHeadline": "Ready to feel great on Google Meet?",
   "hideSections": [],
@@ -46,7 +46,7 @@
   "faqOverrides": {
     "screen-sharing": {
       "q": "Will the teleprompter show up when I share my screen or tab in Google Meet?",
-      "a": "No. Whether you share a tab, a window or the whole screen, macOS excludes the prompter from the capture. Participants never see it."
+      "a": "If you share a tab or a single window, no: only that tab or window is sent. If you share the whole screen, the app asks macOS to leave the prompter out. Whether that works can depend on your macOS version, so do a quick test share first."
     }
   },
   "extraFaqs": [

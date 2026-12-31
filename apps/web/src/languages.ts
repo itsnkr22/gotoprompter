@@ -50,8 +50,13 @@ export function isRtlLanguage(id: string): boolean {
 }
 
 /** Only the start of a long script is inspected. */
-const SAMPLE_CHARS = 4000;
+const SAMPLE_CHARS = 6000;
 const LETTER = /\p{L}/gu;
+/**
+ * Stage notes, symbols and fractions say nothing about the language, but mislead the detector: a "½"
+ * or "|" turned English recipes into German or Hindi.
+ */
+const NOT_LANGUAGE = /\[[^\]]*\]|[\p{S}\p{No}\u00B7\u2011]/gu;
 
 /** Scripts used by exactly one supported language. Order matters: kana before Han. */
 const UNIQUE_SCRIPTS: ReadonlyArray<readonly [RegExp, string]> = [
@@ -134,10 +139,11 @@ export function detectLanguage(text: string): { locale: string; confidence: numb
     confidence,
   });
 
-  const byScript = detectByScript(text);
+  const sample = text.slice(0, SAMPLE_CHARS).replace(NOT_LANGUAGE, ' ');
+  const byScript = detectByScript(sample);
   if (byScript) return finish(byScript, 1);
 
-  const results = (detectAllFull ?? detectAllLight)(text);
+  const results = (detectAllFull ?? detectAllLight)(sample);
   // The detector also knows languages no browser recognises (Latin, Esperanto …): take the best
   // candidate we can actually use rather than silently treating the text as English.
   const usable = results.find((r) => isUsable(r.lang));

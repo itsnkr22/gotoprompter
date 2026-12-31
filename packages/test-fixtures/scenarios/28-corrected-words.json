@@ -1,0 +1,26 @@
+{
+  "script": "Today I'm going to show you how it works. Then we'll take a look at the results.",
+  "events": [
+    {
+      "transcript": "to day"
+    },
+    {
+      "transcript": "today i am"
+    },
+    {
+      "transcript": "today im going"
+    },
+    {
+      "transcript": "today im going to so"
+    },
+    {
+      "transcript": "today im going to show you"
+    },
+    {
+      "transcript": "today im going to show you how it"
+    },
+    {
+      "transcript": "today im going to show you how it works then well take a look"
+    }
+  ]
+}

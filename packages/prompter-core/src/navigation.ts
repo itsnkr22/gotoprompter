@@ -72,3 +72,32 @@ export function navigateParagraph(
   const startOfCurrent = prevEnd + 1;
   return nextSpeakable(tokens, startOfCurrent) === currentIndex ? prevPrevEnd + 1 : startOfCurrent;
 }
+
+/** The first word of every sentence. A paragraph break ends a sentence too, whatever its punctuation. */
+export function sentenceStarts(tokens: readonly ScriptToken[]): number[] {
+  const out: number[] = [];
+  let inside = false;
+  for (const t of tokens) {
+    if (t.kind !== 'word') inside = false;
+    if (t.skip) continue;
+    if (!inside) out.push(t.index);
+    inside = !t.isSentenceEnd;
+  }
+  return out;
+}
+
+/**
+ * Target index for "next sentence" (+1) / "previous sentence" (-1). Going back first returns to the start
+ * of the current sentence, like navigateParagraph.
+ */
+export function navigateSentence(
+  tokens: readonly ScriptToken[],
+  currentIndex: number,
+  dir: 1 | -1,
+): number {
+  const starts = sentenceStarts(tokens);
+  if (dir === 1) {
+    return starts.find((i) => i > currentIndex) ?? Math.max(0, lastSpeakable(tokens));
+  }
+  return starts.filter((i) => i < currentIndex).pop() ?? starts[0] ?? 0;
+}

@@ -44,19 +44,21 @@ export function VideoControls() {
   const videoMode = useRuntimeStore((r) => r.videoMode);
   const layout = useRuntimeStore((r) => r.videoLayout);
   const recording = useRuntimeStore((r) => r.recording);
+  const cameraBusy = useRuntimeStore((r) => r.cameraBusy);
   const canRecord = recordingSupported();
   const seconds = useRecordingSeconds(recording);
   return (
     <div
       id="videoControls"
       className={`${videoMode ? 'flex' : 'hidden'} pointer-events-none absolute right-6 bottom-6 z-[9000] items-center justify-end gap-3`}
+      onMouseDown={(e) => e.preventDefault()} // like the dock: Space keeps starting and stopping
     >
       <button
         id="videoFlipCameraBtn"
         type="button"
         aria-label="Flip camera"
         title="Flip camera"
-        disabled={recording}
+        disabled={recording || cameraBusy}
         className="pointer-events-auto rounded-full bg-surface/90 p-2.5 text-fg/90 backdrop-blur hover:bg-raised hover:text-fg disabled:opacity-40"
         onClick={() => void flipCamera()}
       >
@@ -92,7 +94,8 @@ export function VideoControls() {
             type="button"
             title="Start recording"
             aria-label="Start recording"
-            className={`${recording ? 'hidden' : 'flex'} pointer-events-auto items-center gap-2 rounded-full bg-red-600/90 px-4 py-2 text-sm font-medium text-white backdrop-blur hover:bg-red-700`}
+            disabled={cameraBusy}
+            className={`${recording ? 'hidden' : 'flex'} pointer-events-auto items-center gap-2 rounded-full bg-red-600/90 px-4 py-2 text-sm font-medium text-white backdrop-blur hover:bg-red-700 disabled:opacity-40`}
             onClick={startRecording}
           >
             <span className="h-3 w-3 rounded-full bg-white" />

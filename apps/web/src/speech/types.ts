@@ -1,8 +1,13 @@
 // Speech adapter contract (spec §7.1).
 
 export interface TranscriptUpdate {
+  /** Everything heard since the recogniser started, except what `dropped` updates took away. */
   text: string;
   isFinal: boolean;
+  /** The recogniser started over: this text does not continue the previous one. */
+  fresh?: boolean;
+  /** Words that no longer stand at the start of `text`. */
+  dropped?: string;
 }
 
 export type SpeechErrorCode =
@@ -19,6 +24,7 @@ export type SpeechErrorCode =
 
 export interface SpeechAdapter {
   readonly supported: boolean;
+  /** Used from the next start() on. */
   setLanguage(locale: string): void;
   /** Throws if already started. */
   start(): void;

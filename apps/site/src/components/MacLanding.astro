@@ -1,7 +1,7 @@
 ---
 // Shared body for /mac/ and /mac/<integration>/ (docs/spec/03-site.md §3.3, §4.3).
 import { APP_NAME } from '../brand';
-import { MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL } from '../launch';
+import { MAC_APP_STORE_URL, MAC_AVAILABLE, MAC_NOTIFY_HREF, MAC_NOTIFY_LABEL } from '../launch';
 import AudienceGrid from './AudienceGrid.astro';
 import CTASection from './CTASection.astro';
 import FAQ from './FAQ.astro';
@@ -37,16 +37,16 @@ interface Props {
   guides?: { id: string; data: { title: string; description: string; date: Date } }[];
 }
 const { eyebrow, badge, title, sub, trust, downloadEvent, pricingEvent, videoId = '', audience, faqs, footerHeadline, footerPrimaryEvent, footerSecondaryEvent, hide = [], howTo, eyebrowInTitle = false, slug, guides = [] } = Astro.props;
-// While the Mac app is "coming soon" there is no download and no checkout: the CTAs point to the
+// While the Mac app is "coming soon" there is no download: the CTAs point to the
 // free web app and a pre-filled launch email, and the pricing section is hidden.
 const heroPrimary = MAC_AVAILABLE
-  ? { label: 'Download for Mac', href: '/download/', event: downloadEvent }
+  ? { label: 'Download for Mac', href: MAC_APP_STORE_URL, event: downloadEvent }
   : { label: 'Use the free web app today', href: '/app/', event: `${downloadEvent}-soon-web` };
 const heroSecondary = MAC_AVAILABLE
   ? { label: 'See pricing', href: '#pricing', event: pricingEvent }
   : { label: MAC_NOTIFY_LABEL, href: MAC_NOTIFY_HREF, event: `${pricingEvent}-soon-notify` };
 const footerPrimary = MAC_AVAILABLE
-  ? { label: 'Download for Mac', href: '/download/', event: footerPrimaryEvent }
+  ? { label: 'Download for Mac', href: MAC_APP_STORE_URL, event: footerPrimaryEvent }
   : { label: 'Use the free web app', href: '/app/', event: `${footerPrimaryEvent}-soon-web` };
 const footerSecondary = MAC_AVAILABLE
   ? { label: 'Try the free web app', href: '/app/', event: footerSecondaryEvent }
@@ -57,7 +57,7 @@ const hidden = MAC_AVAILABLE ? hide : [...hide, 'pricing'];
 ---
 
 <Hero eyebrow={eyebrow} badge={heroBadge} title={title} sub={sub} primary={heroPrimary} secondary={heroSecondary} trust={heroTrust} eyebrowInTitle={eyebrowInTitle} media>
-  <img src="/images/mac-overlay-hero.png" alt={`${APP_NAME} floating over a video call, visible only to the presenter`} width="1200" height="750" fetchpriority="high" />
+  <img src="/images/mac-overlay-hero.png" alt={`${APP_NAME} floating over a video call, positioned under the camera`} width="1200" height="750" fetchpriority="high" />
 </Hero>
 {!hidden.includes('marquee') && <LogoMarquee />}
 <VideoEmbed videoId={videoId} title={title} />
@@ -70,7 +70,7 @@ const hidden = MAC_AVAILABLE ? hide : [...hide, 'pricing'];
     <section id="pricing" class="container block">
       <div class="section-head">
         <h2>Simple pricing</h2>
-        <p>One licence, up to three Macs.</p>
+        <p>Buy once in the app and use it on every Mac signed in to your Apple Account.</p>
       </div>
       <PricingTable compact />
     </section>
@@ -98,7 +98,9 @@ const hidden = MAC_AVAILABLE ? hide : [...hide, 'pricing'];
   )
 }
 <CTASection headline={footerHeadline} primary={footerPrimary} secondary={footerSecondary} />
-<p class="container platforms muted">Mac — you're here · <a href="/web/">Free web app →</a></p>
+<p class="container platforms muted">
+  Mac — you're here{MAC_AVAILABLE && <> · <a href="/download/">Requirements and setup</a></>} · <a href="/web/">Free web app →</a>
+</p>
 
 <style>
   .howto ol {

@@ -1,10 +1,13 @@
 // Web Speech API adapter (spec §7.2).
+import { splitSpoken } from '@gotoprompter/prompter-core';
+import { isAndroid } from '../platform';
 import { SpeechEmitter } from './types';
 import type { SpeechAdapter, SpeechErrorCode } from './types';
 
 /* Minimal typings for the (still prefixed) Web Speech API. */
 interface SRResultAlt {
   transcript: string;
+  confidence?: number;
 }
 interface SRResult {
   readonly isFinal: boolean;
@@ -57,16 +60,68 @@ export function getSpeechRecognitionCtor(): SRConstructor | undefined {
 
 /** How long stop() may take before the instance is aborted and treated as ended. */
 export const STOP_TIMEOUT_MS = 1500;
+/** Older results leave the transcript once this much newer text follows them. */
+export const KEEP_CHARS = 400;
+
+/**
+ * Chrome on Android reports the steps of one sentence ("we", "we are", "we are here") as separate
+ * results. True when `next` is such a further step and not the next sentence.
+ */
+export function continuesResult(previous: string, next: string, locale?: string): boolean {
+  const a = splitSpoken(previous, locale);
+  const b = splitSpoken(next, locale);
+  if (a.length === 0 || b.length < a.length || a[0] !== b[0]) return false;
+  return a.filter((word, i) => word === b[i]).length * 2 >= a.length;
+}
+
+/** Joins the results of one recogniser instance into one growing transcript. */
+class Transcript {
+  /** Results before this one were dropped. */
+  private first = 0;
+  /** For each result: is it a further step of the one before? Decided when it first appears. */
+  private readonly steps: boolean[] = [];
+
+  constructor(
+    private readonly locale: string,
+    private readonly stepwise: boolean,
+  ) {}
+
+  read(results: SREvent['results']): { text: string; isFinal: boolean; dropped: string } {
+    const parts: { text: string; end: number }[] = [];
+    let isFinal = false;
+    for (let i = this.first; i < results.length; i++) {
+      const best = results[i]?.[0];
+      const text = best?.transcript.trim() ?? '';
+      if (!text) continue;
+      const before = parts[parts.length - 1];
+      if (this.stepwise && before) {
+        this.steps[i] ??= continuesResult(before.text, text, this.locale);
+        if (this.steps[i]) parts.pop();
+      }
+      parts.push({ text, end: i + 1 });
+      // A step counts as final only with a confidence; the others are guesses on the way.
+      isFinal = !!results[i]?.isFinal && !(this.stepwise && best?.confidence === 0);
+    }
+    let kept = 0;
+    let from = parts.length;
+    while (from > 0 && kept < KEEP_CHARS) kept += parts[--from]!.text.length + 1;
+    if (from > 0) this.first = parts[from - 1]!.end;
+    const join = (list: typeof parts): string => list.map((p) => p.text).join(' ');
+    return { text: join(parts.slice(from)), isFinal, dropped: join(parts.slice(0, from)) };
+  }
+}
 
 export class WebSpeechAdapter extends SpeechEmitter implements SpeechAdapter {
   readonly supported: boolean;
   private readonly Ctor: SRConstructor | undefined;
   private recognition: SRInstance | null = null;
   private locale = 'en-US';
-  private restartTimer: ReturnType<typeof setTimeout> | null = null;
   private stopTimer: ReturnType<typeof setTimeout> | null = null;
 
-  constructor(ctor: SRConstructor | undefined = getSpeechRecognitionCtor()) {
+  constructor(
+    ctor: SRConstructor | undefined = getSpeechRecognitionCtor(),
+    private readonly android: boolean = isAndroid(),
+  ) {
     super();
     this.Ctor = ctor;
     this.supported = !!ctor;
@@ -77,20 +132,7 @@ export class WebSpeechAdapter extends SpeechEmitter implements SpeechAdapter {
   }
 
   setLanguage(locale: string): void {
-    if (locale === this.locale) return;
     this.locale = locale;
-    if (this.recognition) {
-      this.stop();
-      if (this.restartTimer) clearTimeout(this.restartTimer);
-      this.restartTimer = setTimeout(() => {
-        this.restartTimer = null;
-        try {
-          this.start();
-        } catch {
-          /* host restarts via onEnd */
-        }
-      }, 400);
-    }
   }
 
   start(): void {
@@ -102,14 +144,19 @@ export class WebSpeechAdapter extends SpeechEmitter implements SpeechAdapter {
     r.interimResults = true;
     r.maxAlternatives = 1;
     r.lang = this.locale;
+    const transcript = new Transcript(this.locale, this.android);
+    let fresh = true;
     // Every handler ignores events from an instance that is no longer the current one.
     r.onresult = (e) => {
       if (this.recognition !== r) return;
-      let text = '';
-      for (let i = e.resultIndex; i < e.results.length; i++)
-        text += e.results[i]?.[0]?.transcript ?? '';
-      const last = e.results[e.results.length - 1];
-      this.emitTranscript({ text, isFinal: !!last?.isFinal });
+      const { text, isFinal, dropped } = transcript.read(e.results);
+      this.emitTranscript({
+        text,
+        isFinal,
+        ...(fresh ? { fresh } : {}),
+        ...(dropped ? { dropped } : {}),
+      });
+      fresh = false;
     };
     r.onerror = (e) => {
       if (this.recognition !== r) return;

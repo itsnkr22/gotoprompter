@@ -3,8 +3,8 @@ import { handlePrompterKey } from '../src/prompter/keyboard';
 import { services } from '../src/services';
 import { useRuntimeStore } from '../src/state/runtime';
 
-function key(k: string, target?: HTMLElement): KeyboardEvent {
-  const e = new KeyboardEvent('keydown', { key: k, cancelable: true });
+function key(k: string, target?: HTMLElement, repeat = false): KeyboardEvent {
+  const e = new KeyboardEvent('keydown', { key: k, cancelable: true, repeat });
   if (target) Object.defineProperty(e, 'target', { value: target });
   return e;
 }
@@ -51,5 +51,31 @@ describe('prompter shortcuts', () => {
     const e = key(' ');
     expect(handlePrompterKey(e)).toBe(true);
     expect(e.defaultPrevented).toBe(true);
+  });
+
+  it('a key that is held down acts once, except the arrows', () => {
+    const held = key(' ', undefined, true);
+    expect(handlePrompterKey(held)).toBe(true);
+    expect(held.defaultPrevented).toBe(true); // the page must not scroll either
+    expect(services.speech!.start).not.toHaveBeenCalled();
+    handlePrompterKey(key('s', undefined, true));
+    expect(useRuntimeStore.getState().settingsOpen).toBe(false);
+    handlePrompterKey(key('ArrowDown', undefined, true));
+    expect(controller.step).toHaveBeenCalledWith(1);
+  });
+
+  it('leaves Space to a focused button and the other keys to the settings', () => {
+    const panel = document.createElement('aside');
+    panel.id = 'settingsPanel';
+    const inPanel = panel.appendChild(document.createElement('button'));
+    const inDock = document.createElement('button');
+    expect(handlePrompterKey(key(' ', inDock))).toBe(false);
+    expect(handlePrompterKey(key('ArrowDown', inDock))).toBe(true);
+    expect(handlePrompterKey(key('ArrowRight', inPanel))).toBe(false);
+    expect(handlePrompterKey(key('r', inPanel))).toBe(false);
+    expect(controller.restart).not.toHaveBeenCalled();
+    useRuntimeStore.getState().toggleSettings(true);
+    expect(handlePrompterKey(key('Escape', inPanel))).toBe(true);
+    expect(useRuntimeStore.getState().settingsOpen).toBe(false);
   });
 });
